@@ -163,6 +163,8 @@ tr.rp.sel td{background:#10201e}tr.rp.sel td:first-child{box-shadow:inset 2px 0 
 .hz .ckz li .pill{min-width:62px;text-align:center}.hz .ckz .mono{font-weight:600;overflow-wrap:anywhere}.hz .ckz small{color:var(--dim)}
 @media (max-width:600px){.hz .hop .u small{display:none}.hz .ckz li .pill{min-width:54px}}
 .pz>b{overflow-wrap:anywhere}.pz>b .pill{vertical-align:1px;margin-left:4px}.pz .hop .at{flex:none;color:var(--dim);font:12px var(--mono)}
+.vf>b{overflow-wrap:anywhere}.vf .probs .mono{overflow-wrap:anywhere}.vf .probs small{color:var(--dim)}
+@media (max-width:600px){.vf .probs li.w{flex-wrap:wrap;gap:4px 8px}.vf .probs li.w>span:last-child{flex-basis:100%}}
 .cty>b{overflow-wrap:anywhere}.cty .probs .mono{overflow-wrap:anywhere}
 @media (max-width:600px){.cty .probs li.w{flex-wrap:wrap;gap:4px 8px}.cty .probs li.w>span:last-child{flex-basis:100%}}
 .pzm{position:relative;height:8px;border-radius:4px;background:var(--line);margin:4px 0 3px}.pzm .b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--info)}.pzm i{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--text)}
@@ -297,7 +299,7 @@ ol.stk li.as{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter
 
 <script>
 const $=s=>document.querySelector(s);
-let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null;
+let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null;
 let base=null,cmpMemo=null,cmpAll=false;
 const TCOL={blocked:'#5f6774',dns:'#a371f7',connect:'#f0883e',ssl:'#db61a2',send:'#58a6ff',wait:'#2dd4bf',receive:'#3fb950'};
 
@@ -329,7 +331,7 @@ function load(text){
   const lg=j.log,obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   harInfo={creator:obj(lg.creator),browser:obj(lg.browser),version:typeof lg.version==='string'?lg.version:'',pages:Array.isArray(lg.pages)?lg.pages.filter(p=>p&&typeof p==='object'):[]};
   if(base?.sample)base=null;cmpMemo=null;cmpAll=false;
-  harDoc=j;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
+  harDoc=j;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
 }
 function showErr(m){$('#out').innerHTML='<div class="finding bad"><div><b>Couldn\'t read that</b><span>'+esc(m)+'</span></div></div>';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true}
 
@@ -367,6 +369,7 @@ function analyze(){
   const hz=hzInfo(),hzF=hz.groups.length?hzFinding(hz):null;if(hzF&&hzF[0]==='bad')F.push(hzF);
   const pzF=pz.items.length?pzFinding(pz):null;if(pzF&&pzF[0]==='bad')F.push(pzF);
   const ct=ctyInfo();if(ct.items.length)F.push(ctyFinding(ct));
+  const vf=vfInfo();if(vf.items.length)F.push(vfFinding(vf));
   const ck=cookieIssues(),cd=ck.dropped;
   if(cd.length){const c=cd[0],inLoop=cd.filter(y=>y.after?.kind==='loop').length,a4=cd.find(y=>y.after?.kind==='401');
     F.push(['bad',`${cd.length} cookie${cd.length>1?'s':''} the browser will drop`,`First: ${ckName(c)} from ${c.x.method} ${shortU(c.x.url)}: ${c.probs.map(p=>p.short).join('; ')}. A dropped cookie is never stored, so the next request goes out without it.${c.after?.kind==='loop'?` It was set inside the redirect loop, which is why the login never sticks and the customer gets bounced straight back.${inLoop>1?` ${inLoop-1} more ${inLoop>2?'were':'was'} too.`:''}`:inLoop?` ${inLoop} of them ${inLoop>1?'were':'was'} set inside the redirect loop, which is why the login never sticks.`:''}${c.after?.kind==='401'?` The next call to ${shortU(entries[c.after.k].url)} got a 401 because it went out without it.`:a4?` A 401 on ${shortU(entries[a4.after.k].url)} followed ${ckName(a4)}.`:''} The fix is on the server that sends the Set-Cookie header, not in the customer's browser. Each one is listed under Cookies with the exact reason.`])}
@@ -437,7 +440,7 @@ function analyze(){
   if(cx.items.length)F.push(cxlFinding(cx));
   const cm=cmpInfo();if(cm)F.unshift(cmpFinding(cm));
   if(!F.length)F.push(['ok','No obvious network problems','Every request succeeded and nothing crossed the slow threshold. If the bug persists, check the console and the response bodies.']);
-  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct};A.tr=traceRows(A);return A;
+  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf};A.tr=traceRows(A);return A;
 }
 
 // Repeated requests: grouped by method, URL and request body, ignoring cache-busting query params (_=, cb=, ts=, nonce=,
@@ -2165,6 +2168,202 @@ function ctyHTML(v){
   <ol class="hops">${hop}</ol></div>`;
 }
 
+// Validation errors, field by field: every 400 and 422 whose JSON error body names the fields it rejected, each lined up
+// with what the request actually sent for that field. Reads Rails, Laravel and Django REST style "errors" maps
+// ({"email":["is invalid"]}, also at the top level), FastAPI/Pydantic "detail" arrays (loc + msg), Spring "errors" and
+// "fieldErrors" (field + defaultMessage), express-validator (path or param + msg), zod "issues", ajv (instancePath and
+// missingProperty), JSON:API and RFC 9457 "errors" (source.pointer or pointer + detail), RFC 7807 "invalid-params"
+// (name + reason), Google "fieldViolations" and Stripe's error.param. Each field is looked up in the request body (JSON, form
+// or multipart), then the query string: as named, then under data / attributes / a single wrapper key (Rails' user[email]),
+// then ignoring case and _ - separators, so "renamed: the request has seatType" says the app and the API disagree about the
+// name. "Input" means the customer's own value was rejected; "not sent", "renamed" and "wrong type" mean the app sent the
+// wrong shape, which is a bug to route to engineering. If the body went out with the wrong Content-Type (see ctyInfo), the
+// server never read it, and the card says so instead of blaming the values. Secret fields are masked.
+const VF_STRIP=/^(body|query|path|header|headers|cookie|cookies|form|json|request|req|params|payload|data|attributes)$/i;
+const VF_FORM=/^(non_field_errors|__all__|base|_schema|__root__|_global|global_?errors?)$/i;
+const VF_META=/^(message|msg|error|errors|code|status|status_?code|title|type|detail|details|description|timestamp|path|instance|trace|trace_?id|request_?id|success|ok|documentation_url|doc_url|help|hint)$/i;
+const VF_ARR=['detail','invalid-params','invalid_params','invalidParams','fieldErrors','field_errors','violations','fieldViolations','issues','validationErrors','validation_errors','errorDetails'];
+const VF_FK=['field','path','param','property','propertyPath','property_path','attribute','pointer','parameter','fieldName','field_name','instancePath','dataPath','name','key'];
+const VF_MK=['message','msg','defaultMessage','reason','detail','description','title','error'];
+const VF_SEC=/(password|passwd|secret|token|cvc|cvv|card_?num(ber)?|ssn|iban|otp|api_?key|private_?key|^pin$|_pin$)/i;
+const VF_P={input:['info','input'],inbody:['info','in body'],empty:['warn','empty'],missing:['bad','not sent'],renamed:['bad','renamed'],type:['bad','wrong type'],nobody:['','no body'],form:['','whole form'],elsewhere:['info','elsewhere']};
+const VF_K={app:'app sent the wrong shape',user:'customer input',mixed:'input and shape',cty:'body never read',nobody:'body not captured',other:'check the fields'};
+const VF_T=[[/\b(an? (valid )?(integer|int|number|float|decimal|double)|numeric|integer)\b/i,v=>typeof v==='number','a number'],[/\b(boolean|bool)\b/i,v=>typeof v==='boolean','true or false'],[/\b(array|(a|valid) list)\b/i,Array.isArray,'a list'],[/\ban? (valid )?(object|dict|dictionary|mapping|hash)\b(?! ?id)/i,v=>!!v&&typeof v==='object'&&!Array.isArray(v),'an object'],[/\ban? (valid )?string\b/i,v=>typeof v==='string','a string']];
+function vfSeg(f){
+  if(Array.isArray(f))return f.filter(s=>typeof s==='number'||typeof s==='string').map(s=>typeof s==='number'?s:/^\d+$/.test(s)?+s:s);
+  let s=String(f??'').trim().replace(/^#/,'').replace(/^\$\.?/,'');if(!s)return [];
+  if(s[0]==='/')return s.slice(1).split('/').map(t=>t.replace(/~1/g,'/').replace(/~0/g,'~')).filter(t=>t!=='').map(t=>/^\d+$/.test(t)?+t:t);
+  return s.replace(/\[([^\]]*)\]/g,'.$1').split('.').filter(t=>t!=='').map(t=>/^\d+$/.test(t)?+t:t)}
+function vfMsgs(v){
+  if(typeof v==='string')return v.trim()?[v.trim()]:[];
+  if(!Array.isArray(v))return [];
+  return v.flatMap(m=>typeof m==='string'?(m.trim()?[m.trim()]:[]):m&&typeof m==='object'&&!Array.isArray(m)?(t=>t?[t.trim()]:[])(VF_MK.map(k=>m[k]).find(s=>typeof s==='string'&&s.trim())):[])}
+function vfMap(o,pre,out,d){
+  if(!o||typeof o!=='object'||Array.isArray(o)||d>5)return;
+  for(const k of Object.keys(o)){const v=o[k],p=[...pre,...vfSeg(k)],ms=vfMsgs(v);
+    if(ms.length)ms.forEach(msg=>out.push({path:p,msg}));
+    else if(Array.isArray(v))v.forEach((it,i)=>vfMap(it,[...p,i],out,d+1));
+    else vfMap(v,p,out,d+1)}}
+function vfItem(it){
+  if(!it||typeof it!=='object'||Array.isArray(it))return null;
+  let p=Array.isArray(it.loc)?it.loc:it.source&&typeof it.source==='object'?(it.source.pointer||it.source.parameter||null):null;
+  if(p==null)for(const k of VF_FK){const v=it[k];if(typeof v==='string'&&v.trim()||Array.isArray(v)&&v.length){p=v;break}}
+  if(typeof it.params?.missingProperty==='string')p=String(typeof p==='string'?p:'')+'/'+it.params.missingProperty;
+  const msg=VF_MK.map(k=>it[k]).find(s=>typeof s==='string'&&s.trim());
+  if(p==null||!msg)return null;
+  const path=vfSeg(p);if(!path.length)return null;
+  return {path,msg:msg.trim()}}
+function vfErrors(js){
+  const out=[];if(!js||typeof js!=='object')return out;
+  const arr=a=>Array.isArray(a)&&a.forEach(it=>{const v=vfItem(it);if(v)out.push(v)});
+  const one=o=>{if(!o||typeof o!=='object'||Array.isArray(o))return;
+    VF_ARR.forEach(k=>arr(o[k]));
+    if(Array.isArray(o.errors))arr(o.errors);else vfMap(o.errors,[],out,0);
+    if(Array.isArray(o.details))o.details.forEach(d=>{if(d&&typeof d==='object'){arr(d.fieldViolations);const v=vfItem(d);if(v)out.push(v)}});
+    if(o.fields&&typeof o.fields==='object')Array.isArray(o.fields)?arr(o.fields):vfMap(o.fields,[],out,0);
+    if(typeof o.param==='string'&&o.param.trim()){const m=errMsg(o);if(m)out.push({path:vfSeg(o.param),msg:clip(m,300)})}};
+  if(Array.isArray(js))arr(js);
+  else{one(js);if(js.error&&typeof js.error==='object')one(js.error);if(js.data&&typeof js.data==='object'&&!Array.isArray(js.data))one(js.data);
+    if(!out.length){const ks=Object.keys(js).filter(k=>!VF_META.test(k));
+      const t=[];ks.forEach(k=>vfMap({[k]:js[k]},[],t,0));
+      if(ks.length&&ks.every(k=>js[k]&&typeof js[k]==='object'&&t.some(e=>e.path[0]===vfSeg(k)[0])))out.push(...t)}}
+  const seen=new Set();
+  return out.filter(e=>{const k=JSON.stringify(e.path)+'|'+e.msg;if(seen.has(k))return false;seen.add(k);return true})}
+// The request's own fields: the JSON body as parsed, or form / multipart fields by name, plus the query string.
+function vfPay(x){
+  const rq=x.e.request||{},pd=rq.postData&&typeof rq.postData==='object'?rq.postData:null;
+  const text=typeof pd?.text==='string'?pd.text:'',params=Array.isArray(pd?.params)?pd.params.filter(p=>p&&typeof p==='object'):[];
+  const ctr=String(hdr(rq.headers,'content-type')||pd?.mimeType||''),ct=ctr.toLowerCase();
+  const add=(o,k,v)=>{k=String(k??'');if(Object.prototype.hasOwnProperty.call(o,k))o[k]=[].concat(o[k],v);else o[k]=v};
+  const q=Object.create(null);try{new URL(x.url).searchParams.forEach((v,k)=>add(q,k,v))}catch{}
+  let kind='none',root=null;
+  if(text&&text.length<2e6&&(ct.includes('json')||/^\s*[\[{]/.test(text))){try{root=JSON.parse(text);kind='json'}catch{}}
+  if(root===null||typeof root!=='object'){root=null;const f=Object.create(null);
+    if(params.length)params.forEach(p=>add(f,p.name,p.fileName!=null?{file:String(p.fileName)}:String(p.value??'')));
+    else if(text&&ct.includes('multipart/')){const ps=payParts(text,/boundary=/i.test(ctr)?ctr:String(pd?.mimeType||''));if(ps)ps.forEach(p=>add(f,p.name,p.file!=null?{file:p.file}:p.value))}
+    else if(text&&(ct.includes('x-www-form-urlencoded')||/^[\w.~%+\-\[\]]+=[^&\s]*(&[\w.~%+\-\[\]]+=[^&\s]*)*&?$/.test(text.trim()))){try{new URLSearchParams(text.trim()).forEach((v,k)=>add(f,k,v))}catch{}}
+    if(Object.keys(f).length){root=f;kind='form'}else kind=text?'text':+rq.bodySize>0?'missing':'none'}
+  return {kind,root,q}}
+const vfN=s=>String(s).toLowerCase().replace(/[_\-\s.\[\]]/g,'');
+const vfOwn=(o,k)=>o!=null&&typeof o==='object'&&Object.prototype.hasOwnProperty.call(o,k);
+function vfAt(o,segs){let v=o;for(const s of segs){if(!vfOwn(v,s))return null;v=v[s]}return {v,k:segs}}
+function vfFlat(o,segs){
+  if(!o||!segs.length)return null;const [h,...r]=segs.map(String),br=h+r.map(s=>'['+s+']').join('');
+  for(const k of [br,segs.join('.'),br+'[]'])if(vfOwn(o,k))return {v:o[k],k};return null}
+function vfFind(pay,segs){
+  const R=pay.root,flat=pay.kind==='form',tries=[segs];
+  for(let s=segs;s.length>1&&typeof s[0]==='string'&&VF_STRIP.test(s[0]);){s=s.slice(1);tries.push(s)}
+  if(R){
+    const at=(o,p)=>flat?vfFlat(o,p):vfAt(o,p),bases=[[R,[]]];
+    if(!flat&&!Array.isArray(R)){const ks=Object.keys(R),obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+      if(obj(R.data))bases.push([R.data,['data']]);if(obj(R.data)&&obj(R.data.attributes))bases.push([R.data.attributes,['data','attributes']]);if(obj(R.attributes))bases.push([R.attributes,['attributes']]);
+      if(ks.length===1&&obj(R[ks[0]])&&ks[0]!=='data')bases.push([R[ks[0]],[ks[0]]])}
+    for(const p of tries)for(const [b,pre] of bases){const r=at(b,p);if(r)return {how:'sent',v:r.v,as:typeof r.k==='string'?r.k:[...pre,...p]}}
+    if(flat)for(const p of tries){const tail=p.map(s=>'['+s+']').join(''),ks=Object.keys(R).filter(k=>/^[^\[\]]+\[/.test(k)&&(k.replace(/^[^\[]+/,'')===tail||k.replace(/^[^\[]+/,'')===tail+'[]'));if(ks.length===1)return {how:'sent',v:R[ks[0]],as:ks[0]}}
+    for(const p of tries)for(const [b,pre] of bases){
+      if(flat){const want=vfN(p.join('')),k=Object.keys(b).find(k=>vfN(k)===want);if(k!==undefined)return {how:'renamed',v:b[k],as:k};continue}
+      const par=p.length>1?vfAt(b,p.slice(0,-1)):{v:b},pv=par?.v,last=p[p.length-1];
+      if(typeof last==='string'&&pv&&typeof pv==='object'&&!Array.isArray(pv)){const k=Object.keys(pv).find(k=>k!==last&&vfN(k)===vfN(last));if(k!==undefined)return {how:'renamed',v:pv[k],as:[...pre,...p.slice(0,-1),k]}}}}
+  for(const p of tries){const r=vfFlat(pay.q,p)||(k=>k!==undefined?{v:pay.q[k],k}:null)(Object.keys(pay.q).find(k=>vfN(k)===vfN(p.join(''))));if(r)return {how:'query',v:r.v,as:r.k}}
+  return null}
+function vfLabel(segs){return segs.map((s,i)=>typeof s==='number'?'['+s+']':(i?'.':'')+s).join('')}
+function vfType(v){return v===null?'null':Array.isArray(v)?'a list':typeof v==='number'?'a number':typeof v==='boolean'?'true/false':typeof v==='object'?'an object':'a string'}
+// The value as it went out, ready to show: masked for secret field names, JWTs and bearer tokens scrubbed, emails kept
+// unless red (the ticket summary with redaction on).
+function vfVal(f,red){
+  const v=f.v,names=[f.leaf,...(Array.isArray(f.as)?f.as:[f.as])].map(s=>String(s??''));
+  if(v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===1&&typeof v.file==='string')return {s:'file '+clip(v.file,60)};
+  if(v!=null&&v!==''&&names.some(n=>n&&(sensK(n)||sensQ(n)||VF_SEC.test(n))))return {m:typeof v==='string'?v.length+' character'+(v.length===1?'':'s'):vfType(v)};
+  let s;try{s=JSON.stringify(v)}catch{s=String(v)}if(s===undefined)s=String(v);
+  return {s:clip(scrubText(s,()=>{},true,!red),90)}}
+function vfAsL(f){return Array.isArray(f.as)?vfLabel(f.as):String(f.as??'')}
+function vfInfo(){
+  if(vfMemo)return vfMemo;
+  const ct=ctyInfo(),items=[];
+  entries.forEach(x=>{if((x.status!==400&&x.status!==422)||isPreflight(x))return;
+    const js=jsonBody(x);if(!js||typeof js!=='object')return;
+    const errs=vfErrors(js).filter(e=>e.path.length);if(!errs.some(e=>!VF_FORM.test(String(e.path[0]))))return;
+    const pay=vfPay(x),cy=ct.byI.get(x.i),cyH=cy&&CTY_HDR.has(cy.prob)&&cy.prob!=='server'?cy:null;
+    const fields=errs.slice(0,40).map(e=>{
+      const loc=typeof e.path[0]==='string'&&e.path.length>1?e.path[0].toLowerCase():'';
+      let segs=e.path;while(segs.length>1&&typeof segs[0]==='string'&&VF_STRIP.test(segs[0]))segs=segs.slice(1);
+      const f={label:vfLabel(segs),msg:e.msg,leaf:String(segs[segs.length-1])};
+      if(VF_FORM.test(String(e.path[0]))){f.st='form';f.label='';return f}
+      if(/^(path|header|headers|cookie|cookies)$/.test(loc)){f.st='elsewhere';f.loc=loc.replace(/s$/,'');return f}
+      const r=vfFind(pay,e.path);
+      if(!r){f.st=pay.kind==='none'||pay.kind==='missing'||pay.kind==='text'?'nobody':'missing';return f}
+      f.v=r.v;f.as=r.as;f.how=r.how;
+      const w=Array.isArray(r.as)?r.as.join('.'):String(r.as);f.moved=w!==e.path.join('.')&&w!==segs.join('.')&&r.how!=='renamed';
+      const v=r.v;
+      if(r.how==='renamed')f.st='renamed';
+      else if(v==null||v===''||(typeof v==='string'&&!v.trim())||(Array.isArray(v)&&!v.length))f.st='empty';
+      else{const t=pay.kind==='json'&&r.how!=='query'?VF_T.find(([re])=>re.test(e.msg)):null;
+        if(t&&!t[1](v)){f.st='type';f.want=t[2]}else f.st='input'}
+      return f});
+    if(cyH)fields.forEach(f=>{if(f.st==='input')f.st='inbody'});
+    const n=k=>fields.filter(f=>k.includes(f.st)).length,app=n(['missing','renamed','type']),usr=n(['input','empty']);
+    const kind=cyH?'cty':fields.every(f=>f.st==='nobody'||f.st==='form')?'nobody':app&&usr?'mixed':app?'app':usr?'user':'other';
+    items.push({x,fields,more:Math.max(0,errs.length-40),pay,cy:cyH,app,usr,kind,where:ctyFrame(x)})});
+  items.sort((p,q)=>p.x.start-q.x.start||p.x.i-q.x.i);
+  return vfMemo={items,xs:items.map(v=>v.x),byI:new Map(items.map(v=>[v.x.i,v])),nf:items.reduce((s,v)=>s+v.fields.filter(f=>f.st!=='form').length+v.more,0)};
+}
+// One field as plain text. withVal=false leaves the value out (the findings list is copied into the summary as is).
+function vfLineT(f,red,withVal){
+  const V=()=>{const o=vfVal(f,red);return o.m?'(masked, '+o.m+')':'`'+o.s.replace(/`/g,"'")+'`'},L=f.label?'`'+f.label.replace(/`/g,"'")+'`: ':'(whole form) ',m=clip(f.msg,160);
+  switch(f.st){
+    case 'input':return L+m+(withVal?' (sent '+V()+(f.moved?' as `'+vfAsL(f)+'`':'')+')':' (customer input)');
+    case 'inbody':return L+m+(withVal?' (the request has it: '+V()+')':' (the request has it)');
+    case 'empty':return L+m+(withVal?' (sent empty: '+V()+')':' (sent empty)');
+    case 'missing':return L+m+' (not in the request)';
+    case 'renamed':return L+m+' (not sent under that name; the request has `'+vfAsL(f)+'`'+(withVal?' = '+V():'')+')';
+    case 'type':return L+m+' (sent '+(withVal?V()+', ':'as ')+vfType(f.v)+'; the API wants '+f.want+')';
+    case 'nobody':return L+m+' (request body not captured)';
+    case 'elsewhere':return L+m+' (in the request '+f.loc+')';
+    default:return L+m}
+}
+function vfSum(v){
+  const F=v.fields.filter(f=>f.st!=='form'),n=F.length+v.more;
+  return `${n} field error${n>1?'s':''}${v.kind==='cty'?', but the server never read this body':v.kind==='nobody'?', body not in the HAR':v.usr&&v.app?`: ${v.usr} customer input, ${v.app} the app sending the wrong shape`:v.usr?`, ${n>1?'all':'it\'s'} customer input`:v.app?`, ${n>1?'all':'it\'s'} the app sending the wrong shape`:''}.`}
+function vfWhy(v){
+  const wh=v.where?' ('+v.where+')':'',F=v.fields,has=s=>F.some(f=>f.st===s);
+  switch(v.kind){
+    case 'cty':return `The body went out as ${ctySent(v.cy)}, so the server's parser skipped it and the handler saw an empty request: these errors name fields the request does contain. Fix the Content-Type first (see Content-Type above); these errors should go away with it.`;
+    case 'app':return `None of this is the customer's typing: the app ${[has('missing')?'left fields out':'',has('renamed')?'used different field names than the API':'',has('type')?'sent values as the wrong type':''].filter(Boolean).join(', ')}. That's a bug in the code that builds the request${wh}, so route it to the team that owns that integration instead of asking the customer to retry.`;
+    case 'user':return `Every field the server flagged went out with the customer's own value, so this is their input, not a broken form: tell them what to change.${has('empty')?' A required field went out empty, so the form also let them submit without it.':''}`;
+    case 'mixed':return `Two problems at once. ${v.usr} field${v.usr>1?'s are':' is'} the customer's input (tell them what to change), and ${v.app} ${v.app>1?'are':'is'} the app sending the wrong shape, a bug in the code that builds the request${wh} for the team that owns it. Fixing the input alone won't get this form through.`;
+    case 'nobody':return 'The HAR didn\'t capture this request\'s body, so the values can\'t be checked. Ask for a new HAR, or look the request up in the server logs.';
+    default:return 'Compare each field with what the endpoint\'s docs expect.'}
+}
+function vfShort(v){return 'Validation errors: '+v.fields.slice(0,6).map(f=>(f.label||'(form)')+' ('+VF_P[f.st][1]+(f.st==='renamed'?' as '+vfAsL(f):'')+')').join(', ')+(v.fields.length>6?', …':'')}
+function vfFinding(c){
+  const I=c.items,v=I[0],x=v.x,bad=I.some(y=>y.kind==='app'||y.kind==='mixed'||y.kind==='cty');
+  const lines=v.fields.filter(f=>f.st!=='form').slice(0,3).map(f=>vfLineT(f,false,false).replace(/`/g,'')).join('; ');
+  return [bad?'bad':'warn',`${c.nf} field validation error${c.nf>1?'s':''} on ${I.length} request${I.length>1?'s':''}`,`First: ${x.method} ${shortU(x.url)} got ${x.status}: ${lines}${v.fields.length>3?'; …':''}. ${vfWhy(v)}${I.length>1?` ${I.length-1} more: ${I.slice(1,3).map(y=>y.x.status+' on '+y.x.method+' '+shortU(y.x.url)+', '+VF_K[y.kind]).join('; ')}${I.length>3?'…':''}.`:''} Each field, next to what the request sent, is under Validation errors.`.replace(/ +/g,' ')];
+}
+function vfLineH(f){
+  const V=()=>{const o=vfVal(f,false);return o.m?`<span class="pill warn">masked</span> <small>${esc(o.m)}</small>`:`<span class="mono">${esc(o.s)}</span>`};
+  const M=esc(clip(f.msg,220));
+  switch(f.st){
+    case 'input':return `${M} <small>· sent</small> ${V()}${f.moved?` <small>as <span class="mono">${esc(vfAsL(f))}</span></small>`:''}`;
+    case 'inbody':return `${M} <small>· the request has it:</small> ${V()}`;
+    case 'empty':return `${M} <small>· sent empty</small> ${V()}`;
+    case 'missing':return `${M} <small>· not in the request</small>`;
+    case 'renamed':return `${M} <small>· not sent under that name; the request has</small> <span class="mono">${esc(vfAsL(f))}</span> = ${V()}`;
+    case 'type':return `${M} <small>· sent</small> ${V()} <small>(${esc(vfType(f.v))}; the API wants ${esc(f.want)})</small>`;
+    case 'nobody':return `${M} <small>· request body not captured</small>`;
+    case 'elsewhere':return `${M} <small>· in the request ${esc(f.loc)}</small>`;
+    default:return M}
+}
+function vfHTML(v,inDet){
+  const x=v.x,F=v.fields,sh=F.slice(0,12),more=F.length-sh.length+v.more,sev=v.kind==='user'||v.kind==='nobody'||v.kind==='other'?'':'bad';
+  const li=sh.map(f=>`<li class="w"><span class="pill ${VF_P[f.st][0]}">${esc(VF_P[f.st][1])}</span><span>${f.label?`<span class="mono">${esc(f.label)}</span>: `:''}${vfLineH(f)}</span></li>`);
+  if(more)li.push(`<li><span class="pill">more</span><span>${more} more field error${more>1?'s':''} in the response body</span></li>`);
+  li.push(`<li class="w"><span class="pill ${sev||'info'}">${esc(VF_K[v.kind])}</span><span>${esc(vfWhy(v))}</span></li>`);
+  const hop=inDet?'':`<ol class="hops"><li class="hop" data-i="${x.i}" tabindex="0" title="${esc(x.url)}"><span class="arr">•</span><span class="pill bad">${x.status}</span><span class="u"><b class="mono" style="font-weight:600">${esc(x.method)}</b> <small>${esc(x.host)}</small> ${esc(x.path.split('?')[0])}</span><span class="at">${esc(fmtMs(x.time))}</span></li></ol>`;
+  return `<div class="chain ${sev} vf"><b>${esc(x.method)} ${esc(shortU(x.url))} <span class="pill bad">${esc(String(x.status))} ${esc(clip(x.e.response?.statusText,40))}</span></b><span class="why">${esc(vfSum(v))}</span>
+  <ul class="probs">${li.join('')}</ul>${hop}</div>`;
+}
+
 // Rate limits: most APIs say how much of the client's quota is left on every response, long before they start answering
 // 429. Read from X-RateLimit-* and X-Rate-Limit-* (limit, remaining, reset, used; per-resource suffixes like OpenAI's
 // -requests and -tokens become separate buckets), the IETF draft's RateLimit-Limit/-Remaining/-Reset, its newer RateLimit
@@ -2723,6 +2922,8 @@ function render(){
     return `<h3 class="sec">Upload size limits · ${[r?r+' rejected':'',c?c+' cut off':''].filter(Boolean).join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(pzHTML).join('')}</div><p class="note" style="margin:-6px 0 14px">Every request rejected with 413 Payload Too Large (or an app's own "upload too large" error), with the body size next to the limit that likely rejected it: the one the response states, or the default of the layer that sent it (nginx, Cloudflare, AWS API Gateway or Lambda, Express, Spring, Django, ASP.NET Core, Cloud Run, Apache). The largest body the same host accepted in this capture narrows down where the limit really is. Large uploads that ended in a connection reset with no response are listed too: proxies usually answer early and close the connection while the browser is still sending, so the browser never reads the 413. File contents are never shown.${v.items.length>8?` Showing 8 of ${v.items.length}. All of them are in the CSV.`:''}</p>`})():''}
   ${a.ct.items.length?(()=>{const v=a.ct,hd=v.items.filter(y=>CTY_HDR.has(y.prob)).length,bd=v.items.length-hd;
     return `<h3 class="sec">Content-Type · ${[hd?hd+' sent with the wrong type':'',bd?bd+' with an unreadable body':''].filter(Boolean).join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(ctyHTML).join('')}</div><p class="note" style="margin:-6px 0 14px">Every request the server turned away because of how its body was sent: each 415 Unsupported Media Type, and each 400, 422 or 500 whose body doesn't match its Content-Type (JSON sent as text/plain or form-encoded, a form post labelled JSON, a multipart upload with no boundary or the wrong one, no Content-Type at all, "[object Object]", JSON that doesn't parse) or whose error points at reading the body. What the server expected comes from its Accept-Post or Accept-Patch header, else a type its error names, else the body's own shape. Requests the server accepted anyway are left out, since JSON sent as text/plain is sometimes deliberate, to skip a CORS preflight.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
+  ${a.vf.items.length?(()=>{const v=a.vf,ap=v.items.filter(y=>y.kind==='app'||y.kind==='mixed').length,cy=v.items.filter(y=>y.kind==='cty').length;
+    return `<h3 class="sec">Validation errors · ${v.nf} field${v.nf>1?'s':''} on ${v.items.length} request${v.items.length>1?'s':''}${ap?`, ${ap} with the app sending the wrong shape`:''}${cy?`, ${cy} never read`:''}</h3><div class="chains">${v.items.slice(0,8).map(y=>vfHTML(y)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every 400 and 422 whose error body names the fields it rejected (Rails, Laravel and Django "errors" maps, FastAPI "detail", Spring "fieldErrors", express-validator, zod, JSON:API, RFC 7807 "invalid-params", Google "fieldViolations", Stripe's "param"), each lined up with that field in the request body or query string. "Input" is the customer's own value; "not sent", "renamed" and "wrong type" mean the app and the API disagree about the request's shape, which is a bug for engineering, not something the customer can fix. Secret fields are masked.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.mx.items.length?(()=>{const v=a.mx,parts=[v.active.length?v.active.length+' active':'',v.down.length?v.down.length+' https → http':'',v.passive.length?v.passive.length+' passive':''].filter(Boolean);
     return `<h3 class="sec">Mixed content · ${parts.join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(mxHTML).join('')}</div><p class="note" style="margin:-6px 0 14px">Every http:// or ws:// request made from an https page, and every https response that redirected down to http. Active content (scripts, API calls, iframes, stylesheets, fonts, sockets) is blocked outright; images, audio and video only cost the padlock. localhost counts as secure, as it does in browsers. Click a request to see its headers and timing.${v.items.length>8?` Showing 8 of ${v.items.length}.`:''}</p>`})():''}
   ${a.cs.policies?(()=>{const v=a.cs,parts=[v.enfX.length?v.enfX.length+' blocked':'',v.repX.length?v.repX.length+' report-only':''].filter(Boolean);
@@ -2798,6 +2999,7 @@ function detail(x){
   <h3 class="sec">Timing · ${fmtMs(x.time)}</h3><div class="timing">${Object.keys(TCOL).map(k=>(t[k]>0?`<span title="${k} ${fmtMs(t[k])}" style="width:${t[k]/tot*100}%;background:${TCOL[k]}"></span>`:'')).join('')}</div>
   <div class="legend">${Object.keys(TCOL).filter(k=>t[k]>0).map(k=>`<span><i style="background:${TCOL[k]}"></i>${k} ${fmtMs(t[k])}</span>`).join('')}</div>
   ${ini.stack}
+  ${(v=>v?`<h3 class="sec">Validation errors</h3><div class="chains">${vfHTML(v,1)}</div>`:'')(view?.a?.vf?.byI.get(x.i))}
   ${payHTML(x)}
   ${curlHTML(x)}
   ${(()=>{const h=view?.a?.hj?.byI.get(x.i);return h?`<h3 class="sec">HTML instead of JSON</h3><div class="finding ${h.sev}"><div><b>${esc(HJK[h.kind][0])}${h.title?' · '+esc(h.title):''}</b><span>${esc((h.x!==x?`This call was redirected to ${shortU(h.x.url)}, which sent an HTML page. `:'')+`Expected JSON (${h.why}). It looks like ${HJK[h.kind][1]}. `+HJK[h.kind][2])}</span></div></div>`:''})()}
@@ -2961,6 +3163,7 @@ function summary(){
   if(a.hz.groups.length){L.push('','**Oversized request headers**');a.hz.groups.slice(0,6).forEach(g=>{const v=g.lead;L.push(`- \`${g.host||'(no host)'}\`: \`${v.x.status||'ERR'} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${hzShort(v)}${g.vs.length>1?` (${g.vs.length} requests flagged on this host)`:''}${g.top.length?'. Biggest cookies: '+g.top.slice(0,3).map(c=>'`'+(c.name||'(no name)')+'` '+fmtB(c.size)+' ('+hzWho(c)+')').join(', '):''}`)});if(a.hz.groups.length>6)L.push(`- …and ${a.hz.groups.length-6} more hosts`)}
   if(a.pz.items.length){L.push('','**Uploads rejected or cut off for size**');a.pz.items.slice(0,6).forEach(v=>L.push(`- \`${v.x.status||'ERR'} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${pzShort(v)}${v.files.length&&!red?' (`'+v.files[0]+'`)':''}`));if(a.pz.items.length>6)L.push(`- …and ${a.pz.items.length-6} more`)}
   if(a.ct.items.length){L.push('','**Rejected for the wrong Content-Type or an unreadable body**');a.ct.items.slice(0,6).forEach(v=>L.push(`- \`${v.x.status} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${ctyShort(v)}${v.msg?' (server said: "'+clip(v.msg,140)+'")':''}`));if(a.ct.items.length>6)L.push(`- …and ${a.ct.items.length-6} more`)}
+  if(a.vf.items.length){L.push('','**Validation errors, field by field**');a.vf.items.slice(0,6).forEach(v=>{L.push(`- \`${v.x.status} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${VF_K[v.kind]}`);v.fields.slice(0,8).forEach(f=>L.push(`  - ${vfLineT(f,red,true)}`));if(v.fields.length>8)L.push(`  - …and ${v.fields.length-8} more fields`)});if(a.vf.items.length>6)L.push(`- …and ${a.vf.items.length-6} more`)}
   if(a.mx.items.length){const SU=u=>red?shortU(u):u;L.push('','**Mixed content (http on an https page)**');a.mx.items.slice(0,8).forEach(m=>L.push(`- ${mxCap(mxShort(m))}: \`${m.x.status||'ERR'} ${m.x.method} ${U(m.x)}\`${m.kind==='down'?' → `'+SU(m.to)+'`':''}${m.page?' on `'+SU(m.page)+'`':''}`));if(a.mx.items.length>8)L.push(`- …and ${a.mx.items.length-8} more`)}
   if(a.cs.groups.length){L.push('','**Content-Security-Policy**');a.cs.groups.slice(0,8).forEach(g=>L.push(`- ${g.mode==='enforce'?'Blocked by':'Report-Only would block, by'} \`${g.used}\`${cspFall(g.vs[0])}: ${g.vs.slice(0,5).map(v=>'`'+(v.x.status||'ERR')+' '+v.x.method+' '+U(v.x)+'`').join(', ')}${g.vs.length>5?' and '+(g.vs.length-5)+' more':''}. Fix: \`${clip(g.fix,400)}\``));if(a.cs.groups.length>8)L.push(`- …and ${a.cs.groups.length-8} more`)}
   if(a.dp.groups.length){const SU=u=>red?shortU(u):u;L.push('','**Deprecated or sunset APIs**');a.dp.groups.slice(0,8).forEach(g=>L.push(`- \`${g.method} ${g.ep}\`${g.xs.length>1?' ×'+g.xs.length:''} (${[...new Set(g.xs.map(x=>x.status||'ERR'))].join('/')}): ${depShort(g)}${g.dep&&g.warn.length?'. Warning: "'+clip(g.warn[0],160)+'"':''}${g.succ?'. Use instead: `'+SU(g.succ)+'`':''}${g.doc?'. Notice: `'+SU(g.doc)+'`':''}`));if(a.dp.groups.length>8)L.push(`- …and ${a.dp.groups.length-8} more`)}
@@ -2982,7 +3185,7 @@ function summary(){
 // CSV of every failed or slow request, in the order they happened, for attaching to a ticket.
 // Cells that a spreadsheet would read as a formula (=, +, -, @, tab, CR) get a leading ' so a crafted HAR can't run one.
 function csvCell(v){let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap){
+function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap){
   const s=x.status,r=[],pf=cmap?.get(x.i);
   if(pf?.pre)r.push((s===0?'No response (status 0); ':'')+'CORS preflight failed: '+pf.pre.probs.map(p=>p.short).join('; '));
   else if(s===0&&isCxl(x))r.push('Cancelled by the page (net::ERR_ABORTED): '+cxlWhy(cxlInfo().byI.get(x.i),true));
@@ -3002,6 +3205,7 @@ function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,b
   const rq=rmap?.get(x.i);if(rq)r.push(rlShort(rq));
   const gq=gmap?.get(x.i);if(gq)r.push(gwShort(gq));
   const yq=ymap?.get(x.i);if(yq)r.push(ctyShort(yq));
+  const vq=vmap?.get(x.i);if(vq)r.push(vfShort(vq));
   const oq=omap?.get(x.i);if(oq&&(oq.x===x||oq.cb===x))r.push(oiShort(oq));
   if(slowSet.has(x))r.push('Slow (≥ '+(+$('#slow').value||1000)+' ms)');
   return r.join('; ');
@@ -3016,7 +3220,7 @@ function issuesCSV(){
   const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
   const head=['Finding','Status','Method','URL','Time (ms)','Server wait (ms)','Request ID','Trace IDs','Started'];
   const lines=rows.map(x=>{const rh=x.e.response?.headers,w=x.e.timings?.wait,rid=hdr(rh,'x-request-id')||hdr(rh,'cf-ray');
-    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
+    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
   return {n:rows.length,text:'\ufeff'+[head.join(','),...lines].join('\r\n')+'\r\n'};
 }
 function downloadCSV(){
@@ -3343,6 +3547,8 @@ function makeSample(){
   const ATT=['------acmeatt','Content-Disposition: form-data; name="file"; filename="checkout-bug-recording.mov"','Content-Type: video/quicktime','','','------acmeatt--',''].join('\r\n');
   const NGX413='<html>\r\n<head><title>413 Request Entity Too Large</title></head>\r\n<body>\r\n<center><h1>413 Request Entity Too Large</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n';
   const FB400='{"error":{"code":"validation_failed","message":"rating is required","fields":{"rating":"required","comment":"required"}}}';
+  const M422=JSON.stringify({detail:[{type:'value_error',loc:['body','email'],msg:'value is not a valid email address: The part after the @-sign is not valid. It should have a period.',input:'dana@northwind'},{type:'missing',loc:['body','seat_type'],msg:'Field required',input:{email:'dana@northwind',seatType:'editor',team_ids:'tm_support'}},{type:'list_type',loc:['body','team_ids'],msg:'Input should be a valid list',input:'tm_support'}]});
+  const W422=JSON.stringify({message:'The url field must be a valid URL. (and 1 more error)',errors:{url:['The url field must be a valid URL.'],signing_secret:['The signing secret field must be at least 24 characters.']}});
   const N415='{"error":{"code":"unsupported_media_type","message":"Content-Type application/json is not supported for PATCH on this resource"}}';
   const ALB503='<html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n</body>\r\n</html>\r\n';
   const NGX='<html>\r\n<head><title>400 Request Header Or Cookie Too Large</title></head>\r\n<body>\r\n<center><h1>400 Bad Request</h1></center>\r\n<center>Request Header Or Cookie Too Large</center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n';
@@ -3431,6 +3637,12 @@ function makeSample(){
     // the 415's Accept-Patch header.
     ini(mk('POST','https://api.acmecloud.io/v2/orgs/org_northwind/feedback',400,'application/json',FB400.length,{wait:41,recv:1},{rt:'fetch',st:'Bad Request',gap:0,reqH:{origin:'https://app.acmecloud.io','content-type':'text/plain;charset=UTF-8'},postMime:'text/plain;charset=UTF-8',post:'{"rating":2,"comment":"Export keeps timing out on the members list","page":"/dashboard"}',resH:{'x-request-id':'req_7Hc2R3fQa'},body:FB400}),{type:'script',stack:{callFrames:[fr('submitFeedback',MAIN,2210,11),fr('onSubmit',MAIN,2236,7)]}}),
     ini(mk('PATCH','https://api.acmecloud.io/v2/me/notification-settings',415,'application/json',N415.length,{wait:12,recv:1},{rt:'fetch',st:'Unsupported Media Type',gap:0,reqH:{origin:'https://app.acmecloud.io','content-type':'application/json'},post:'{"email_digest":"weekly","mentions":true}',resH:{'accept-patch':'application/merge-patch+json','x-request-id':'req_7Hc2R3kWb'},body:N415}),api('saveNotificationSettings',1984,'NotificationSettings',2702)),
+    // Two forms the API rejected field by field, also at gap 0 so nothing after them moves. Adding a member: the API (FastAPI)
+    // says the email isn't valid, which is what Dana typed, but also that seat_type is missing and team_ids isn't a list: the
+    // invite form sends seatType and a single team ID string, so the app and the API disagree about the request's shape. The
+    // webhook form's 422 (Laravel) is all customer input: a URL with no scheme and a signing secret that's too short.
+    ini(mk('POST','https://api.acmecloud.io/v2/orgs/org_northwind/members',422,'application/json',M422.length,{wait:38,recv:1},{rt:'fetch',st:'Unprocessable Content',gap:0,conn:40,ssl:25,reqH:{origin:'https://app.acmecloud.io','content-type':'application/json'},post:'{"email":"dana@northwind","seatType":"editor","team_ids":"tm_support"}',resH:{'x-request-id':'req_7Hc2R4dLm'},body:M422}),api('addMember',1768,'onAddMemberSubmit',2711)),
+    ini(mk('POST','https://api.acmecloud.io/v2/orgs/org_northwind/webhooks',422,'application/json',W422.length,{wait:29,recv:1},{rt:'fetch',st:'Unprocessable Content',gap:0,reqH:{origin:'https://app.acmecloud.io','content-type':'application/json'},post:'{"url":"hooks.northwind.co/acme","events":["member.created"],"signing_secret":"nw-hook-2026"}',resH:{'x-request-id':'req_7Hc2R4qVt'},body:W422}),api('createWebhook',2052,'WebhookForm',2815)),
     // The Slack card's icon is asked for over https, but the app sits behind a load balancer that ends TLS and passes requests
     // on over http, so the app builds the redirect to the static host from the http it sees. The icon loads over plain http
     // and the page loses its padlock: mixed content, along with the legacy badge script below.
@@ -3519,7 +3731,7 @@ function makeSample(){
 }
 
 $('#sample').onclick=()=>{const s=makeSample();$('#raw').value=s;srcName='acmecloud-sample.har';load(s);setBase(makeWorkingSample(),'acmecloud-working.har',true);toast('Loaded a sample HAR from a fake SaaS dashboard, compared with one where it works')};
-$('#clear').onclick=()=>{entries=[];gwMemo=null;ctyMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
+$('#clear').onclick=()=>{entries=[];gwMemo=null;ctyMemo=null;vfMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Summary copied as Markdown')}catch{toast('Clipboard blocked by the browser')}};
 $('#csv').onclick=downloadCSV;
 $('#san').onclick=downloadSanitized;
