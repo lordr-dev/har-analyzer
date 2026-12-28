@@ -165,6 +165,8 @@ tr.rp.sel td{background:#10201e}tr.rp.sel td:first-child{box-shadow:inset 2px 0 
 .pz>b{overflow-wrap:anywhere}.pz>b .pill{vertical-align:1px;margin-left:4px}.pz .hop .at{flex:none;color:var(--dim);font:12px var(--mono)}
 .vf>b{overflow-wrap:anywhere}.vf .probs .mono{overflow-wrap:anywhere}.vf .probs small{color:var(--dim)}
 @media (max-width:600px){.vf .probs li.w{flex-wrap:wrap;gap:4px 8px}.vf .probs li.w>span:last-child{flex-basis:100%}}
+.mr>b{overflow-wrap:anywhere}.mr>b .pill{vertical-align:1px;margin-left:4px}.mr .probs .mono{overflow-wrap:anywhere}.mr .probs small{color:var(--dim)}.mr .hop .at{flex:none;color:var(--dim);font:12px var(--mono)}
+@media (max-width:600px){.mr .probs li.w{flex-wrap:wrap;gap:4px 8px}.mr .probs li.w>span:last-child{flex-basis:100%}.mr .hop .u small{display:none}}
 .cty>b{overflow-wrap:anywhere}.cty .probs .mono{overflow-wrap:anywhere}
 @media (max-width:600px){.cty .probs li.w{flex-wrap:wrap;gap:4px 8px}.cty .probs li.w>span:last-child{flex-basis:100%}}
 .pzm{position:relative;height:8px;border-radius:4px;background:var(--line);margin:4px 0 3px}.pzm .b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--info)}.pzm i{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--text)}
@@ -299,7 +301,7 @@ ol.stk li.as{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter
 
 <script>
 const $=s=>document.querySelector(s);
-let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null;
+let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null,mrMemo=null;
 let base=null,cmpMemo=null,cmpAll=false;
 const TCOL={blocked:'#5f6774',dns:'#a371f7',connect:'#f0883e',ssl:'#db61a2',send:'#58a6ff',wait:'#2dd4bf',receive:'#3fb950'};
 
@@ -331,7 +333,7 @@ function load(text){
   const lg=j.log,obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   harInfo={creator:obj(lg.creator),browser:obj(lg.browser),version:typeof lg.version==='string'?lg.version:'',pages:Array.isArray(lg.pages)?lg.pages.filter(p=>p&&typeof p==='object'):[]};
   if(base?.sample)base=null;cmpMemo=null;cmpAll=false;
-  harDoc=j;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
+  harDoc=j;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
 }
 function showErr(m){$('#out').innerHTML='<div class="finding bad"><div><b>Couldn\'t read that</b><span>'+esc(m)+'</span></div></div>';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true}
 
@@ -370,6 +372,7 @@ function analyze(){
   const pzF=pz.items.length?pzFinding(pz):null;if(pzF&&pzF[0]==='bad')F.push(pzF);
   const ct=ctyInfo();if(ct.items.length)F.push(ctyFinding(ct));
   const vf=vfInfo();if(vf.items.length)F.push(vfFinding(vf));
+  const mr=mrInfo(),mrF=mrFindings(mr);if(mrF[0]?.[0]==='bad')F.push(mrF.shift());
   const ck=cookieIssues(),cd=ck.dropped;
   if(cd.length){const c=cd[0],inLoop=cd.filter(y=>y.after?.kind==='loop').length,a4=cd.find(y=>y.after?.kind==='401');
     F.push(['bad',`${cd.length} cookie${cd.length>1?'s':''} the browser will drop`,`First: ${ckName(c)} from ${c.x.method} ${shortU(c.x.url)}: ${c.probs.map(p=>p.short).join('; ')}. A dropped cookie is never stored, so the next request goes out without it.${c.after?.kind==='loop'?` It was set inside the redirect loop, which is why the login never sticks and the customer gets bounced straight back.${inLoop>1?` ${inLoop-1} more ${inLoop>2?'were':'was'} too.`:''}`:inLoop?` ${inLoop} of them ${inLoop>1?'were':'was'} set inside the redirect loop, which is why the login never sticks.`:''}${c.after?.kind==='401'?` The next call to ${shortU(entries[c.after.k].url)} got a 401 because it went out without it.`:a4?` A 401 on ${shortU(entries[a4.after.k].url)} followed ${ckName(a4)}.`:''} The fix is on the server that sends the Set-Cookie header, not in the customer's browser. Each one is listed under Cookies with the exact reason.`])}
@@ -437,10 +440,11 @@ function analyze(){
   if(dpF&&dpF[0]!=='bad')F.push(dpF);
   if(hzF&&hzF[0]!=='bad')F.push(hzF);
   if(pzF&&pzF[0]!=='bad')F.push(pzF);
+  mrF.forEach(f=>F.push(f));
   if(cx.items.length)F.push(cxlFinding(cx));
   const cm=cmpInfo();if(cm)F.unshift(cmpFinding(cm));
   if(!F.length)F.push(['ok','No obvious network problems','Every request succeeded and nothing crossed the slow threshold. If the bug persists, check the console and the response bodies.']);
-  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf};A.tr=traceRows(A);return A;
+  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf,mr};A.tr=traceRows(A);return A;
 }
 
 // Repeated requests: grouped by method, URL and request body, ignoring cache-busting query params (_=, cb=, ts=, nonce=,
@@ -2364,6 +2368,133 @@ function vfHTML(v,inDet){
   <ul class="probs">${li.join('')}</ul>${hop}</div>`;
 }
 
+// Writes a redirect turned into a GET, and every 405 read against its Allow header. Browsers (fetch, XHR and form posts)
+// follow a 301 or 302 on a POST, and a 303 on anything but GET or HEAD, as a GET with no body; only 307 and 308 keep the
+// method and the body. So a write sent to a URL the server canonicalizes (a missing or extra trailing slash, http → https,
+// www, a double slash, letter case) never reaches the handler: the redirect turns it into a GET of the same endpoint, which
+// comes back 405, 404, or a 200 with the list, while the app shows nothing or even "saved". Each write is matched to the hop
+// that followed it (redirectChains); when that hop is in the HAR its method is what the browser really did, otherwise the
+// fetch spec's rule decides. A redirect to a different URL is Post/Redirect/Get, the normal end of a form post or a create,
+// so it's only flagged when the GET it led to got a 405 or 404. Every other 405 (CORS preflights belong to the CORS check)
+// is read against its Allow header: what was sent, what the URL takes and the method that fits (PUT → PATCH); a 405 with
+// no Allow header, which RFC 9110 says it must carry, so something in front of the app sent it (nginx refusing a POST to a
+// static file, CloudFront's allowed methods, an S3 bucket); and an Allow that lists the very method it refused.
+const MR_W=new Set(['POST','PUT','PATCH','DELETE']);
+const MR_WHY={'slash+':['trailing slash','the server added a trailing slash'],'slash-':['trailing slash','the server removed the trailing slash'],slashes:['double slash','the server collapsed a double slash in the path'],https:['http → https','the server moved it from http to https'],scheme:['https → http','the server moved it from https to http'],www:['host','the server moved it to its canonical host'],case:['letter case','the server changed the letter case of the path']};
+function mrSwitch(m,s){return (s===301||s===302)&&m==='POST'||s===303&&m!=='GET'&&m!=='HEAD'}
+// How URL b differs from URL a when both are the same endpoint; null when b is somewhere else (or the very same URL).
+function mrSame(a,b){
+  let u,v;try{u=new URL(a);v=new URL(b)}catch{return null}
+  const hn=h=>h.toLowerCase().replace(/^www\./,''),pn=p=>p.replace(/\/{2,}/g,'/').replace(/(.)\/$/,'$1');
+  if(hn(u.hostname)!==hn(v.hostname)||u.search!==v.search||(u.protocol===v.protocol&&u.port!==v.port))return null;
+  const ws=[];
+  if(u.protocol!==v.protocol)ws.push(u.protocol==='http:'&&v.protocol==='https:'?'https':'scheme');
+  if(u.hostname.toLowerCase()!==v.hostname.toLowerCase())ws.push('www');
+  const p=u.pathname,q=v.pathname;
+  if(p!==q){
+    const P=pn(p),Q=pn(q);
+    if(P!==Q){if(P.toLowerCase()!==Q.toLowerCase())return null;ws.push('case')}
+    const ps=p.length>1&&p.endsWith('/'),qs=q.length>1&&q.endsWith('/');
+    if(qs&&!ps)ws.push('slash+');else if(ps&&!qs)ws.push('slash-');else if(/\/\//.test(p)&&!/\/\//.test(q))ws.push('slashes')}
+  return ws.length?ws:null}
+function mr405(x){
+  const h=x.e.response?.headers,hs=Array.isArray(h)?h:[],has=hs.some(y=>String(y?.name??'').toLowerCase()==='allow');
+  const raw=hlist(hdr(h,'allow')),ok=raw.map(s=>s.toUpperCase()).filter(s=>/^[A-Z][A-Z0-9_-]{0,19}$/.test(s));
+  const allow=has&&(ok.length||!raw.length)?[...new Set(ok)]:null;
+  const m=String(x.method||'').toUpperCase(),B=bodyOf(x).slice(0,6000),srv=hdr(h,'server').toLowerCase(),js=jsonBody(x);
+  let layer='';
+  if(/not configured to allow the HTTP request method/i.test(B)||/could not be satisfied/i.test(B)&&(hdr(h,'x-amz-cf-id')||/cloudfront/i.test(hdr(h,'via'))))layer='cloudfront';
+  else if(/<Code>\s*MethodNotAllowed\s*<\/Code>/i.test(B)||srv.startsWith('amazons3'))layer='s3';
+  else if(!has&&MR_W.has(m)&&(/<center>\s*nginx/i.test(B)||srv.startsWith('nginx')&&/405 Not Allowed/i.test(B)))layer='nginx';
+  let msg='';
+  if(js!==undefined&&js!==null&&typeof js==='object')msg=errMsg(js);
+  else if(B){const t=B.match(/<title>([^<]{1,160})<\/title>/i)||B.match(/<h1[^>]*>([^<]{1,160})<\/h1>/i);msg=t?hjDecode(t[1]):/^\s*</.test(B)?'':B}
+  msg=clip(msg,200);
+  const writes=allow?allow.filter(a=>MR_W.has(a)):[];
+  const k=layer||(!allow?'noallow':!allow.length?'none':allow.includes(m)?'listed':MR_W.has(m)&&writes.length?'otherw':MR_W.has(m)?'ro':(m==='GET'||m==='HEAD')&&writes.length?'writeonly':'other');
+  const sug=k==='otherw'?(({PUT:['PATCH','POST'],PATCH:['PUT','POST'],POST:['PUT','PATCH'],DELETE:[]})[m]||[]).find(p=>writes.includes(p))||writes[0]:'';
+  return {allow,m,k,sug,msg,writes}}
+function mrAllowTxt(a){return a.allow?(a.allow.length?a.allow.join(', '):'(empty)'):'no Allow header'}
+// Why the server refused this method, in plain words. via: the 405 is the GET a redirect made out of a write.
+function mrWhy405(a,x,via){
+  const m=a.m,L=a.allow||[],wh=(w=>w?' ('+w+')':'')(ctyFrame(via||x));
+  switch(a.k){
+    case 'cloudfront':return `CloudFront refused the ${m} itself: the cache behavior for this path only allows ${L.length?L.join(', '):'GET and HEAD'}, so the request never reached the origin. The fix is the distribution's Allowed HTTP methods for this path (GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE), not the app.`;
+    case 's3':return `Amazon S3 answered, not the API: the ${m} landed on the bucket that serves the static files, which only takes reads. The URL, or the routing in front of it, is sending the call to the wrong place.`;
+    case 'nginx':return `nginx answered with its own 405 page and no Allow header. That's what nginx does when a ${m} lands on a static file, so the request never reached the app: the path is wrong, or the proxy has no location that passes it to the backend.`;
+    case 'noallow':return `No Allow header, which a 405 is required to send (RFC 9110), so it probably came from a gateway, proxy or framework default rather than the endpoint itself. Check that a route for ${m} exists at this exact path.`;
+    case 'none':return 'Allow is empty: the server takes no methods on this URL right now, so the resource is switched off or locked for this account.';
+    case 'listed':return `The Allow header lists ${m}, yet the server refused it. Something in between (a WAF, gateway or proxy rule) is blocking the method, or the 405 came from a different route than the one Allow describes.`;
+    case 'otherw':return `For changes this URL takes ${a.writes.join(' or ')}, not ${m}, so the app should send ${a.sug}. The client and the API disagree about the verb, usually after an API change: a bug in the code that builds the request${wh}, not something the customer can fix.`;
+    case 'ro':return `This URL is read-only (Allow: ${L.join(', ')}). A ${m} here usually means the app built the wrong URL: the collection instead of one item, or an old path the write has moved away from.`;
+    case 'writeonly':return `This URL only takes ${L.filter(s=>s!=='OPTIONS').join(', ')}, so a ${m} can't work here. `+(via?`The app sent ${via.method}; the redirect is what made it a ${m}.`:x.type==='doc'?'A page load hit it: a link, bookmark or refresh of a URL only a form should post to.':'Something called it with the wrong verb: a redirect that changed the method (if the HAR starts mid-flow it may be missing), or code sending GET by mistake.');
+    default:return `This URL takes ${L.join(', ')}, not ${m}.`}
+}
+function mrOutcome(v){
+  const e=v.end;if(!e)return 'isn\'t in this HAR, so what it got back is unknown';
+  if(e.status===405)return 'got 405 Method Not Allowed'+(v.a?.allow?' (Allow: '+mrAllowTxt(v.a)+')':'');
+  if(e.status>=200&&e.status<300){const js=jsonBody(e),list=Array.isArray(js)?js:js&&typeof js==='object'?['data','items','results'].map(k=>js[k]).find(Array.isArray):null;
+    return `got ${e.status}${list?list.length?' with a list of '+list.length:' with an empty list':e.type==='doc'||/html/i.test(e.e.response?.content?.mimeType||'')?' with a page':''}, so the app was handed a read where it expected the result of its write`}
+  return 'got '+(e.status||'no response')}
+function mrFix(v){
+  const w=v.why,t=shortU(v.to||'');
+  if(w.includes('https'))return `Call ${t} over https directly: the app or the integration's base URL is still http://. The server should also answer writes with 308 (not 301) so the method and body survive the redirect.`;
+  if(w.includes('slash+')||w.includes('slash-'))return `Call the exact URL the route expects (${t}, ${w.includes('slash+')?'with':'without'} the trailing slash). The server can also answer writes with 307/308 instead of ${v.x.status}, or stop redirecting them (Django's APPEND_SLASH, FastAPI's redirect_slashes, strict routing in Express).`;
+  if(w.includes('slashes'))return 'The app joins its base URL and the path with two slashes. Fix the join; the server can also use 308 so writes survive.';
+  if(w.length)return `Call ${t} directly, or have the server answer writes with 308 so the method and body survive the redirect.`;
+  return `The write was sent somewhere that redirects it on to ${t}, which doesn't take a GET. Point the app at the endpoint that handles the ${v.x.method}.`}
+function mrInfo(){
+  if(mrMemo)return mrMemo;
+  const items=[],seen=new Set();
+  redirectChains().forEach(c=>c.hops.forEach((k,n)=>{const x=entries[k],m=String(x.method||'').toUpperCase();
+    if(!MR_W.has(m)||!REDIR.has(x.status)||isPreflight(x))return;
+    const nk=c.hops[n+1],nx=nk!==undefined?entries[nk]:null,nm=nx?String(nx.method||'').toUpperCase():mrSwitch(m,x.status)?'GET':m;
+    if(nm===m)return;
+    const to=c.urls[n+1]||null,why=to?mrSame(x.url,to)||[]:[],rest=nx?c.hops.slice(n+1).map(j=>entries[j]):[];
+    const end=rest.length?rest.find(y=>!REDIR.has(y.status))||rest[rest.length-1]:null;
+    if(!why.length&&!(end&&(end.status===405||end.status===404)))return;
+    const v={kind:'lost',x,m,to,nx,nm,end,rest,why,seen:!!nx};if(end?.status===405)v.a=mr405(end);
+    rest.forEach(y=>seen.add(y.i));items.push(v)}));
+  entries.forEach(x=>{if(x.status!==405||isPreflight(x)||seen.has(x.i))return;items.push({kind:'405',x,a:mr405(x)})});
+  items.sort((p,q)=>(p.kind==='lost'?0:1)-(q.kind==='lost'?0:1)||p.x.start-q.x.start||p.x.i-q.x.i);
+  const byI=new Map();items.forEach(v=>[v.x,...(v.rest||[])].forEach(y=>{if(!byI.has(y.i))byI.set(y.i,v)}));
+  const lost=items.filter(v=>v.kind==='lost'),n405=items.filter(v=>v.kind==='405');
+  return mrMemo={items,lost,n405,xs:[...new Set(items.flatMap(v=>[v.x,...(v.rest||[])]))],byI};
+}
+function mrWhyL(v){return v.why.length?v.why.map(w=>MR_WHY[w][0]).join(', '):'redirected elsewhere'}
+function mrShort(v){
+  if(v.kind==='lost')return `Write turned into a GET by a redirect: ${v.m} got ${v.x.status} (${mrWhyL(v)}) and the browser ${v.seen?`followed it as ${v.nm} ${shortU(v.to||'')}, which ${mrOutcome(v)}`:`follows that as ${v.nm} ${shortU(v.to||'')} (not in this HAR)`}`;
+  return `405 Method Not Allowed: sent ${v.a.m}, Allow: ${mrAllowTxt(v.a)}${v.a.sug?'; send '+v.a.sug:''}${['cloudfront','s3','nginx'].includes(v.a.k)?' ('+{cloudfront:'CloudFront refused it',s3:'S3 bucket answered',nginx:'nginx static file'}[v.a.k]+')':''}`}
+function mrFindings(c){
+  const F=[],L=c.lost,N=c.n405;
+  if(L.length){const v=L[0],n=L.length;
+    F.push(['bad',`${n} write${n>1?'s':''} a redirect turned into a GET`,`First: ${v.m} ${shortU(v.x.url)} got a ${v.x.status} to ${shortU(v.to||'')}${v.why.length?' ('+v.why.map(w=>MR_WHY[w][1]).join(', ')+')':''}, and the browser ${v.seen?'followed it as '+v.nm+', which '+mrOutcome(v):'follows that as a '+v.nm+' (the follow-up isn\'t in this HAR)'}. On a ${v.x.status} browsers switch ${v.x.status===303?'any write':'a POST'} to GET and drop the body, so the ${v.m} never reached the handler and nothing was saved: the usual story behind "the save button does nothing". ${mrFix(v)}${n>1?` ${n-1} more: ${L.slice(1,3).map(y=>y.m+' '+shortU(y.x.url)+' ('+mrWhyL(y)+')').join('; ')}${n>3?'…':''}.`:''} Each one is under Methods.`]);}
+  if(N.length){const v=N[0],n=N.length;
+    F.push(['warn',`${n} request${n>1?'s':''} refused with 405 Method Not Allowed`,`First: ${v.a.m} ${shortU(v.x.url)}, Allow: ${mrAllowTxt(v.a)}. ${mrWhy405(v.a,v.x)}${n>1?` ${n-1} more: ${N.slice(1,3).map(y=>y.a.m+' '+shortU(y.x.url)+' (Allow: '+mrAllowTxt(y.a)+')').join('; ')}${n>3?'…':''}.`:''} Each one is under Methods.`]);}
+  return F;
+}
+function mrHop(y,s){return `<li class="hop" data-i="${y.i}" tabindex="0" title="${esc(y.url)}"><span class="arr">${s}</span><span class="pill ${y.status>=400||y.status===0?'bad':y.status>=300?'info':'ok'}">${y.status||'ERR'}</span><span class="u"><b class="mono" style="font-weight:600">${esc(y.method)}</b> <small>${esc(y.host)}</small> ${esc(y.path.split('?')[0])}</span><span class="at">${esc(fmtMs(y.time))}</span></li>`}
+function mrAllowH(a){return a.allow?a.allow.length?a.allow.map(s=>`<span class="mono">${esc(s)}</span>`).join(', '):'<span class="mono">(empty)</span>':'<small>no Allow header</small>'}
+function mrHTML(v,inDet){
+  const x=v.x,li=[];
+  if(v.kind==='lost'){
+    const bs=+x.e.request?.bodySize>0?+x.e.request.bodySize:String(x.e.request?.postData?.text||'').length;
+    li.push(`<li class="w"><span class="pill info">sent</span><span><span class="mono">${esc(v.m)}</span> ${esc(shortU(x.url))}${bs?` <small>with a ${esc(fmtB(bs))} body</small>`:''}</span></li>`);
+    li.push(`<li class="w"><span class="pill warn">${x.status}</span><span>${esc(v.why.length?v.why.map(w=>MR_WHY[w][1]).join(', '):'redirected to another URL')} → <span class="mono">${esc(shortU(v.to||''))}</span></span></li>`);
+    li.push(`<li class="w"><span class="pill bad">became</span><span><span class="mono">${esc(v.nm)}</span> with no body${v.seen?'':' <small>(not in this HAR; that\'s what the browser does)</small>'}. Only 307 and 308 keep the method and the body.</span></li>`);
+    if(v.end)li.push(`<li class="w"><span class="pill ${v.end.status>=400||!v.end.status?'bad':'warn'}">${v.end.status||'ERR'}</span><span>The ${esc(v.nm)} ${esc(mrOutcome(v))}.${v.a?' '+esc(mrWhy405(v.a,v.end,x)):''}</span></li>`);
+    li.push(`<li class="w"><span class="pill info">fix</span><span>${esc(mrFix(v))}</span></li>`);
+    const hop=inDet?'':`<ol class="hops">${[x,...v.rest].slice(0,8).map((y,n)=>mrHop(y,n?'↳':'•')).join('')}</ol>`;
+    return `<div class="chain bad mr"><b>${esc(v.m)} ${esc(shortU(x.url))} <span class="pill bad">turned into ${esc(v.nm)}</span></b><span class="why">${esc(`The ${x.status} sent it on as a ${v.nm}, so the ${v.m} never reached the handler.`)}</span><ul class="probs">${li.join('')}</ul>${hop}</div>`}
+  const a=v.a,lay={cloudfront:'CloudFront',s3:'S3',nginx:'nginx'}[a.k];
+  li.push(`<li class="w"><span class="pill bad">sent</span><span><span class="mono">${esc(a.m)}</span>${x.type==='doc'?' <small>(page load)</small>':''}</span></li>`);
+  li.push(`<li class="w"><span class="pill ${a.allow?'ok':'warn'}">allow</span><span>${mrAllowH(a)}${a.sug?` <small>· send</small> <span class="mono">${esc(a.sug)}</span>`:''}</span></li>`);
+  if(a.msg)li.push(`<li class="w"><span class="pill">server</span><span>${esc(a.msg)}</span></li>`);
+  li.push(`<li class="w"><span class="pill ${lay?'bad':'info'}">${esc(lay?lay+' answered':'why')}</span><span>${esc(mrWhy405(a,x))}</span></li>`);
+  const hop=inDet?'':`<ol class="hops">${mrHop(x,'•')}</ol>`;
+  return `<div class="chain ${lay?'bad':''} mr"><b>${esc(a.m)} ${esc(shortU(x.url))} <span class="pill bad">405 ${esc(clip(x.e.response?.statusText||'Method Not Allowed',40))}</span></b><span class="why">${esc(`Sent ${a.m}; this URL takes ${a.allow?a.allow.length?a.allow.join(', '):'nothing':'(no Allow header)'}.`)}</span><ul class="probs">${li.join('')}</ul>${hop}</div>`;
+}
+
 // Rate limits: most APIs say how much of the client's quota is left on every response, long before they start answering
 // 429. Read from X-RateLimit-* and X-Rate-Limit-* (limit, remaining, reset, used; per-resource suffixes like OpenAI's
 // -requests and -tokens become separate buckets), the IETF draft's RateLimit-Limit/-Remaining/-Reset, its newer RateLimit
@@ -2924,6 +3055,8 @@ function render(){
     return `<h3 class="sec">Content-Type · ${[hd?hd+' sent with the wrong type':'',bd?bd+' with an unreadable body':''].filter(Boolean).join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(ctyHTML).join('')}</div><p class="note" style="margin:-6px 0 14px">Every request the server turned away because of how its body was sent: each 415 Unsupported Media Type, and each 400, 422 or 500 whose body doesn't match its Content-Type (JSON sent as text/plain or form-encoded, a form post labelled JSON, a multipart upload with no boundary or the wrong one, no Content-Type at all, "[object Object]", JSON that doesn't parse) or whose error points at reading the body. What the server expected comes from its Accept-Post or Accept-Patch header, else a type its error names, else the body's own shape. Requests the server accepted anyway are left out, since JSON sent as text/plain is sometimes deliberate, to skip a CORS preflight.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.vf.items.length?(()=>{const v=a.vf,ap=v.items.filter(y=>y.kind==='app'||y.kind==='mixed').length,cy=v.items.filter(y=>y.kind==='cty').length;
     return `<h3 class="sec">Validation errors · ${v.nf} field${v.nf>1?'s':''} on ${v.items.length} request${v.items.length>1?'s':''}${ap?`, ${ap} with the app sending the wrong shape`:''}${cy?`, ${cy} never read`:''}</h3><div class="chains">${v.items.slice(0,8).map(y=>vfHTML(y)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every 400 and 422 whose error body names the fields it rejected (Rails, Laravel and Django "errors" maps, FastAPI "detail", Spring "fieldErrors", express-validator, zod, JSON:API, RFC 7807 "invalid-params", Google "fieldViolations", Stripe's "param"), each lined up with that field in the request body or query string. "Input" is the customer's own value; "not sent", "renamed" and "wrong type" mean the app and the API disagree about the request's shape, which is a bug for engineering, not something the customer can fix. Secret fields are masked.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
+  ${a.mr.items.length?(()=>{const v=a.mr,pl=(c,w)=>c+' '+w+(c>1?'s':'');
+    return `<h3 class="sec">Methods · ${[v.lost.length?pl(v.lost.length,'write')+' turned into GET':'',v.n405.length?v.n405.length+' refused with 405':''].filter(Boolean).join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(y=>mrHTML(y)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every POST, PUT, PATCH or DELETE that a redirect turned into a GET, and every 405 read against its Allow header. Browsers follow a 301 or 302 on a POST, and a 303 on any write, as a GET with no body; only 307 and 308 keep the method and the body. A redirect that only fixes the URL (a trailing slash, http to https, www) means the write never reached the handler. A redirect to a different page after a form post is the normal Post/Redirect/Get pattern and isn't flagged. CORS preflights refused with 405 are under CORS.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.mx.items.length?(()=>{const v=a.mx,parts=[v.active.length?v.active.length+' active':'',v.down.length?v.down.length+' https → http':'',v.passive.length?v.passive.length+' passive':''].filter(Boolean);
     return `<h3 class="sec">Mixed content · ${parts.join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(mxHTML).join('')}</div><p class="note" style="margin:-6px 0 14px">Every http:// or ws:// request made from an https page, and every https response that redirected down to http. Active content (scripts, API calls, iframes, stylesheets, fonts, sockets) is blocked outright; images, audio and video only cost the padlock. localhost counts as secure, as it does in browsers. Click a request to see its headers and timing.${v.items.length>8?` Showing 8 of ${v.items.length}.`:''}</p>`})():''}
   ${a.cs.policies?(()=>{const v=a.cs,parts=[v.enfX.length?v.enfX.length+' blocked':'',v.repX.length?v.repX.length+' report-only':''].filter(Boolean);
@@ -3000,6 +3133,7 @@ function detail(x){
   <div class="legend">${Object.keys(TCOL).filter(k=>t[k]>0).map(k=>`<span><i style="background:${TCOL[k]}"></i>${k} ${fmtMs(t[k])}</span>`).join('')}</div>
   ${ini.stack}
   ${(v=>v?`<h3 class="sec">Validation errors</h3><div class="chains">${vfHTML(v,1)}</div>`:'')(view?.a?.vf?.byI.get(x.i))}
+  ${(v=>v?`<h3 class="sec">${v.kind==='lost'?'Write turned into a GET':'405 Method Not Allowed'}</h3><div class="chains">${mrHTML(v,1)}</div>`:'')(view?.a?.mr?.byI.get(x.i))}
   ${payHTML(x)}
   ${curlHTML(x)}
   ${(()=>{const h=view?.a?.hj?.byI.get(x.i);return h?`<h3 class="sec">HTML instead of JSON</h3><div class="finding ${h.sev}"><div><b>${esc(HJK[h.kind][0])}${h.title?' · '+esc(h.title):''}</b><span>${esc((h.x!==x?`This call was redirected to ${shortU(h.x.url)}, which sent an HTML page. `:'')+`Expected JSON (${h.why}). It looks like ${HJK[h.kind][1]}. `+HJK[h.kind][2])}</span></div></div>`:''})()}
@@ -3164,6 +3298,7 @@ function summary(){
   if(a.pz.items.length){L.push('','**Uploads rejected or cut off for size**');a.pz.items.slice(0,6).forEach(v=>L.push(`- \`${v.x.status||'ERR'} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${pzShort(v)}${v.files.length&&!red?' (`'+v.files[0]+'`)':''}`));if(a.pz.items.length>6)L.push(`- …and ${a.pz.items.length-6} more`)}
   if(a.ct.items.length){L.push('','**Rejected for the wrong Content-Type or an unreadable body**');a.ct.items.slice(0,6).forEach(v=>L.push(`- \`${v.x.status} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${ctyShort(v)}${v.msg?' (server said: "'+clip(v.msg,140)+'")':''}`));if(a.ct.items.length>6)L.push(`- …and ${a.ct.items.length-6} more`)}
   if(a.vf.items.length){L.push('','**Validation errors, field by field**');a.vf.items.slice(0,6).forEach(v=>{L.push(`- \`${v.x.status} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${VF_K[v.kind]}`);v.fields.slice(0,8).forEach(f=>L.push(`  - ${vfLineT(f,red,true)}`));if(v.fields.length>8)L.push(`  - …and ${v.fields.length-8} more fields`)});if(a.vf.items.length>6)L.push(`- …and ${a.vf.items.length-6} more`)}
+  if(a.mr.items.length){const SU=u=>red?shortU(u):u;L.push('','**Writes turned into GET by a redirect, and 405s**');a.mr.items.slice(0,8).forEach(v=>L.push(v.kind==='lost'?`- \`${v.x.status} ${v.m} ${U(v.x)}\` at ${v.x.e.startedDateTime} → \`${v.nm} ${SU(v.to||'')}\`${v.end?' ('+(v.end.status||'ERR')+')':''}: ${mrWhyL(v)}; the ${v.nm} ${mrOutcome(v)}. ${mrFix(v)}`:`- \`405 ${v.a.m} ${U(v.x)}\` at ${v.x.e.startedDateTime}: Allow: ${mrAllowTxt(v.a)}${v.a.sug?', send '+v.a.sug:''}. ${mrWhy405(v.a,v.x)}`));if(a.mr.items.length>8)L.push(`- …and ${a.mr.items.length-8} more`)}
   if(a.mx.items.length){const SU=u=>red?shortU(u):u;L.push('','**Mixed content (http on an https page)**');a.mx.items.slice(0,8).forEach(m=>L.push(`- ${mxCap(mxShort(m))}: \`${m.x.status||'ERR'} ${m.x.method} ${U(m.x)}\`${m.kind==='down'?' → `'+SU(m.to)+'`':''}${m.page?' on `'+SU(m.page)+'`':''}`));if(a.mx.items.length>8)L.push(`- …and ${a.mx.items.length-8} more`)}
   if(a.cs.groups.length){L.push('','**Content-Security-Policy**');a.cs.groups.slice(0,8).forEach(g=>L.push(`- ${g.mode==='enforce'?'Blocked by':'Report-Only would block, by'} \`${g.used}\`${cspFall(g.vs[0])}: ${g.vs.slice(0,5).map(v=>'`'+(v.x.status||'ERR')+' '+v.x.method+' '+U(v.x)+'`').join(', ')}${g.vs.length>5?' and '+(g.vs.length-5)+' more':''}. Fix: \`${clip(g.fix,400)}\``));if(a.cs.groups.length>8)L.push(`- …and ${a.cs.groups.length-8} more`)}
   if(a.dp.groups.length){const SU=u=>red?shortU(u):u;L.push('','**Deprecated or sunset APIs**');a.dp.groups.slice(0,8).forEach(g=>L.push(`- \`${g.method} ${g.ep}\`${g.xs.length>1?' ×'+g.xs.length:''} (${[...new Set(g.xs.map(x=>x.status||'ERR'))].join('/')}): ${depShort(g)}${g.dep&&g.warn.length?'. Warning: "'+clip(g.warn[0],160)+'"':''}${g.succ?'. Use instead: `'+SU(g.succ)+'`':''}${g.doc?'. Notice: `'+SU(g.doc)+'`':''}`));if(a.dp.groups.length>8)L.push(`- …and ${a.dp.groups.length-8} more`)}
@@ -3185,7 +3320,7 @@ function summary(){
 // CSV of every failed or slow request, in the order they happened, for attaching to a ticket.
 // Cells that a spreadsheet would read as a formula (=, +, -, @, tab, CR) get a leading ' so a crafted HAR can't run one.
 function csvCell(v){let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap){
+function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap,wmap){
   const s=x.status,r=[],pf=cmap?.get(x.i);
   if(pf?.pre)r.push((s===0?'No response (status 0); ':'')+'CORS preflight failed: '+pf.pre.probs.map(p=>p.short).join('; '));
   else if(s===0&&isCxl(x))r.push('Cancelled by the page (net::ERR_ABORTED): '+cxlWhy(cxlInfo().byI.get(x.i),true));
@@ -3206,6 +3341,7 @@ function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,b
   const gq=gmap?.get(x.i);if(gq)r.push(gwShort(gq));
   const yq=ymap?.get(x.i);if(yq)r.push(ctyShort(yq));
   const vq=vmap?.get(x.i);if(vq)r.push(vfShort(vq));
+  const wq=wmap?.get(x.i);if(wq&&(wq.kind!=='lost'||wq.x===x))r.push(mrShort(wq));else if(wq)r.push('Follow-up of '+wq.m+' '+shortU(wq.x.url)+', which a '+wq.x.status+' redirect turned into a '+wq.nm);
   const oq=omap?.get(x.i);if(oq&&(oq.x===x||oq.cb===x))r.push(oiShort(oq));
   if(slowSet.has(x))r.push('Slow (≥ '+(+$('#slow').value||1000)+' ms)');
   return r.join('; ');
@@ -3217,10 +3353,10 @@ function issuesCSV(){
   const kmap=new Map();a.ck.dropped.forEach(c=>kmap.set(c.x.i,[...(kmap.get(c.x.i)||[]),c]));
   const jmap=new Map(a.jw.bad.map(u=>[u.x.i,u])),lmap=new Map(a.lv.failed.map(c=>[c.x.i,c])),mmap=new Map(a.mx.items.map(m=>[m.x.i,mxShort(m)])),dmap=a.dp.byI,pmap=a.cs.byI,qmap=a.hj.byI,tmap=a.mt.byI,bmap=a.bh.byI,zmap=a.hz.byI,umap=a.pz.byI,rmap=new Map(),omap=a.oi.byI;
   [...a.rl.out,...a.rl.near].forEach(g=>{if(!rmap.has(g.minS.x.i))rmap.set(g.minS.x.i,g)});
-  const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
+  const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs,...a.mr.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
   const head=['Finding','Status','Method','URL','Time (ms)','Server wait (ms)','Request ID','Trace IDs','Started'];
   const lines=rows.map(x=>{const rh=x.e.response?.headers,w=x.e.timings?.wait,rid=hdr(rh,'x-request-id')||hdr(rh,'cf-ray');
-    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
+    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI,a.mr.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
   return {n:rows.length,text:'\ufeff'+[head.join(','),...lines].join('\r\n')+'\r\n'};
 }
 function downloadCSV(){
@@ -3727,11 +3863,21 @@ function makeSample(){
     mk('GET',OKERR,302,'text/html',0,{wait:41,recv:1},{rt:'document',st:'Found',gap:240,loc:'/login?sso=failed&reason=access_denied',reqH:{referer:'https://northwind.okta.com/'}}),
     mk('GET','https://app.acmecloud.io/login?sso=failed&reason=access_denied',200,'text/html',LOGIN.length,{wait:38,recv:2},{rt:'document',st:'OK',gap:60,enc:'br',wire:470,body:LOGIN}),
     mk('POST','https://app.chartwell.io/saml/acs',200,'text/html',CWERR.length,{wait:96,recv:1},{rt:'document',st:'OK',gap:4200,dns:19,conn:23,ssl:35,ip:'34.120.177.20',reqH:{'content-type':'application/x-www-form-urlencoded',origin:'https://sso.acmecloud.io',referer:'https://sso.acmecloud.io/'},post:'SAMLResponse='+encodeURIComponent(btoa(samlX))+'&RelayState=%2Fdashboards%2Fweekly-usage',postMime:'application/x-www-form-urlencoded',body:CWERR}));
+  // Back in the app, Dana invites a teammate. The app posts to /invites, but the API's router only knows /invites/ and answers
+  // with a 301 to the slashed URL. The browser follows a 301 on a POST as a GET with no body, and /invites/ only takes POST,
+  // so the invite is never sent and the dialog just sits there. Then she saves her notification settings: the settings page
+  // still sends PUT, but the API moved that resource to PATCH-only updates, and says so in its Allow header.
+  const INV='https://api.acmecloud.io/v2/orgs/org_northwind/invites',inv=api('sendInvite',1841,'InviteDialog',2760);
+  const NOT405=JSON.stringify({detail:'Method "GET" not allowed.'}),SET405=JSON.stringify({error:{code:'method_not_allowed',message:'Method Not Allowed'}});
+  E.push(
+    ini(mk('POST',INV,301,'text/html',0,{wait:19,recv:1},{rt:'fetch',st:'Moved Permanently',gap:3100,loc:INV+'/',reqH:{origin:'https://app.acmecloud.io','content-type':'application/json'},post:'{"email":"sam.ortiz@northwind.co","role":"viewer"}',resH:{'x-request-id':'req_7Hc2X1nVb'}}),inv),
+    ini(mk('GET',INV+'/',405,'application/json',NOT405.length,{wait:22,recv:1},{rt:'fetch',st:'Method Not Allowed',gap:24,reqH:{origin:'https://app.acmecloud.io'},resH:{allow:'POST, OPTIONS','x-request-id':'req_7Hc2X1pWc'},body:NOT405}),inv),
+    ini(mk('PUT','https://api.acmecloud.io/v2/orgs/org_northwind/settings/notifications',405,'application/json',SET405.length,{wait:17,recv:1},{rt:'fetch',st:'Method Not Allowed',gap:2600,reqH:{origin:'https://app.acmecloud.io','content-type':'application/json'},post:'{"digest":"weekly","mentions":true,"export_ready":true}',resH:{allow:'GET, HEAD, PATCH','x-request-id':'req_7Hc2X4kRd'},body:SET405}),api('saveNotificationSettings',1990,'NotificationSettings',2902)));
   return JSON.stringify({log:{version:'1.2',creator:{name:'WebInspector',version:'537.36'},pages:[{startedDateTime:new Date(base).toISOString(),id:'page_1',title:'https://app.acmecloud.io/dashboard',pageTimings:{onContentLoad:1240,onLoad:2310}}],entries:E}},null,2);
 }
 
 $('#sample').onclick=()=>{const s=makeSample();$('#raw').value=s;srcName='acmecloud-sample.har';load(s);setBase(makeWorkingSample(),'acmecloud-working.har',true);toast('Loaded a sample HAR from a fake SaaS dashboard, compared with one where it works')};
-$('#clear').onclick=()=>{entries=[];gwMemo=null;ctyMemo=null;vfMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
+$('#clear').onclick=()=>{entries=[];gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Summary copied as Markdown')}catch{toast('Clipboard blocked by the browser')}};
 $('#csv').onclick=downloadCSV;
 $('#san').onclick=downloadSanitized;
