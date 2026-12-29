@@ -167,6 +167,8 @@ tr.rp.sel td{background:#10201e}tr.rp.sel td:first-child{box-shadow:inset 2px 0 
 @media (max-width:600px){.vf .probs li.w{flex-wrap:wrap;gap:4px 8px}.vf .probs li.w>span:last-child{flex-basis:100%}}
 .mr>b{overflow-wrap:anywhere}.mr>b .pill{vertical-align:1px;margin-left:4px}.mr .probs .mono{overflow-wrap:anywhere}.mr .probs small{color:var(--dim)}.mr .hop .at{flex:none;color:var(--dim);font:12px var(--mono)}
 @media (max-width:600px){.mr .probs li.w{flex-wrap:wrap;gap:4px 8px}.mr .probs li.w>span:last-child{flex-basis:100%}.mr .hop .u small{display:none}}
+.we>b{overflow-wrap:anywhere}.we>b .pill{vertical-align:1px;margin-left:4px}.we .probs .mono{overflow-wrap:anywhere}.we .probs small{color:var(--dim)}.we .hop .at{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim);font:12px var(--mono)}
+@media (max-width:600px){.we .probs li.w{flex-wrap:wrap;gap:4px 8px}.we .probs li.w>span:last-child{flex-basis:100%}.we .hop .at{display:none}}
 .cty>b{overflow-wrap:anywhere}.cty .probs .mono{overflow-wrap:anywhere}
 @media (max-width:600px){.cty .probs li.w{flex-wrap:wrap;gap:4px 8px}.cty .probs li.w>span:last-child{flex-basis:100%}}
 .pzm{position:relative;height:8px;border-radius:4px;background:var(--line);margin:4px 0 3px}.pzm .b{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--info)}.pzm i{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--text)}
@@ -301,7 +303,7 @@ ol.stk li.as{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter
 
 <script>
 const $=s=>document.querySelector(s);
-let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null,mrMemo=null;
+let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null,mrMemo=null,weMemo=null;
 let base=null,cmpMemo=null,cmpAll=false;
 const TCOL={blocked:'#5f6774',dns:'#a371f7',connect:'#f0883e',ssl:'#db61a2',send:'#58a6ff',wait:'#2dd4bf',receive:'#3fb950'};
 
@@ -333,7 +335,7 @@ function load(text){
   const lg=j.log,obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   harInfo={creator:obj(lg.creator),browser:obj(lg.browser),version:typeof lg.version==='string'?lg.version:'',pages:Array.isArray(lg.pages)?lg.pages.filter(p=>p&&typeof p==='object'):[]};
   if(base?.sample)base=null;cmpMemo=null;cmpAll=false;
-  harDoc=j;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
+  harDoc=j;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
 }
 function showErr(m){$('#out').innerHTML='<div class="finding bad"><div><b>Couldn\'t read that</b><span>'+esc(m)+'</span></div></div>';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true}
 
@@ -373,6 +375,7 @@ function analyze(){
   const ct=ctyInfo();if(ct.items.length)F.push(ctyFinding(ct));
   const vf=vfInfo();if(vf.items.length)F.push(vfFinding(vf));
   const mr=mrInfo(),mrF=mrFindings(mr);if(mrF[0]?.[0]==='bad')F.push(mrF.shift());
+  const we=weInfo(),weF=weFindings(we);if(weF[0]?.[0]==='bad')F.push(weF.shift());
   const ck=cookieIssues(),cd=ck.dropped;
   if(cd.length){const c=cd[0],inLoop=cd.filter(y=>y.after?.kind==='loop').length,a4=cd.find(y=>y.after?.kind==='401');
     F.push(['bad',`${cd.length} cookie${cd.length>1?'s':''} the browser will drop`,`First: ${ckName(c)} from ${c.x.method} ${shortU(c.x.url)}: ${c.probs.map(p=>p.short).join('; ')}. A dropped cookie is never stored, so the next request goes out without it.${c.after?.kind==='loop'?` It was set inside the redirect loop, which is why the login never sticks and the customer gets bounced straight back.${inLoop>1?` ${inLoop-1} more ${inLoop>2?'were':'was'} too.`:''}`:inLoop?` ${inLoop} of them ${inLoop>1?'were':'was'} set inside the redirect loop, which is why the login never sticks.`:''}${c.after?.kind==='401'?` The next call to ${shortU(entries[c.after.k].url)} got a 401 because it went out without it.`:a4?` A 401 on ${shortU(entries[a4.after.k].url)} followed ${ckName(a4)}.`:''} The fix is on the server that sends the Set-Cookie header, not in the customer's browser. Each one is listed under Cookies with the exact reason.`])}
@@ -441,10 +444,11 @@ function analyze(){
   if(hzF&&hzF[0]!=='bad')F.push(hzF);
   if(pzF&&pzF[0]!=='bad')F.push(pzF);
   mrF.forEach(f=>F.push(f));
+  weF.forEach(f=>F.push(f));
   if(cx.items.length)F.push(cxlFinding(cx));
   const cm=cmpInfo();if(cm)F.unshift(cmpFinding(cm));
   if(!F.length)F.push(['ok','No obvious network problems','Every request succeeded and nothing crossed the slow threshold. If the bug persists, check the console and the response bodies.']);
-  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf,mr};A.tr=traceRows(A);return A;
+  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf,mr,we};A.tr=traceRows(A);return A;
 }
 
 // Repeated requests: grouped by method, URL and request body, ignoring cache-busting query params (_=, cb=, ts=, nonce=,
@@ -988,13 +992,18 @@ function mxRole(x){
   if(rt==='document')return {k:'iframe',passive:false};
   return {k:MX_RT[rt]||{api:'API call',js:'script',css:'stylesheet',font:'font'}[x.type]||'request',passive:false};
 }
-function mxInfo(){
-  if(mixMemo)return mixMemo;
+// The page a request was made from: its pageref's title, else the last top-level navigation that landed before it, else
+// its Origin header, else the HAR's own page. Shared by the mixed-content and wrong-environment checks.
+function pageFinder(){
   const ord=entries.slice().sort((p,q)=>p.start-q.start||p.i-q.i),isU=s=>/^https?:\/\//i.test(String(s||'').trim());
   const pages=new Map((harInfo?.pages||[]).filter(p=>typeof p.id==='string'&&isU(p.title)).map(p=>[p.id,String(p.title).trim()]));
   const tops=ord.filter(x=>mxTop(x)&&x.status>=200&&x.status<300),envP=envInfo().page,after=(y,x)=>y.start>x.start||(y.start===x.start&&y.i>x.i);
-  const pageOf=x=>{const pr=pages.get(x.e.pageref);if(pr)return pr;let d=null;for(const y of tops){if(!after(x,y))break;d=y}if(d)return d.url;
+  return x=>{const pr=pages.get(x.e.pageref);if(pr)return pr;let d=null;for(const y of tops){if(!after(x,y))break;d=y}if(d)return d.url;
     const o=hdr(x.e.request?.headers,'origin').trim();return isU(o)?o:envP||''};
+}
+function mxInfo(){
+  if(mixMemo)return mixMemo;
+  const ord=entries.slice().sort((p,q)=>p.start-q.start||p.i-q.i),after=(y,x)=>y.start>x.start||(y.start===x.start&&y.i>x.i),pageOf=pageFinder();
   const items=[],seen=new Set(),pageHttp=[],onHttp=[],other=[];
   // Downgrades first, so the http hop a redirect leads to is shown with it rather than on its own.
   ord.forEach(x=>{if(!(x.status>=300&&x.status<400)||!mxSecure(x.url))return;
@@ -2495,6 +2504,100 @@ function mrHTML(v,inDet){
   return `<div class="chain ${lay?'bad':''} mr"><b>${esc(a.m)} ${esc(shortU(x.url))} <span class="pill bad">405 ${esc(clip(x.e.response?.statusText||'Method Not Allowed',40))}</span></b><span class="why">${esc(`Sent ${a.m}; this URL takes ${a.allow?a.allow.length?a.allow.join(', '):'nothing':'(no Allow header)'}.`)}</span><ul class="probs">${li.join('')}</ul>${hop}</div>`;
 }
 
+// Wrong environment: a production page calling a localhost, private-network, dev, staging, sandbox or preview-deploy host,
+// and a staging, dev or preview page calling its own site's production hosts. A host's environment comes from its name:
+// localhost, 127.x, private IPs and .local/.internal/.test names; dev tunnels (ngrok, Cloudflare quick tunnels, localtunnel);
+// preview deploys (Vercel's hashed and -git- URLs, Netlify and Firebase "--" URLs, Cloudflare Pages hashes, pr-123); and
+// dev, staging, stage, stg, uat, qa, test, preprod or sandbox as a whole word in the subdomain (or after a hyphen in the
+// domain, like acme-staging.com, so dev.to or test.com don't count). The .dev TLD is a production TLD and is ignored. A
+// shipped build with the wrong API base URL, a leftover debug endpoint or a vendor's test keys is a hidden cause of "it
+// works for some customers and not others": it works on the network the build came from and fails everywhere else.
+// The page is the request's pageref, else its Origin header (the document that made the call), else the last navigation.
+const WE_L={local:'local network',dev:'development',staging:'staging',sandbox:'sandbox',preview:'preview deploy'};
+const WE_TOK={dev:'dev',devel:'dev',develop:'dev',development:'dev',local:'dev',staging:'staging',stage:'staging',stg:'staging',stag:'staging',uat:'staging',qa:'staging',test:'staging',testing:'staging',preprod:'staging',nonprod:'staging',sandbox:'sandbox',preview:'preview',previews:'preview'};
+const WE_PROD_OK=new Set(['dev.visualwebsiteoptimizer.com']);
+function weEnv(host){
+  const r=String(host||'').toLowerCase(),h=r.startsWith('[')?r.slice(1,r.indexOf(']')>0?r.indexOf(']'):r.length):bareHost(r);if(!h||WE_PROD_OK.has(h))return null;
+  if(h==='::1'||mxLocal(h)||h==='0.0.0.0')return {k:'local',why:'the machine the browser runs on'};
+  if(/^(10\.\d+|192\.168|172\.(1[6-9]|2\d|3[01]))\.\d+\.\d+$/.test(h)||/^f[cd][0-9a-f]{2}:/.test(h))return {k:'local',why:'a private network address'};
+  if(h==='host.docker.internal'||/\.(local|internal|lan|test|localdomain|home\.arpa)$/.test(h))return {k:'local',why:'a local network name'};
+  if(isIP(h))return null;
+  if(/\.(ngrok(-free)?\.(io|app|dev)|trycloudflare\.com|loca\.lt|localtunnel\.me|localhost\.run)$/.test(h))return {k:'dev',why:'a tunnel to a developer\'s machine'};
+  const L=h.split('.'),f=L[0];
+  if(/\.vercel\.app$/.test(h)&&(/-git-/.test(f)||/-[a-z0-9]{9}-/.test(f)))return {k:'preview',why:'a Vercel preview deploy'};
+  if(/\.netlify\.app$/.test(h)&&f.includes('--'))return {k:'preview',why:'a Netlify deploy preview'};
+  if(/\.(web\.app|firebaseapp\.com)$/.test(h)&&f.includes('--'))return {k:'preview',why:'a Firebase preview channel'};
+  if(/\.pages\.dev$/.test(h)&&L.length>3)return {k:'preview',why:'a Cloudflare Pages preview'};
+  const site=siteOf(h),sub=h.slice(0,Math.max(0,h.length-site.length-1)),sl=site.split('.')[0],tk=[];
+  sub.split(/[.-]/).forEach(t=>tk.push(t));if(sl.includes('-'))sl.split('-').forEach(t=>tk.push(t));
+  for(let n=0;n<tk.length;n++){const t=tk[n];
+    if(/^pr\d+$/.test(t)||t==='pr'&&/^\d+$/.test(tk[n+1]||''))return {k:'preview',why:'a pull-request preview'};
+    if(t==='pre'&&/^prod/.test(tk[n+1]||''))return {k:'staging',why:'"pre-prod" in the name'};
+    const w=t.replace(/\d+$/,''),k=WE_TOK[w];if(k)return {k,why:`"${w}" in the name`}}
+  return null;
+}
+function weHostOf(u){try{return new URL(u).host}catch{return ''}}
+function weFailed(x){return x.status===0||x.status>=400}
+// Who made the call: the first frame of its stack that isn't the fetch wrapper, else the HTML tag that loaded it.
+function weWho(x){const it=x.e._initiator,f=ctyFrame(x);if(f)return f;
+  if(it&&it.type==='parser'&&typeof it.url==='string')return 'HTML of '+initLoc({url:it.url,line:initNum(it.lineNumber),col:null});
+  return it&&INIT_T[it.type]?INIT_T[it.type]:''}
+function weInfo(){
+  if(weMemo)return weMemo;
+  const pageOf=pageFinder(),G=new Map(),refs=new Set((harInfo?.pages||[]).map(p=>p.id));
+  entries.forEach(x=>{
+    if(!/^(https?|wss?):/i.test(x.url)||isExt(x.url))return;
+    const o=hdr(x.e.request?.headers,'origin').trim(),page=!refs.has(x.e.pageref)&&/^https?:\/\/[^/]/i.test(o)?o:pageOf(x),ph=weHostOf(page);if(!ph||ph===x.host)return;
+    const pe=weEnv(ph),re=weEnv(x.host),hb=bareHost(x.host);let dir='';
+    if(!pe&&re)dir='down';
+    else if(pe&&pe.k!=='local'&&!re&&!mxTop(x)&&!isIP(hb)&&siteOf(hb)===siteOf(bareHost(ph)))dir='up';
+    if(!dir)return;
+    const key=dir+' '+x.host;let g=G.get(key);
+    if(!g)G.set(key,g={dir,host:x.host,env:dir==='down'?re:pe,page,ph,xs:[],who:new Map()});
+    g.xs.push(x);const w=weWho(x);if(w)g.who.set(w,(g.who.get(w)||0)+1)});
+  const R={local:0,dev:1,staging:2,sandbox:3,preview:4},groups=[...G.values()];
+  groups.forEach(g=>{g.failed=g.xs.filter(weFailed)});
+  groups.sort((p,q)=>(p.dir==='down'?0:1)-(q.dir==='down'?0:1)||(q.failed.length?1:0)-(p.failed.length?1:0)||R[p.env.k]-R[q.env.k]||p.xs[0].start-q.xs[0].start);
+  const byI=new Map();groups.forEach(g=>g.xs.forEach(x=>byI.set(x.i,g)));
+  const down=groups.filter(g=>g.dir==='down'),up=groups.filter(g=>g.dir==='up');
+  return weMemo={groups,down,up,byI,xs:groups.flatMap(g=>g.xs)};
+}
+function weRole(x){return mxTop(x)?'page navigation':mxRole(x).k}
+function weWhy(g){
+  const h=g.host,e=g.env,pe=WE_L[e.k];
+  if(g.dir==='up')return `This ${pe} page called production ${h}, so testing here reads and changes real customer data, and a repro on it isn't isolated from production.`;
+  switch(e.k){
+    case 'local':return `${h} is ${e.why}, so for a customer it points at their own computer or office network, not your servers. The call fails for them and only works on the machine or network the build was made on, which is why it passed testing. Recent Chrome also asks before a public site can reach the local network, and blocks it otherwise.`;
+    case 'dev':return `${h} is a development server (${e.why}): it's only up while someone runs it, often only resolves on the company network, and doesn't know production accounts, so the call works for employees and fails for customers.`;
+    case 'staging':return `${h} is a staging server (${e.why}): it has its own data and accounts and deploys on its own schedule, so production sessions and IDs mean nothing there. The call fails for customers staging doesn't know, or succeeds and quietly serves test data.`;
+    case 'sandbox':return `${h} is a sandbox (${e.why}): a vendor's test environment, so production customers' payments, logins or messages go to a test account and never really happen.`;
+    default:return `${h} is ${e.why}: preview deploys are deleted or password-protected after the pull request merges, so this breaks as soon as that preview goes away, if it hasn't already.`}
+}
+function weFix(g){
+  const w=[...g.who.keys()].find(s=>!/^(HTML parser|Browser|Redirect|Preload|CORS preflight)$|^HTML of /.test(s));
+  if(g.dir==='up')return `Point the ${WE_L[g.env.k]} build at its own backend, or confirm that sharing production here is intended.`;
+  return `Find where the build gets ${g.host} (an API base URL variable such as VITE_API_URL, NEXT_PUBLIC_API_URL or REACT_APP_API_URL, a remote config or feature flag, a hard-coded debug URL${w?', or '+w:''}), point it at production and redeploy.`}
+function weShort(g){return g.dir==='down'?`Production page called a ${WE_L[g.env.k]} host: ${g.host} (${g.env.why})`:`${WE_L[g.env.k][0].toUpperCase()+WE_L[g.env.k].slice(1)} page ${g.ph} called production ${g.host}`}
+function weFindings(c){
+  const F=[],D=c.down,U=c.up,pl=(n,w)=>n+' '+w+(n>1?'s':'');
+  if(D.length){const g=D[0],x=g.failed[0]||g.xs[0],n=D.reduce((s,y)=>s+y.xs.length,0),nf=D.reduce((s,y)=>s+y.failed.length,0),w=weWho(x);
+    const ks=[...new Set(D.map(y=>WE_L[y.env.k]))];
+    F.push([nf||D.some(y=>y.env.k==='local'||y.env.k==='dev')?'bad':'warn',`Production page called ${pl(D.length,ks.length>1?'non-production host':ks[0]+' host')}`,`${pl(n,'call')} from ${g.ph}${nf?`, ${nf} failed`:''}. First: ${weRole(x)} ${shortU(x.url)}${w?' from '+w:''}, ${weFailed(x)?'which failed ('+(x.status||'no response')+')':'which got '+x.status}. ${weWhy(g)} A build shipped with the wrong base URL or a leftover debug endpoint is a common hidden cause of "it works for some customers and not others". ${weFix(g)}${D.length>1?` Also: ${D.slice(1,4).map(y=>y.host+' ('+WE_L[y.env.k]+')').join(', ')}${D.length>4?'…':''}.`:''} Each host is under Environments.`])}
+  if(U.length){const g=U[0],n=U.reduce((s,y)=>s+y.xs.length,0);
+    F.push(['warn',`${WE_L[g.env.k][0].toUpperCase()+WE_L[g.env.k].slice(1)} page called production`,`${pl(n,'call')} from ${g.ph} went to production ${U.slice(0,3).map(y=>y.host).join(', ')}${U.length>3?'…':''}. ${weWhy(g)} ${weFix(g)} Each host is under Environments.`])}
+  return F;
+}
+function weHTML(g,inDet){
+  const D=g.dir==='down',bad=D&&(g.failed.length||g.env.k==='local'||g.env.k==='dev'),n=g.xs.length,nf=g.failed.length;
+  const who=[...g.who].sort((p,q)=>q[1]-p[1]).slice(0,4).map(([w,c])=>`<span class="mono">${esc(w)}</span>${c>1?' <small>×'+c+'</small>':''}`).join(', ');
+  const li=[`<li class="w"><span class="pill ${bad?'bad':'warn'}">why</span><span>${esc(weWhy(g))}</span></li>`];
+  if(who)li.push(`<li class="w"><span class="pill info">from</span><span>${who}</span></li>`);
+  li.push(`<li class="w"><span class="pill info">fix</span><span>${esc(weFix(g))}</span></li>`);
+  const hop=y=>`<li class="hop" data-i="${y.i}" tabindex="0" title="${esc(y.url)}"><span class="arr">↳</span><span class="pill ${weFailed(y)?'bad':y.status>=300?'info':'ok'}">${y.status||'ERR'}</span><span class="u"><b class="mono" style="font-weight:600">${esc(y.method)}</b> ${esc(y.path.split('?')[0])}</span><span class="at">${esc(weWho(y))}</span></li>`;
+  const hops=inDet?'':`<ol class="hops"><li class="hop ghost" title="${esc(g.page)}"><span class="arr">•</span><span class="pill ${D?'ok':'warn'}">page</span><span class="u">${esc(shortU(g.page))}</span></li>${g.xs.slice(0,6).map(hop).join('')}${n>6?`<li class="hop more"><span class="arr"></span><span class="u">…and ${n-6} more</span></li>`:''}</ol>`;
+  return `<div class="chain ${bad?'bad':''} we"><b>${esc(g.host)} <span class="pill ${D?(bad?'bad':'warn'):'info'}">${esc(D?WE_L[g.env.k]:'production')}</span></b><span class="why">${esc(`Called from ${D?'the production':'a '+WE_L[g.env.k]} page ${g.ph} · ${n} call${n>1?'s':''}${nf?', '+nf+' failed':''}${D?' · '+g.env.why:''}`)}</span><ul class="probs">${li.join('')}</ul>${hops}</div>`;
+}
+
 // Rate limits: most APIs say how much of the client's quota is left on every response, long before they start answering
 // 429. Read from X-RateLimit-* and X-Rate-Limit-* (limit, remaining, reset, used; per-resource suffixes like OpenAI's
 // -requests and -tokens become separate buckets), the IETF draft's RateLimit-Limit/-Remaining/-Reset, its newer RateLimit
@@ -3057,6 +3160,8 @@ function render(){
     return `<h3 class="sec">Validation errors · ${v.nf} field${v.nf>1?'s':''} on ${v.items.length} request${v.items.length>1?'s':''}${ap?`, ${ap} with the app sending the wrong shape`:''}${cy?`, ${cy} never read`:''}</h3><div class="chains">${v.items.slice(0,8).map(y=>vfHTML(y)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every 400 and 422 whose error body names the fields it rejected (Rails, Laravel and Django "errors" maps, FastAPI "detail", Spring "fieldErrors", express-validator, zod, JSON:API, RFC 7807 "invalid-params", Google "fieldViolations", Stripe's "param"), each lined up with that field in the request body or query string. "Input" is the customer's own value; "not sent", "renamed" and "wrong type" mean the app and the API disagree about the request's shape, which is a bug for engineering, not something the customer can fix. Secret fields are masked.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.mr.items.length?(()=>{const v=a.mr,pl=(c,w)=>c+' '+w+(c>1?'s':'');
     return `<h3 class="sec">Methods · ${[v.lost.length?pl(v.lost.length,'write')+' turned into GET':'',v.n405.length?v.n405.length+' refused with 405':''].filter(Boolean).join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(y=>mrHTML(y)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every POST, PUT, PATCH or DELETE that a redirect turned into a GET, and every 405 read against its Allow header. Browsers follow a 301 or 302 on a POST, and a 303 on any write, as a GET with no body; only 307 and 308 keep the method and the body. A redirect that only fixes the URL (a trailing slash, http to https, www) means the write never reached the handler. A redirect to a different page after a form post is the normal Post/Redirect/Get pattern and isn't flagged. CORS preflights refused with 405 are under CORS.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
+  ${a.we.groups.length?(()=>{const v=a.we,nd=v.down.reduce((s,g)=>s+g.xs.length,0),nu=v.up.reduce((s,g)=>s+g.xs.length,0),pl=(n,w)=>n+' '+w+(n>1?'s':'');
+    return `<h3 class="sec">Environments · ${[nd?pl(nd,'call')+' from production to '+pl(v.down.length,'non-production host'):'',nu?pl(nu,'call')+' from non-production to production':''].filter(Boolean).join(', ')}</h3><div class="chains">${v.groups.slice(0,8).map(g=>weHTML(g)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every call from a production page to a host whose name marks it as localhost or a private address, a dev tunnel, a development, staging, QA or sandbox server, or a preview deploy (Vercel, Netlify, Firebase, Cloudflare Pages, pr-123), grouped by host with the script that made each call. Also the other way round: a staging, dev or preview page calling its own site's production hosts. The page's environment comes from its own host name, so a production site on a name like staging.example.com would be read as staging. Click a request to see its headers and timing.${v.groups.length>8?` Showing the first 8 of ${v.groups.length}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.mx.items.length?(()=>{const v=a.mx,parts=[v.active.length?v.active.length+' active':'',v.down.length?v.down.length+' https → http':'',v.passive.length?v.passive.length+' passive':''].filter(Boolean);
     return `<h3 class="sec">Mixed content · ${parts.join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(mxHTML).join('')}</div><p class="note" style="margin:-6px 0 14px">Every http:// or ws:// request made from an https page, and every https response that redirected down to http. Active content (scripts, API calls, iframes, stylesheets, fonts, sockets) is blocked outright; images, audio and video only cost the padlock. localhost counts as secure, as it does in browsers. Click a request to see its headers and timing.${v.items.length>8?` Showing 8 of ${v.items.length}.`:''}</p>`})():''}
   ${a.cs.policies?(()=>{const v=a.cs,parts=[v.enfX.length?v.enfX.length+' blocked':'',v.repX.length?v.repX.length+' report-only':''].filter(Boolean);
@@ -3133,6 +3238,7 @@ function detail(x){
   <div class="legend">${Object.keys(TCOL).filter(k=>t[k]>0).map(k=>`<span><i style="background:${TCOL[k]}"></i>${k} ${fmtMs(t[k])}</span>`).join('')}</div>
   ${ini.stack}
   ${(v=>v?`<h3 class="sec">Validation errors</h3><div class="chains">${vfHTML(v,1)}</div>`:'')(view?.a?.vf?.byI.get(x.i))}
+  ${(g=>g?`<h3 class="sec">${g.dir==='down'?'Call to a '+esc(WE_L[g.env.k])+' host':'Call to production from '+esc(WE_L[g.env.k])}</h3><div class="chains">${weHTML(g,1)}</div>`:'')(view?.a?.we?.byI.get(x.i))}
   ${(v=>v?`<h3 class="sec">${v.kind==='lost'?'Write turned into a GET':'405 Method Not Allowed'}</h3><div class="chains">${mrHTML(v,1)}</div>`:'')(view?.a?.mr?.byI.get(x.i))}
   ${payHTML(x)}
   ${curlHTML(x)}
@@ -3299,6 +3405,7 @@ function summary(){
   if(a.ct.items.length){L.push('','**Rejected for the wrong Content-Type or an unreadable body**');a.ct.items.slice(0,6).forEach(v=>L.push(`- \`${v.x.status} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${ctyShort(v)}${v.msg?' (server said: "'+clip(v.msg,140)+'")':''}`));if(a.ct.items.length>6)L.push(`- …and ${a.ct.items.length-6} more`)}
   if(a.vf.items.length){L.push('','**Validation errors, field by field**');a.vf.items.slice(0,6).forEach(v=>{L.push(`- \`${v.x.status} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${VF_K[v.kind]}`);v.fields.slice(0,8).forEach(f=>L.push(`  - ${vfLineT(f,red,true)}`));if(v.fields.length>8)L.push(`  - …and ${v.fields.length-8} more fields`)});if(a.vf.items.length>6)L.push(`- …and ${a.vf.items.length-6} more`)}
   if(a.mr.items.length){const SU=u=>red?shortU(u):u;L.push('','**Writes turned into GET by a redirect, and 405s**');a.mr.items.slice(0,8).forEach(v=>L.push(v.kind==='lost'?`- \`${v.x.status} ${v.m} ${U(v.x)}\` at ${v.x.e.startedDateTime} → \`${v.nm} ${SU(v.to||'')}\`${v.end?' ('+(v.end.status||'ERR')+')':''}: ${mrWhyL(v)}; the ${v.nm} ${mrOutcome(v)}. ${mrFix(v)}`:`- \`405 ${v.a.m} ${U(v.x)}\` at ${v.x.e.startedDateTime}: Allow: ${mrAllowTxt(v.a)}${v.a.sug?', send '+v.a.sug:''}. ${mrWhy405(v.a,v.x)}`));if(a.mr.items.length>8)L.push(`- …and ${a.mr.items.length-8} more`)}
+  if(a.we.groups.length){L.push('','**Calls to the wrong environment**');a.we.groups.slice(0,8).forEach(g=>{const x=g.failed[0]||g.xs[0],w=[...g.who.keys()];L.push(`- ${weShort(g)}: ${g.xs.length} call${g.xs.length>1?'s':''}${g.failed.length?', '+g.failed.length+' failed':''}; first \`${x.status||'ERR'} ${x.method} ${U(x)}\`${w.length?' from '+w.slice(0,3).map(s=>'`'+s+'`').join(', '):''}`)});if(a.we.groups.length>8)L.push(`- …and ${a.we.groups.length-8} more`)}
   if(a.mx.items.length){const SU=u=>red?shortU(u):u;L.push('','**Mixed content (http on an https page)**');a.mx.items.slice(0,8).forEach(m=>L.push(`- ${mxCap(mxShort(m))}: \`${m.x.status||'ERR'} ${m.x.method} ${U(m.x)}\`${m.kind==='down'?' → `'+SU(m.to)+'`':''}${m.page?' on `'+SU(m.page)+'`':''}`));if(a.mx.items.length>8)L.push(`- …and ${a.mx.items.length-8} more`)}
   if(a.cs.groups.length){L.push('','**Content-Security-Policy**');a.cs.groups.slice(0,8).forEach(g=>L.push(`- ${g.mode==='enforce'?'Blocked by':'Report-Only would block, by'} \`${g.used}\`${cspFall(g.vs[0])}: ${g.vs.slice(0,5).map(v=>'`'+(v.x.status||'ERR')+' '+v.x.method+' '+U(v.x)+'`').join(', ')}${g.vs.length>5?' and '+(g.vs.length-5)+' more':''}. Fix: \`${clip(g.fix,400)}\``));if(a.cs.groups.length>8)L.push(`- …and ${a.cs.groups.length-8} more`)}
   if(a.dp.groups.length){const SU=u=>red?shortU(u):u;L.push('','**Deprecated or sunset APIs**');a.dp.groups.slice(0,8).forEach(g=>L.push(`- \`${g.method} ${g.ep}\`${g.xs.length>1?' ×'+g.xs.length:''} (${[...new Set(g.xs.map(x=>x.status||'ERR'))].join('/')}): ${depShort(g)}${g.dep&&g.warn.length?'. Warning: "'+clip(g.warn[0],160)+'"':''}${g.succ?'. Use instead: `'+SU(g.succ)+'`':''}${g.doc?'. Notice: `'+SU(g.doc)+'`':''}`));if(a.dp.groups.length>8)L.push(`- …and ${a.dp.groups.length-8} more`)}
@@ -3320,7 +3427,7 @@ function summary(){
 // CSV of every failed or slow request, in the order they happened, for attaching to a ticket.
 // Cells that a spreadsheet would read as a formula (=, +, -, @, tab, CR) get a leading ' so a crafted HAR can't run one.
 function csvCell(v){let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap,wmap){
+function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap,wmap,emap){
   const s=x.status,r=[],pf=cmap?.get(x.i);
   if(pf?.pre)r.push((s===0?'No response (status 0); ':'')+'CORS preflight failed: '+pf.pre.probs.map(p=>p.short).join('; '));
   else if(s===0&&isCxl(x))r.push('Cancelled by the page (net::ERR_ABORTED): '+cxlWhy(cxlInfo().byI.get(x.i),true));
@@ -3342,6 +3449,7 @@ function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,b
   const yq=ymap?.get(x.i);if(yq)r.push(ctyShort(yq));
   const vq=vmap?.get(x.i);if(vq)r.push(vfShort(vq));
   const wq=wmap?.get(x.i);if(wq&&(wq.kind!=='lost'||wq.x===x))r.push(mrShort(wq));else if(wq)r.push('Follow-up of '+wq.m+' '+shortU(wq.x.url)+', which a '+wq.x.status+' redirect turned into a '+wq.nm);
+  const eq=emap?.get(x.i);if(eq)r.push(weShort(eq));
   const oq=omap?.get(x.i);if(oq&&(oq.x===x||oq.cb===x))r.push(oiShort(oq));
   if(slowSet.has(x))r.push('Slow (≥ '+(+$('#slow').value||1000)+' ms)');
   return r.join('; ');
@@ -3353,10 +3461,10 @@ function issuesCSV(){
   const kmap=new Map();a.ck.dropped.forEach(c=>kmap.set(c.x.i,[...(kmap.get(c.x.i)||[]),c]));
   const jmap=new Map(a.jw.bad.map(u=>[u.x.i,u])),lmap=new Map(a.lv.failed.map(c=>[c.x.i,c])),mmap=new Map(a.mx.items.map(m=>[m.x.i,mxShort(m)])),dmap=a.dp.byI,pmap=a.cs.byI,qmap=a.hj.byI,tmap=a.mt.byI,bmap=a.bh.byI,zmap=a.hz.byI,umap=a.pz.byI,rmap=new Map(),omap=a.oi.byI;
   [...a.rl.out,...a.rl.near].forEach(g=>{if(!rmap.has(g.minS.x.i))rmap.set(g.minS.x.i,g)});
-  const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs,...a.mr.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
+  const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs,...a.mr.xs,...a.we.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
   const head=['Finding','Status','Method','URL','Time (ms)','Server wait (ms)','Request ID','Trace IDs','Started'];
   const lines=rows.map(x=>{const rh=x.e.response?.headers,w=x.e.timings?.wait,rid=hdr(rh,'x-request-id')||hdr(rh,'cf-ray');
-    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI,a.mr.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
+    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI,a.mr.byI,a.we.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
   return {n:rows.length,text:'\ufeff'+[head.join(','),...lines].join('\r\n')+'\r\n'};
 }
 function downloadCSV(){
@@ -3873,11 +3981,21 @@ function makeSample(){
     ini(mk('POST',INV,301,'text/html',0,{wait:19,recv:1},{rt:'fetch',st:'Moved Permanently',gap:3100,loc:INV+'/',reqH:{origin:'https://app.acmecloud.io','content-type':'application/json'},post:'{"email":"sam.ortiz@northwind.co","role":"viewer"}',resH:{'x-request-id':'req_7Hc2X1nVb'}}),inv),
     ini(mk('GET',INV+'/',405,'application/json',NOT405.length,{wait:22,recv:1},{rt:'fetch',st:'Method Not Allowed',gap:24,reqH:{origin:'https://app.acmecloud.io'},resH:{allow:'POST, OPTIONS','x-request-id':'req_7Hc2X1pWc'},body:NOT405}),inv),
     ini(mk('PUT','https://api.acmecloud.io/v2/orgs/org_northwind/settings/notifications',405,'application/json',SET405.length,{wait:17,recv:1},{rt:'fetch',st:'Method Not Allowed',gap:2600,reqH:{origin:'https://app.acmecloud.io','content-type':'application/json'},post:'{"digest":"weekly","mentions":true,"export_ready":true}',resH:{allow:'GET, HEAD, PATCH','x-request-id':'req_7Hc2X4kRd'},body:SET405}),api('saveNotificationSettings',1990,'NotificationSettings',2902)));
+  // Last week's release went out with two staging and dev URLs in the production build. The feature-flag client still points
+  // at the staging flag service, which answers (CORS allows any acmecloud.io origin), so Northwind gets staging's flags. The
+  // new usage-alerts card calls the dev API, whose name only resolves on Acme's office network: it worked for everyone who
+  // tested it and fails for every customer. And the "What's new" panel shows an image pasted from a developer's laptop.
+  const FLAGS=JSON.stringify({env:'staging',flags:{bulk_export_v2:true,usage_alerts:true,new_billing_page:false}});
+  const onPg=e=>{e.pageref='page_1';return e};
+  E.push(
+    onPg(ini(mk('GET','https://flags.staging.acmecloud.io/v1/flags?client=web&org=org_northwind',200,'application/json',FLAGS.length,{wait:64,recv:1},{rt:'fetch',gap:1400,dns:21,conn:24,ssl:33,ip:'35.190.12.88',reqH:{origin:'https://app.acmecloud.io'},resH:{'access-control-allow-origin':'https://app.acmecloud.io',vary:'Origin','cache-control':'no-store'},body:FLAGS}),api('loadFeatureFlags',2210,'App',118))),
+    onPg(ini(mk('GET','https://api.dev.acmecloud.io/v2/orgs/org_northwind/usage-alerts',0,'',0,{wait:-1,recv:-1},{rt:'fetch',gap:30,dns:312,ip:'',err:'net::ERR_NAME_NOT_RESOLVED',reqH:{origin:'https://app.acmecloud.io'}}),api('fetchUsageAlerts',2388,'UsageAlertsCard',3011))),
+    onPg(ini(mk('GET','http://localhost:3000/uploads/whats-new-nov.png',0,'image/png',0,{wait:-1,recv:-1},{rt:'image',gap:220,ip:'',err:'net::ERR_CONNECTION_REFUSED'}),{type:'script',stack:{callFrames:[fr('renderWhatsNew',MAIN,3120,14)]}})));
   return JSON.stringify({log:{version:'1.2',creator:{name:'WebInspector',version:'537.36'},pages:[{startedDateTime:new Date(base).toISOString(),id:'page_1',title:'https://app.acmecloud.io/dashboard',pageTimings:{onContentLoad:1240,onLoad:2310}}],entries:E}},null,2);
 }
 
 $('#sample').onclick=()=>{const s=makeSample();$('#raw').value=s;srcName='acmecloud-sample.har';load(s);setBase(makeWorkingSample(),'acmecloud-working.har',true);toast('Loaded a sample HAR from a fake SaaS dashboard, compared with one where it works')};
-$('#clear').onclick=()=>{entries=[];gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
+$('#clear').onclick=()=>{entries=[];gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Summary copied as Markdown')}catch{toast('Clipboard blocked by the browser')}};
 $('#csv').onclick=downloadCSV;
 $('#san').onclick=downloadSanitized;
