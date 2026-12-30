@@ -153,8 +153,9 @@ tr.rp.sel td{background:#10201e}tr.rp.sel td:first-child{box-shadow:inset 2px 0 
 @media (max-width:600px){.csp .hop .u small{display:none}}
 .hj>b{overflow-wrap:anywhere}
 @media (max-width:600px){.hj .hop .u small{display:none}}
+.sd>b{overflow-wrap:anywhere}.sd pre.out{white-space:pre-wrap;word-break:break-word}.sd .probs li>span:last-child{overflow-wrap:anywhere;min-width:0}
 .mt>b{overflow-wrap:anywhere}.mt pre.out{white-space:pre-wrap;word-break:break-word}.mt .probs .mono{overflow-wrap:anywhere}
-@media (max-width:600px){.mt .hop .u small{display:none}}
+@media (max-width:600px){.mt .hop .u small{display:none}.sd .hop .u small{display:none}}
 .bh>b{overflow-wrap:anywhere}.bh pre.out{white-space:pre-wrap;word-break:break-word}.bh .probs .mono{overflow-wrap:anywhere}
 @media (max-width:600px){.bh .hop .u small{display:none}}
 .ne>b{overflow-wrap:anywhere}.ne>b .pill{vertical-align:1px;margin-left:4px}.ne .hop .at{flex:none;color:var(--dim);font:12px var(--mono)}
@@ -303,7 +304,7 @@ ol.stk li.as{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter
 
 <script>
 const $=s=>document.querySelector(s);
-let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null,mrMemo=null,weMemo=null;
+let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null,mrMemo=null,weMemo=null,sdMemo=null;
 let base=null,cmpMemo=null,cmpAll=false;
 const TCOL={blocked:'#5f6774',dns:'#a371f7',connect:'#f0883e',ssl:'#db61a2',send:'#58a6ff',wait:'#2dd4bf',receive:'#3fb950'};
 
@@ -335,7 +336,7 @@ function load(text){
   const lg=j.log,obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   harInfo={creator:obj(lg.creator),browser:obj(lg.browser),version:typeof lg.version==='string'?lg.version:'',pages:Array.isArray(lg.pages)?lg.pages.filter(p=>p&&typeof p==='object'):[]};
   if(base?.sample)base=null;cmpMemo=null;cmpAll=false;
-  harDoc=j;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
+  harDoc=j;cxlMemo=null;mtMemo=null;sdMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
 }
 function showErr(m){$('#out').innerHTML='<div class="finding bad"><div><b>Couldn\'t read that</b><span>'+esc(m)+'</span></div></div>';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true}
 
@@ -361,6 +362,7 @@ function analyze(){
   const dp=depInfo(),dpF=dp.groups.length?depFinding(dp):null;if(dpF&&dpF[0]==='bad')F.push(dpF);
   const hid=hiddenErrors();
   if(hid.length){const h=hid[0],st=[...new Set(hid.map(y=>y.x.status))].join('/'),gq=hid.some(y=>y.gql);F.push(['bad',`${hid.length} error${hid.length>1?'s':''} hidden inside ${st} response${hid.length>1?'s':''}`,`${hid.length>1?'These requests':'This request'} returned ${st}, so ${hid.length>1?'they don\'t':'it doesn\'t'} count as failed, but the JSON body says something went wrong. First: ${h.x.method} ${shortU(h.x.url)}${h.op?' ('+h.op+')':''}: "${clip(h.items[0].msg,140).replace(/[.!]+$/,'')}". This is often the real bug behind "the page loads but my data never shows up" or a button that silently does nothing. Escalate with the endpoint${gq?', the GraphQL operation':''} and the error message, not the status code.${hid.length>1?` ${hid.length-1} more below.`:''}`])}
+  const sd=sdInfo();if(sd.groups.length)F.push(sdFinding(sd));
   const hj=hjInfo();if(hj.items.length)F.push(hjFinding(hj));
   const mt=mtInfo();if(mt.items.length)F.push(mtFinding(mt));
   if(bh.items.length)F.push(bhFinding(bh));
@@ -448,7 +450,7 @@ function analyze(){
   if(cx.items.length)F.push(cxlFinding(cx));
   const cm=cmpInfo();if(cm)F.unshift(cmpFinding(cm));
   if(!F.length)F.push(['ok','No obvious network problems','Every request succeeded and nothing crossed the slow threshold. If the bug persists, check the console and the response bodies.']);
-  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf,mr,we};A.tr=traceRows(A);return A;
+  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf,mr,we,sd};A.tr=traceRows(A);return A;
 }
 
 // Repeated requests: grouped by method, URL and request body, ignoring cache-busting query params (_=, cb=, ts=, nonce=,
@@ -724,6 +726,105 @@ function mtHTML(v){
   <ul class="probs"><li><span class="pill ${v.sev}">got</span><span class="mono">${esc(v.mime||'(none)')}${v.nos?' · nosniff':''}</span></li><li><span class="pill ok">needs</span><span class="mono">${esc(v.need)}</span></li>${v.title?`<li><span class="pill">title</span><span>${esc(v.title)}</span></li>`:''}<li><span class="pill info">fix</span><span>${esc(mtFix(v))}</span></li></ul>
   <span class="lbl">What the customer's console says</span><pre class="out">${esc(mtConsole(v))}</pre>
   <ol class="hops">${o!==x?hop(o,'•','<span class="pill">asked for</span>'):''}${hop(x,o!==x?'↳':'•','<span class="pill">open body</span>')}</ol></div>`;
+}
+
+// Stale page after a deploy: a tab still running an old build asks for content-hashed JS and CSS chunks (lazy routes,
+// code-split components) that the deploy deleted. They come back 404 or 410 (or a storage bucket's 403), or the catch-all
+// route answers with the app's index.html. The app throws ChunkLoadError or "Failed to fetch dynamically imported module",
+// usually a blank route or a button that does nothing, and only for customers whose tab was open across the deploy. Each
+// miss is tied to the page the tab is running (the last top-level navigation before it) and to how that index.html got
+// there: from the server, a CDN's cache, the browser cache or a service worker, with its Date, Last-Modified, ETag and
+// Cache-Control. A newer build is confirmed when the index.html served in place of a missing chunk, or a later load of the
+// same page, links different bundles than the tab is running, or carries a different ETag or a newer Last-Modified.
+function sdHashy(s){return !/^\d+x\d+$/i.test(s)&&!/^[a-z]{1,3}\d+$/i.test(s)&&/\d/.test(s)&&((/^[0-9a-f]{4,}$/i.test(s)&&/[a-f]/i.test(s))||(/^[A-Za-z0-9]{8,40}$/.test(s)&&/[A-Za-z]/.test(s)))}
+function sdFile(u){try{const f=new URL(u).pathname.split('/').pop();try{return decodeURIComponent(f)||u}catch{return f||u}}catch{return String(u)}}
+function sdStem(u){let f;try{f=new URL(u).pathname.split('/').pop()||''}catch{f=String(u)}const t=f.split(/([.\-_])/),w=[];
+  for(let k=0;k<t.length;k+=2){if(k>0&&k<t.length-1&&sdHashy(t[k]))continue;w.push((k>0?t[k-1]:'')+t[k])}return w.join('')}
+function sdAssets(html,baseU){const out=new Set(),re=/<(?:script|link)\b[^>]*?\s(?:src|href)\s*=\s*["']([^"']+)["']/gi,s=String(html||'').slice(0,500000);let m;
+  while((m=re.exec(s))){const u=normU(m[1],baseU);if(u&&/^https?:/i.test(u)&&/\.(m?js|css)$/i.test(u.split('?')[0])&&fingerprinted(u))out.add(u)}return [...out]}
+function sdCDN(H){const xc=hdr(H,'x-cache').trim(),cf=hdr(H,'cf-cache-status').trim(),vc=hdr(H,'x-vercel-cache').trim(),ag=+hdr(H,'age');
+  if(/\bhit\b/i.test(xc))return 'x-cache: '+xc;if(/^(hit|stale|updating|revalidated)$/i.test(cf))return 'cf-cache-status: '+cf;
+  if(/^(hit|stale|prerender)$/i.test(vc))return 'x-vercel-cache: '+vc;return ag>0?'Age: '+Math.round(ag):''}
+function sdDay(v){const t=Date.parse(v);return isNaN(t)?v:depDay(t/1000)}
+function sdInfo(){
+  if(sdMemo)return sdMemo;
+  const mt=mtInfo(),ord=entries.slice().sort((p,q)=>p.start-q.start||p.i-q.i),after=(y,x)=>y.start>x.start||(y.start===x.start&&y.i>x.i);
+  const tops=ord.filter(x=>mxTop(x)&&((x.status>=200&&x.status<300)||x.status===304)),G=new Map();
+  ord.forEach(x=>{
+    if(String(x.method).toUpperCase()!=='GET'||isExt(x.url)||!/^https?:/i.test(x.url)||!fingerprinted(x.url))return;
+    const k=mtDest(x);if(!k)return;
+    const s=x.status,H=x.e.response?.headers,v=mt.byI.get(x.i);let how='';
+    if(s===404||s===410)how='gone';
+    else if(s===403&&(/amazons3|uploadserver/i.test(hdr(H,'server'))||/<Code>(AccessDenied|NoSuchKey)<\/Code>/.test(bodyOf(x).slice(0,4000))))how='gone';
+    else if(v&&v.o===x&&v.cause==='spa')how='shell';
+    if(!how)return;
+    let doc=null;for(const y of tops){if(!after(x,y))break;doc=y}
+    const key=doc?'d'+doc.i:'h'+x.host;let g=G.get(key);
+    if(!g)G.set(key,g={doc,host:doc?doc.host:x.host,misses:[]});
+    g.misses.push({x,k,how,v:how==='shell'?v:null,r:how==='shell'?v.x:x})});
+  const groups=[...G.values()],byI=new Map(),hostOf=u=>{try{return new URL(u).host}catch{return ''}};
+  groups.forEach(g=>{const d=g.doc,H=d?d.e.response?.headers:null;
+    g.src=d?cacheSrc(d):null;g.cdn=d?sdCDN(H):'';
+    ['date','last-modified','etag','cache-control'].forEach(n=>g[n]=d?hdr(H,n).trim():'');
+    const mine=new Set(d?sdAssets(bodyOf(d),d.url):[]),du=d?normU(d.url):null;
+    if(d)ord.forEach(y=>{const it=y.e._initiator;if(!(y.status>=200&&y.status<300)||!mtDest(y)||!fingerprinted(y.url)||mt.byI.has(y.i))return;
+      if(it&&it.type==='parser'&&normU(String(it.url||''))===du)mine.add(normU(y.url))});
+    const cur=g.misses.filter(m=>m.how==='shell').map(m=>m.r);
+    if(d){const rl=tops.find(y=>after(y,d)&&normU(y.url)===du&&(!cacheSrc(y)||cacheSrc(y).how==='swnet'));if(rl)cur.push(rl)}
+    g.newer=null;
+    for(const c of cur){const H2=c.e.response?.headers,et=hdr(H2,'etag').trim(),lm=hdr(H2,'last-modified').trim(),pairs=[];
+      sdAssets(bodyOf(c),c.url).forEach(u=>{if(mine.has(u))return;const st=sdStem(u),h=hostOf(u),p=[...mine].find(w=>sdStem(w)===st&&hostOf(w)===h);if(p)pairs.push([p,u])});
+      const lmN=Date.parse(lm),lmO=Date.parse(g['last-modified']),etD=!!(et&&g.etag&&et.replace(/^W\//,'')!==g.etag.replace(/^W\//,'')),lmD=!isNaN(lmN)&&!isNaN(lmO)&&lmN>lmO;
+      if(pairs.length||etD||lmD){g.newer={x:c,via:g.misses.some(m=>m.r===c)?'shell':'reload',pairs,et:etD?et:'',lm:lmD?lm:'',ahead:lmD?(lmN-lmO)/1000:0};break}}
+    g.misses.forEach(m=>{byI.set(m.x.i,{g,m});if(m.r!==m.x&&!byI.has(m.r.i))byI.set(m.r.i,{g,m})});
+    if(d&&!byI.has(d.i))byI.set(d.i,{g,doc:true})});
+  groups.sort((p,q)=>p.misses[0].x.start-q.misses[0].x.start);
+  const xs=groups.flatMap(g=>g.misses.map(m=>m.x));
+  return sdMemo={groups,byI,xs,n:xs.length};
+}
+function sdSW(g){return !!(g.src&&g.src.how==='sw')}
+function sdSrc(g){const c=g.src;if(!g.doc)return 'isn\'t in this HAR, so the tab was loaded before recording started';
+  if(c&&c.how==='sw')return 'came from the service worker'+(c.sub==='cache-storage'?' (its Cache Storage)':'')+', not the server';
+  if(c&&/^(memory|disk|cache)$/.test(c.how))return 'came from the browser cache, not the server';
+  if(c&&c.how==='reval')return 'was revalidated with a 304, so the browser kept its cached copy';
+  if(g.cdn)return `came from the CDN's cache (${g.cdn}), not your server`;
+  return 'came from the server'}
+function sdMeta(g){return [g.date?'Date '+sdDay(g.date):'',g['last-modified']?'Last-Modified '+sdDay(g['last-modified']):'',g.etag?'ETag '+g.etag:'',g['cache-control']?'Cache-Control: '+g['cache-control']:'no Cache-Control'].filter(Boolean)}
+function sdTag(m){return m.how==='gone'?String(m.x.status):'index.html instead'}
+function sdGot(m){return m.how==='gone'?`came back ${m.x.status}${m.x.status===403?' (a storage bucket\'s answer for a file that isn\'t there)':''}`:`came back as the app's index.html with a ${m.r.status}${m.r!==m.x?' after a redirect':''}${m.v&&m.v.nos?', and nosniff made the browser refuse it':''}`}
+function sdNewer(g){const n=g.newer;if(!n)return '';const p=n.pairs[0],bits=[];
+  if(n.lm)bits.push(`is ${fmtDur(n.ahead)} newer (Last-Modified ${sdDay(n.lm)})`);else if(n.et)bits.push(`has a different ETag (${n.et})`);
+  if(p)bits.push(`links ${sdFile(p[1])}, while this tab is running ${sdFile(p[0])}`);
+  return `${n.via==='shell'?'The index.html the server sent in place of a missing file':'A later load of the same page'} ${bits.join(' and ')}, so a newer build is live.`}
+function sdNow(g){return `Have the customer ${sdSW(g)?'unregister the service worker (DevTools → Application → Service workers → Unregister, or Clear site data), then ':''}do a hard reload (Ctrl+Shift+R, or Cmd+Shift+R on a Mac) to get the current build.`}
+function sdFix(g){const cc=g['cache-control'],ok=/no-cache|no-store|max-age=0\b/i.test(cc),P=[];
+  if(!ok||g.cdn||sdSW(g))P.push(`serve index.html with Cache-Control: no-cache${g.doc?` (it was sent with ${cc?'Cache-Control: '+cc:'no Cache-Control'})`:''} so browsers${g.cdn?' and the CDN':''} check for a new one on every load, while hashed files stay immutable`);
+  if(g.cdn)P.push('invalidate the CDN\'s copy of index.html on every deploy');
+  if(sdSW(g))P.push('have the service worker fetch index.html network-first');
+  P.push('keep the previous build\'s hashed files for a few days after each deploy');
+  P.push('catch ChunkLoadError (vite:preloadError in Vite) and reload the page once');
+  return 'So it can\'t happen again: '+P.join('; ')+'.'}
+function sdConsole(m){const u=m.x.url,st=sdStem(u).replace(/\.(m?js|css)$/i,''),pre=m.how==='shell'&&m.v?mtConsole(m.v)+'\n':'';
+  if(m.k==='style')return pre+`Loading CSS chunk ${st} failed.\n(${u})`;
+  return pre+`ChunkLoadError: Loading chunk ${st} failed.\n(error: ${u})\n(in a Vite app: TypeError: Failed to fetch dynamically imported module: ${u})`}
+function sdShort(m){return `Stale page after a deploy: ${m.k==='script'?'script':'stylesheet'} ${sdFile(m.x.url)} from an old build (${m.how==='gone'?m.x.status:'got index.html instead'})`}
+function sdFinding(sd){
+  const g=sd.groups[0],m=g.misses[0],n=sd.n,nm=g.misses.length,sure=!!(g.newer||g.cdn||(g.src&&/^(sw|memory|disk|cache)$/.test(g.src.how)));
+  const files=g.misses.slice(0,2).map(y=>sdFile(y.x.url)).join(' and ')+(nm>2?` and ${nm-2} more`:'');
+  const pg=g.doc?`The page's index.html (${shortU(g.doc.url)}) ${sdSrc(g)}${g['last-modified']?', Last-Modified '+sdDay(g['last-modified']):''}.`:`The page's own index.html ${sdSrc(g)}, likely before the deploy.`;
+  return ['bad',`Stale page after a deploy: ${n} file${n>1?'s':''} from an old build ${n>1?'are':'is'} gone`,
+    `${sure?'The tab is':'This looks like a tab'} still running an older build of ${g.host}: it asked for ${files}, which the server no longer has. First: the ${m.k==='script'?'script':'stylesheet'} ${sdFile(m.x.url)} ${sdGot(m)}. ${pg} ${sdNewer(g)} In the app this shows up as a ChunkLoadError or "Failed to fetch dynamically imported module": a route that stays blank or a button that does nothing, and only for customers whose page was open, or cached, across the deploy. ${sdNow(g)} ${sdFix(g)}${sd.groups.length>1?` ${sd.groups.length-1} more page${sd.groups.length>2?'s':''} under Stale page after a deploy.`:' Details under Stale page after a deploy.'}`.replace(/ {2,}/g,' ')];
+}
+function sdHTML(g){
+  const pc=s=>s>=400||s===0?'bad':s>=300?'info':'ok',ul=u=>{try{const y=new URL(u);return `<small>${esc(y.host)}</small> ${esc(y.pathname)}`}catch{return esc(u)}},n=g.misses.length,src=sdSrc(g);
+  const stale=g.doc&&(g.cdn||(g.src&&g.src.how!=='swnet'));
+  const li=[`<li><span class="pill ${stale?'warn':''}">index.html</span><span>${esc(src[0].toUpperCase()+src.slice(1)+(g.doc?' · '+sdMeta(g).join(' · '):''))}</span></li>`];
+  if(g.newer)li.push(`<li><span class="pill bad">newer build</span><span>${esc(sdNewer(g))}</span></li>`);
+  li.push(`<li><span class="pill info">now</span><span>${esc(sdNow(g))}</span></li><li><span class="pill info">fix</span><span>${esc(sdFix(g))}</span></li>`);
+  const hop=(y,arr,tag)=>`<li class="hop" data-i="${y.i}" tabindex="0" title="${esc(y.url)}"><span class="arr">${arr}</span><span class="pill ${pc(y.status)}">${y.status||'ERR'}</span><span class="u"><b class="mono" style="font-weight:600">${esc(y.method)}</b> ${ul(y.url)}</span>${tag}</li>`;
+  return `<div class="chain bad sd"><b>Old build of ${esc(g.host)}${g.doc?' · '+esc(shortU(g.doc.url)):''}</b><span class="why">${esc(`${n} hashed file${n>1?'s':''} the server no longer has: ${g.misses.slice(0,4).map(m=>sdFile(m.x.url)+' ('+sdTag(m)+')').join(', ')}${n>4?'…':''}`)}</span>
+  <ul class="probs">${li.join('')}</ul><span class="lbl">What the customer's console says</span><pre class="out">${esc(sdConsole(g.misses[0]))}</pre>
+  <ol class="hops">${g.doc?hop(g.doc,'•','<span class="pill">page</span>'):''}${g.misses.slice(0,8).map(m=>hop(m.x,'↳',`<span class="pill ${m.how==='gone'?'bad':'warn'}">${m.how==='gone'?'gone':'index.html'}</span>`)).join('')}${n>8?`<li class="hop more"><span class="arr"></span><span class="u">…and ${n-8} more</span></li>`:''}</ol></div>`;
 }
 
 // Blocked by the response's own headers: the server answered, but its headers told the browser this page may not use the
@@ -3140,6 +3241,7 @@ function render(){
     return `<h3 class="sec">Gateway errors · ${v.items.length} · ${parts.join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(gwHTML).join('')}</div><p class="note" style="margin:-6px 0 14px">Every 502, 503 and 504 (and Cloudflare's 520–527), with the layer that wrote it: named by its error page where it can be (a CDN or proxy keeps its own Server header on errors it only passes on), else by a header only that layer sends, a JSON body from the app, or the Server header. The bar is the time the request waited for its first byte against the timeout the page states, or that layer's default. A wait that lands on its timeout is a proxy giving up on a slow app; an answer in a few milliseconds means nothing healthy was behind it.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.cf.length?`<h3 class="sec">CORS preflights · ${a.cf.length} failed of ${a.cors.length}</h3><div class="chains">${a.cf.map(corsHTML).join('')}</div>`:''}
   ${a.hid.length?`<h3 class="sec">Errors inside 2xx responses · ${a.hid.length}</h3><div class="chains">${a.hid.slice(0,10).map(hidHTML).join('')}</div>${a.hid.length>10?`<p class="note" style="margin:-6px 0 14px">Showing the first 10 of ${a.hid.length}. All of them are in the CSV.</p>`:''}`:''}
+  ${a.sd.groups.length?`<h3 class="sec">Stale page after a deploy · ${a.sd.n} file${a.sd.n>1?'s':''} from an old build</h3><div class="chains">${a.sd.groups.slice(0,4).map(sdHTML).join('')}</div><p class="note" style="margin:-6px 0 14px">Content-hashed scripts and stylesheets (a new build gives them new names) that came back 404, 410, a storage bucket's 403, or the app's own index.html from a catch-all route. Each is tied to the page the tab was running and to how that page's index.html got there, with its Date, Last-Modified, ETag and Cache-Control. A newer build is confirmed when the index.html served in place of a missing file, or a later load of the page, links other bundles or carries a newer ETag or Last-Modified. Click a request to see its headers.${a.sd.groups.length>4?` Showing 4 of ${a.sd.groups.length} pages. All of them are in the CSV.`:''}</p>`:''}
   ${a.hj.items.length?`<h3 class="sec">HTML instead of JSON · ${a.hj.items.length} call${a.hj.items.length>1?'s':''}</h3><div class="chains">${a.hj.items.slice(0,8).map(hjHTML).join('')}</div><p class="note" style="margin:-6px 0 14px">Every fetch or XHR call that expected JSON (an Accept header asking for it, a JSON request body, or an API-style URL) and got an HTML page back. Each page is sorted by its title, headings, form fields, status, headers and where it came from. A redirected call shows what the app asked for and where it ended up. Click a request to see the page it got.${a.hj.items.length>8?` Showing 8 of ${a.hj.items.length}. All of them are in the CSV.`:''}</p>`:''}
   ${a.mt.items.length?(()=>{const v=a.mt,ns=v.items.filter(y=>y.k==='script').length,nc=v.items.length-ns,pl=(c,w)=>c+' '+w+(c>1?'s':'');
     return `<h3 class="sec">Wrong MIME type · ${[ns?pl(ns,'script'):'',nc?pl(nc,'stylesheet'):''].filter(Boolean).join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(mtHTML).join('')}</div><p class="note" style="margin:-6px 0 14px">Every script and stylesheet that came back 2xx with a Content-Type the browser won't run or apply, checked the way Chrome does: with X-Content-Type-Options: nosniff a script needs a JavaScript type, a module script always does, and a stylesheet needs text/css. Each one is sorted by what came back and how it got there. Click a request to see what it really contained.${v.items.length>8?` Showing 8 of ${v.items.length}. All of them are in the CSV.`:''}</p>`})():''}
@@ -3243,6 +3345,7 @@ function detail(x){
   ${payHTML(x)}
   ${curlHTML(x)}
   ${(()=>{const h=view?.a?.hj?.byI.get(x.i);return h?`<h3 class="sec">HTML instead of JSON</h3><div class="finding ${h.sev}"><div><b>${esc(HJK[h.kind][0])}${h.title?' · '+esc(h.title):''}</b><span>${esc((h.x!==x?`This call was redirected to ${shortU(h.x.url)}, which sent an HTML page. `:'')+`Expected JSON (${h.why}). It looks like ${HJK[h.kind][1]}. `+HJK[h.kind][2])}</span></div></div>`:''})()}
+  ${(o=>o?`<h3 class="sec">Stale page after a deploy</h3>${o.doc?`<div class="finding warn"><div><b>The page a stale tab was running</b><span>${esc(`This index.html ${sdSrc(o.g)} (${sdMeta(o.g).join(', ')}). ${o.g.misses.length} hashed file${o.g.misses.length>1?'s':''} it asked for later ${o.g.misses.length>1?'are':'is'} gone from the server. ${sdNewer(o.g)} ${sdFix(o.g)}`.replace(/ {2,}/g,' '))}</span></div></div>`:`<div class="finding bad"><div><b>${esc(`File from an old build · ${o.m.k==='script'?'script':'stylesheet'} · ${sdTag(o.m)}`)}</b><span>${esc(`${sdFile(o.m.x.url)} ${sdGot(o.m)}: the tab is running an older build than the server has. ${sdNewer(o.g)} ${sdNow(o.g)} ${sdFix(o.g)}`.replace(/ {2,}/g,' '))}</span></div></div>`}`:'')(view?.a?.sd?.byI.get(x.i))}
   ${(()=>{const v=view?.a?.mt?.byI.get(x.i);return v?`<h3 class="sec">Wrong MIME type</h3><div class="finding ${v.sev}"><div><b>${esc(MTK[v.cause][0])} · ${esc(mtWhat(v))} served ${esc(v.mime?'as '+v.mime:'with no Content-Type')}</b><span>${esc((v.x!==x?`This request was redirected to ${shortU(v.x.url)}, which sent the response. `:'')+`It needs ${v.need}${v.nos?' and the response sets X-Content-Type-Options: nosniff':''}, so ${mtHow(v)}. It looks like ${MTK[v.cause][1]}. `+mtFix(v))}</span></div></div>`:''})()}
   ${(()=>{const v=view?.a?.bh?.byI.get(x.i);return v?`<h3 class="sec">Blocked by response headers</h3><div class="finding ${v.sev}"><div><b>${esc(bhTitle(v))}${v.kind!=='unk'?' · <span class="mono">'+esc(bhHdr(v))+'</span>':''}</b><span>${esc(bhWhy(v)+' '+bhFix(v))}</span></div></div>`:''})()}
   ${body?`<h3 class="sec">Response body</h3><pre class="out">${esc(body.length>3000?body.slice(0,3000)+'\n… (truncated)':body)}</pre>`:''}</div>
@@ -3394,6 +3497,7 @@ function summary(){
   if(a.cf.length){L.push('','**CORS preflight failures**');a.cf.slice(0,5).forEach(c=>{const b=c.blocked!==null?entries[c.blocked]:null;L.push(`- \`OPTIONS ${U(c.x)}\` for ${c.reqM||'?'} from ${c.origin||'unknown origin'}: ${c.probs.map(p=>p.short).join('; ')}. ${b?(b.status===0?'Blocked the '+b.method+' (status 0)':'The '+b.method+' got '+b.status):'The '+(c.reqM||'real request')+' was never sent'}. Needs: ${c.fix.map(l=>l.startsWith('HTTP/')?'a 204 status':l).join(' / ')}`)})}
   if(a.hid.length){L.push('','**Errors inside 2xx responses**');a.hid.slice(0,10).forEach(h=>L.push(`- \`${h.x.status} ${h.x.method} ${U(h.x)}\`${h.op?' ('+(h.gql?'GraphQL ':'')+h.op+')':''} at ${h.x.e.startedDateTime}: ${h.items.slice(0,3).map(it=>(it.code?'['+it.code+'] ':'')+clip(it.msg,200)+(it.path?' (at '+it.path+')':'')).join('; ')}${h.items.length>3?'; +'+(h.items.length-3)+' more':''}${hdr(h.x.e.response?.headers,'x-request-id')?' (request id '+hdr(h.x.e.response.headers,'x-request-id')+')':''}`));if(a.hid.length>10)L.push(`- …and ${a.hid.length-10} more`)}
   if(a.hj.items.length){L.push('','**HTML instead of JSON**');a.hj.items.slice(0,8).forEach(h=>L.push(`- \`${h.x.status} ${h.o.method} ${U(h.o)}\`${h.o!==h.x?' → `'+U(h.x)+'`':''} at ${h.o.e.startedDateTime}: ${hjLbl(h.kind)}${h.title?' titled "'+h.title+'"':h.h1?' headed "'+h.h1+'"':''} (${h.mime||'HTML'}). Expected JSON: ${h.why}`));if(a.hj.items.length>8)L.push(`- …and ${a.hj.items.length-8} more`)}
+  if(a.sd.groups.length){L.push('','**Stale page after a deploy**');a.sd.groups.slice(0,4).forEach(g=>{L.push(`- Page ${g.doc?'`'+U(g.doc)+'`: index.html '+sdSrc(g)+' ('+sdMeta(g).join(', ')+')':'(not in the HAR): index.html '+sdSrc(g)}`);if(g.newer)L.push('- '+sdNewer(g));g.misses.slice(0,8).forEach(m=>L.push(`- \`${m.x.status||'ERR'} ${m.x.method} ${U(m.x)}\` (${m.k==='script'?'script':'stylesheet'})${m.x.e.startedDateTime?' at '+m.x.e.startedDateTime:''}: ${sdTag(m)}`));if(g.misses.length>8)L.push(`- …and ${g.misses.length-8} more`);L.push('- Now: '+sdNow(g),'- '+sdFix(g))})}
   if(a.mt.items.length){L.push('','**Scripts and stylesheets with the wrong MIME type**');a.mt.items.slice(0,8).forEach(v=>L.push(`- \`${v.x.status} ${v.o.method} ${U(v.o)}\`${v.o!==v.x?' → `'+U(v.x)+'`':''} (${mtWhat(v)}) at ${v.o.e.startedDateTime}: served ${v.mime?'as '+v.mime:'with no Content-Type'}${v.nos?' with nosniff':''}, needs ${v.need}. ${MTK[v.cause][0]}${v.title?' titled "'+v.title+'"':''}`));if(a.mt.items.length>8)L.push(`- …and ${a.mt.items.length-8} more`)}
   if(a.bh.items.length){L.push('','**Blocked by response headers (net::ERR_BLOCKED_BY_RESPONSE)**');a.bh.items.slice(0,8).forEach(v=>L.push(`- \`${v.x.status||'ERR'} ${v.x.method} ${U(v.x)}\` (${v.k}) at ${v.x.e.startedDateTime}${v.page?' on '+v.page:''}: ${v.kind==='unk'?'headers not in the HAR':bhHdr(v)}${v.kind==='coep'?' (page sends COEP '+v.coep+')':''}. Fix: ${bhFix(v)}`));if(a.bh.items.length>8)L.push(`- …and ${a.bh.items.length-8} more`)}
   if(a.ne.items.length){L.push('','**Network errors (status 0, with the browser\'s error code)**');a.ne.groups.slice(0,8).forEach(g=>L.push(`- \`${g.raw}\` on ${g.host||'(no host)'}${g.items.length>1?' ×'+g.items.length:''}: ${g.d.what}, ${NSIDE[g.d.side].fin}. ${g.items.slice(0,3).map(v=>'`'+v.x.method+' '+U(v.x)+'` at '+v.x.e.startedDateTime).join(', ')}${g.items.length>3?' …':''}. Next: ${netFill(g.d.next,g.host)}`));if(a.ne.groups.length>8)L.push(`- …and ${a.ne.groups.length-8} more`)}
@@ -3427,7 +3531,7 @@ function summary(){
 // CSV of every failed or slow request, in the order they happened, for attaching to a ticket.
 // Cells that a spreadsheet would read as a formula (=, +, -, @, tab, CR) get a leading ' so a crafted HAR can't run one.
 function csvCell(v){let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap,wmap,emap){
+function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap,wmap,emap,smap){
   const s=x.status,r=[],pf=cmap?.get(x.i);
   if(pf?.pre)r.push((s===0?'No response (status 0); ':'')+'CORS preflight failed: '+pf.pre.probs.map(p=>p.short).join('; '));
   else if(s===0&&isCxl(x))r.push('Cancelled by the page (net::ERR_ABORTED): '+cxlWhy(cxlInfo().byI.get(x.i),true));
@@ -3450,6 +3554,7 @@ function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,b
   const vq=vmap?.get(x.i);if(vq)r.push(vfShort(vq));
   const wq=wmap?.get(x.i);if(wq&&(wq.kind!=='lost'||wq.x===x))r.push(mrShort(wq));else if(wq)r.push('Follow-up of '+wq.m+' '+shortU(wq.x.url)+', which a '+wq.x.status+' redirect turned into a '+wq.nm);
   const eq=emap?.get(x.i);if(eq)r.push(weShort(eq));
+  const sq=smap?.get(x.i);if(sq&&sq.m&&sq.m.x===x)r.push(sdShort(sq.m));
   const oq=omap?.get(x.i);if(oq&&(oq.x===x||oq.cb===x))r.push(oiShort(oq));
   if(slowSet.has(x))r.push('Slow (≥ '+(+$('#slow').value||1000)+' ms)');
   return r.join('; ');
@@ -3461,10 +3566,10 @@ function issuesCSV(){
   const kmap=new Map();a.ck.dropped.forEach(c=>kmap.set(c.x.i,[...(kmap.get(c.x.i)||[]),c]));
   const jmap=new Map(a.jw.bad.map(u=>[u.x.i,u])),lmap=new Map(a.lv.failed.map(c=>[c.x.i,c])),mmap=new Map(a.mx.items.map(m=>[m.x.i,mxShort(m)])),dmap=a.dp.byI,pmap=a.cs.byI,qmap=a.hj.byI,tmap=a.mt.byI,bmap=a.bh.byI,zmap=a.hz.byI,umap=a.pz.byI,rmap=new Map(),omap=a.oi.byI;
   [...a.rl.out,...a.rl.near].forEach(g=>{if(!rmap.has(g.minS.x.i))rmap.set(g.minS.x.i,g)});
-  const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs,...a.mr.xs,...a.we.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
+  const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs,...a.mr.xs,...a.we.xs,...a.sd.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
   const head=['Finding','Status','Method','URL','Time (ms)','Server wait (ms)','Request ID','Trace IDs','Started'];
   const lines=rows.map(x=>{const rh=x.e.response?.headers,w=x.e.timings?.wait,rid=hdr(rh,'x-request-id')||hdr(rh,'cf-ray');
-    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI,a.mr.byI,a.we.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
+    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI,a.mr.byI,a.we.byI,a.sd.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
   return {n:rows.length,text:'\ufeff'+[head.join(','),...lines].join('\r\n')+'\r\n'};
 }
 function downloadCSV(){
@@ -3802,8 +3907,10 @@ function makeSample(){
   const LOGIN='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign in &middot; Acme Cloud</title><link rel="stylesheet" href="/static/css/login.3e1f.css"></head><body><main class="login"><h1>Sign in to Acme Cloud</h1><form method="post" action="/login?next=%2Fapi%2Fsession%2Fkeepalive"><label>Work email <input type="email" name="email" autocomplete="username"></label><label>Password <input type="password" name="password" autocomplete="current-password"></label><button type="submit">Sign in</button></form><p><a href="/sso/start">Sign in with SSO</a></p></main></body></html>';
   const keep={type:'script',stack:{callFrames:[fr('apiFetch',MAIN,411,17),fr('pingSession',MAIN,1220,9)],parent:{description:'setInterval',callFrames:[fr('startKeepAlive',MAIN,1236,5)]}}};
   const SHELL='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acme Cloud</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/static/css/app.9c1d.css"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div><script src="/static/js/vendor.7be21c.js"><\/script><script src="/static/js/main.4f2a91.js"><\/script></body></html>';
+  // The 4.12 build's index.html, which the catch-all route now serves: same vendor bundle and stylesheet, new main bundle.
+  const SHELL412=SHELL.replace('main.4f2a91.js','main.b81d07.js');
   const E=[
-    ini(mk('GET','https://app.acmecloud.io/dashboard',200,'text/html',18432,{wait:180,recv:12},{dns:24,conn:31,ssl:42,st:'OK',rt:'document',gap:0,enc:'br',wire:4310,resH:{'content-security-policy':CSP,'content-security-policy-report-only':CSP_RO},reqH:{cookie:'__Host-acme_prefs=theme%3Ddark; acme_session=s%3A7Lw2Qe0.Xv5nB8rT1kPz; acme_onboarding=step-3; '+JAR1},sc:['__Host-acme_prefs=theme%3Ddark; Path=/; Secure; SameSite=Lax; Max-Age=31536000','acme_onboarding=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT',REC2+'; Domain=acmecloud.io; Path=/; Secure; SameSite=Lax; Max-Age=7776000']}),{type:'other'}),
+    ini(mk('GET','https://app.acmecloud.io/dashboard',200,'text/html',18432,{wait:180,recv:12},{dns:24,conn:31,ssl:42,st:'OK',rt:'document',gap:0,enc:'br',wire:4310,resH:{'content-security-policy':CSP,'content-security-policy-report-only':CSP_RO,'last-modified':'Tue, 10 Nov 2026 22:14:05 GMT',etag:'W/"4.11.0-b3e9f1"','x-cache':'Hit from cloudfront'},reqH:{cookie:'__Host-acme_prefs=theme%3Ddark; acme_session=s%3A7Lw2Qe0.Xv5nB8rT1kPz; acme_onboarding=step-3; '+JAR1},sc:['__Host-acme_prefs=theme%3Ddark; Path=/; Secure; SameSite=Lax; Max-Age=31536000','acme_onboarding=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT',REC2+'; Domain=acmecloud.io; Path=/; Secure; SameSite=Lax; Max-Age=7776000']}),{type:'other'}),
     // Grammarly injects a stylesheet from the extension into the page: harmless here, but it shows up under Environment.
     mk('GET','chrome-extension://kbfnbcaeplbcioakkpcpgfkobkghlhen/src/css/Grammarly-fonts.css',200,'text/css',2140,{wait:1,recv:1},{rt:'stylesheet',gap:0,ip:''}),
     // The main bundle is 1.8 MB and the app server sends it (and the CSS) without gzip or br. Both are fingerprinted, yet the
@@ -3859,11 +3966,14 @@ function makeSample(){
     ini(mk('GET','https://api.acmecloud.io/v2/notifications/unread?_=1795023733199',429,'application/json',96,{wait:61,recv:1},{rt:'fetch',conn:155,ssl:349,st:'Too Many Requests',resH:{...rlG(),...rlN(0,9),'retry-after':'30','x-request-id':'req_7Hc2N1wTs'},body:'{"error":{"code":"rate_limited","message":"Too many requests"}}'}),{type:'script',stack:{callFrames:[fr('apiFetch',MAIN,411,17),fr('fetchUnread',MAIN,1102,9),fr('NotificationBell',MAIN,1131,5)]}}),
     ini(mk('GET','https://api.acmecloud.io/v2/notifications/unread?_=1795023733321',429,'application/json',96,{wait:58,recv:1},{rt:'fetch',conn:160,ssl:357,st:'Too Many Requests',gap:120,resH:{...rlG(),...rlN(0,9),'retry-after':'30'}}),{type:'script',stack:{callFrames:[fr('apiFetch',MAIN,411,17),fr('fetchUnread',MAIN,1102,9),fr('NotificationBell',MAIN,1131,5)]}}),
     ini(mk('GET','https://app.acmecloud.io/static/js/chunk-reports.11ab.js',200,'application/javascript',96420,{wait:41,recv:28},{rt:'script',enc:'br',wire:24870,resH:{'cache-control':'public, max-age=31536000, immutable'}}),{type:'script',stack:{callFrames:[fr('loadRoute',MAIN,310,22)]}}),
-    // The reports route also loads a date-picker chunk and its own stylesheet. The date-picker chunk is the one from the previous
-    // build, which the 4.12 deploy deleted, so the CDN's single-page-app fallback answers with index.html and a 200, and the
-    // nosniff header makes Chrome refuse to run it. The stylesheet was uploaded to the S3 bucket without a Content-Type, so it
-    // comes back as S3's default binary/octet-stream and Chrome won't apply it. Both show up as green 200s in DevTools.
-    ini(mk('GET','https://app.acmecloud.io/static/js/chunk-datepicker.7f3c2e.js',200,'text/html',1184,{wait:29,recv:1},{rt:'script',gap:0,enc:'br',wire:540,resH:{'cache-control':'no-cache','x-content-type-options':'nosniff'},body:SHELL}),{type:'script',stack:{callFrames:[fr('loadRoute',MAIN,310,22)]}}),
+    // The reports route also loads a date-picker chunk and its own stylesheet. The dashboard's index.html is still the 4.11
+    // build: it's sent with no Cache-Control, so CloudFront kept serving its copy after the 4.12 deploy. Its main bundle asks
+    // for 4.11's date-picker chunk, which the deploy deleted, so the single-page-app fallback answers with 4.12's index.html
+    // and a 200, and the nosniff header makes Chrome refuse to run it. The chunk's CSS is gone from the S3 bucket too (404).
+    // The reports stylesheet was uploaded to the bucket without a Content-Type, so it comes back as S3's default
+    // binary/octet-stream and Chrome won't apply it. The two 200s show up green in DevTools.
+    ini(mk('GET','https://app.acmecloud.io/static/js/chunk-datepicker.7f3c2e.js',200,'text/html',1184,{wait:29,recv:1},{rt:'script',gap:0,enc:'br',wire:540,resH:{'cache-control':'no-cache','x-content-type-options':'nosniff','last-modified':'Mon, 16 Nov 2026 19:02:41 GMT',etag:'W/"4.12.0-5d7a20"','x-cache':'Miss from cloudfront'},body:SHELL412}),{type:'script',stack:{callFrames:[fr('loadRoute',MAIN,310,22)]}}),
+    ini(mk('GET','https://app.acmecloud.io/static/css/chunk-datepicker.7f3c2e.css',404,'application/xml',243,{wait:27,recv:1},{rt:'stylesheet',gap:0,st:'Not Found',resH:{server:'AmazonS3','x-cache':'Error from cloudfront'},body:'<?xml version="1.0" encoding="UTF-8"?>\n<Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><Key>static/css/chunk-datepicker.7f3c2e.css</Key></Error>'}),{type:'script',stack:{callFrames:[fr('loadRoute',MAIN,318,14)]}}),
     ini(mk('GET','https://app.acmecloud.io/static/css/chunk-reports.11ab.css',200,'binary/octet-stream',6840,{wait:33,recv:2},{rt:'stylesheet',gap:0,resH:{'cache-control':'public, max-age=31536000, immutable',server:'AmazonS3','x-cache':'Miss from cloudfront'}}),{type:'script',stack:{callFrames:[fr('loadRoute',MAIN,318,14)]}}),
     ini(mk('GET','https://api.acmecloud.io/v2/orgs/org_northwind/reports/weekly',200,'application/json',3120,{wait:1180,recv:6},{rt:'fetch',enc:'gzip',wire:1020,reqH:tp('8c3e5a7b9d1f2a4c6e8b0d2f4a6c8e0b','7a9c1e3b5d7f9a2c'),resH:{...rlG(),'x-request-id':'req_7Hc2P8kRr'}}),{type:'script',stack:{callFrames:[fr('apiFetch',MAIN,411,17),fr('loadWeeklyReport',REPJS,41,9)],parent:{description:'await',callFrames:[fr('WeeklyReport',REPJS,64,6)]}}}),
     // The embedded weekly-usage chart calls the analytics vendor with its stale 10-minute token and gets 401.
@@ -3995,7 +4105,7 @@ function makeSample(){
 }
 
 $('#sample').onclick=()=>{const s=makeSample();$('#raw').value=s;srcName='acmecloud-sample.har';load(s);setBase(makeWorkingSample(),'acmecloud-working.har',true);toast('Loaded a sample HAR from a fake SaaS dashboard, compared with one where it works')};
-$('#clear').onclick=()=>{entries=[];gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
+$('#clear').onclick=()=>{entries=[];sdMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Summary copied as Markdown')}catch{toast('Clipboard blocked by the browser')}};
 $('#csv').onclick=downloadCSV;
 $('#san').onclick=downloadSanitized;
