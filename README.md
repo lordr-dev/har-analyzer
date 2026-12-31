@@ -2,7 +2,7 @@
 
 Drop in a browser HAR export and see what failed, what was slow and the likely cause, without scrolling through 900 requests.
 
-**Live demo → https://rajprasad19.github.io/har-analyzer/** (click **Load sample** to try it without real data)
+**Live demo → https://lordr-dev.github.io/har-analyzer/** (click **Load sample** to try it without real data)
 
 ![HAR Analyzer screenshot](screenshot.webp)
 
@@ -64,4 +64,4 @@ It's a single static file with no build step and no dependencies. Open `index.ht
 I've spent years in support and support engineering roles (Wizards of the Coast, Dwelo), and these are the checks I kept doing by hand on escalations. This turns them into a two-second paste.
 
 ---
-Built by [Raj Prasad](https://github.com/rajprasad19) · [LinkedIn](https://www.linkedin.com/in/raj-prasad-3a2669140/)
+Built by [Raj Prasad](https://github.com/lordr-dev) · [LinkedIn](https://www.linkedin.com/in/raj-prasad-3a2669140/)

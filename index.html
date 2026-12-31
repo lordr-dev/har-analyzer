@@ -298,7 +298,7 @@ ol.stk li.as{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter
     <div class="bd" id="detail"></div>
   </div>
 
-  <footer class="foot"><span>Built by <a href="https://github.com/rajprasad19">Raj Prasad</a>, a support engineer who got tired of scrolling through 900-line HARs.</span><span>No uploads · no tracking · <a href="https://github.com/rajprasad19/har-analyzer">source</a></span></footer>
+  <footer class="foot"><span>Built by <a href="https://github.com/lordr-dev">Raj Prasad</a>, a support engineer who got tired of scrolling through 900-line HARs.</span><span>No uploads · no tracking · <a href="https://github.com/lordr-dev/har-analyzer">source</a></span></footer>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -3658,7 +3658,7 @@ function sanitizeHAR(doc){
       walk(out,false,v=>{if(clean&&sec.some(x=>v.includes(x)))clean=false;return v})}}
   const rows=SAN_CAT.filter(([k])=>cats.has(k)).map(([k,l])=>({k,l,n:cats.get(k).n,names:[...cats.get(k).names]}));
   const total=rows.reduce((s,r)=>s+r.n,0);
-  if(out?.log&&typeof out.log==='object'){const note=`Sanitized with HAR Analyzer (https://rajprasad19.github.io/har-analyzer/): ${total?rows.map(r=>r.n+' × '+r.l.toLowerCase()).join(', ')+' replaced with '+RX:'no sensitive values found'}.`;
+  if(out?.log&&typeof out.log==='object'){const note=`Sanitized with HAR Analyzer (https://lordr-dev.github.io/har-analyzer/): ${total?rows.map(r=>r.n+' × '+r.l.toLowerCase()).join(', ')+' replaced with '+RX:'no sensitive values found'}.`;
     out.log.comment=(typeof out.log.comment==='string'&&out.log.comment?out.log.comment+'\n':'')+note}
   return {doc:out,rows,total,clean,checked:secrets.size,entries:list.length};
 }
