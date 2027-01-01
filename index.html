@@ -168,6 +168,8 @@ tr.rp.sel td{background:#10201e}tr.rp.sel td:first-child{box-shadow:inset 2px 0 
 @media (max-width:600px){.vf .probs li.w{flex-wrap:wrap;gap:4px 8px}.vf .probs li.w>span:last-child{flex-basis:100%}}
 .mr>b{overflow-wrap:anywhere}.mr>b .pill{vertical-align:1px;margin-left:4px}.mr .probs .mono{overflow-wrap:anywhere}.mr .probs small{color:var(--dim)}.mr .hop .at{flex:none;color:var(--dim);font:12px var(--mono)}
 @media (max-width:600px){.mr .probs li.w{flex-wrap:wrap;gap:4px 8px}.mr .probs li.w>span:last-child{flex-basis:100%}.mr .hop .u small{display:none}}
+.xf>b{overflow-wrap:anywhere}.xf>b .pill{vertical-align:1px;margin-left:4px}.xf .probs .mono{overflow-wrap:anywhere}.xf .probs small{color:var(--dim)}
+@media (max-width:600px){.xf .probs li.w{flex-wrap:wrap;gap:4px 8px}.xf .probs li.w>span:last-child{flex-basis:100%}.xf .hop .u small{display:none}}
 .we>b{overflow-wrap:anywhere}.we>b .pill{vertical-align:1px;margin-left:4px}.we .probs .mono{overflow-wrap:anywhere}.we .probs small{color:var(--dim)}.we .hop .at{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim);font:12px var(--mono)}
 @media (max-width:600px){.we .probs li.w{flex-wrap:wrap;gap:4px 8px}.we .probs li.w>span:last-child{flex-basis:100%}.we .hop .at{display:none}}
 .cty>b{overflow-wrap:anywhere}.cty .probs .mono{overflow-wrap:anywhere}
@@ -304,7 +306,7 @@ ol.stk li.as{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter
 
 <script>
 const $=s=>document.querySelector(s);
-let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null,mrMemo=null,weMemo=null,slMemo=null,sdMemo=null;
+let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null,mrMemo=null,weMemo=null,slMemo=null,xfMemo=null,sdMemo=null;
 let base=null,cmpMemo=null,cmpAll=false;
 const TCOL={blocked:'#5f6774',dns:'#a371f7',connect:'#f0883e',ssl:'#db61a2',send:'#58a6ff',wait:'#2dd4bf',receive:'#3fb950'};
 
@@ -336,7 +338,7 @@ function load(text){
   const lg=j.log,obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   harInfo={creator:obj(lg.creator),browser:obj(lg.browser),version:typeof lg.version==='string'?lg.version:'',pages:Array.isArray(lg.pages)?lg.pages.filter(p=>p&&typeof p==='object'):[]};
   if(base?.sample)base=null;cmpMemo=null;cmpAll=false;
-  harDoc=j;cxlMemo=null;mtMemo=null;sdMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;slMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
+  harDoc=j;xfMemo=null;cxlMemo=null;mtMemo=null;sdMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;slMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
 }
 function showErr(m){$('#out').innerHTML='<div class="finding bad"><div><b>Couldn\'t read that</b><span>'+esc(m)+'</span></div></div>';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true}
 
@@ -377,6 +379,7 @@ function analyze(){
   const ct=ctyInfo();if(ct.items.length)F.push(ctyFinding(ct));
   const vf=vfInfo();if(vf.items.length)F.push(vfFinding(vf));
   const mr=mrInfo(),mrF=mrFindings(mr);if(mrF[0]?.[0]==='bad')F.push(mrF.shift());
+  const xf=xfInfo();if(xf.items.length)F.push(xfFinding(xf));
   const we=weInfo(),weF=weFindings(we);if(weF[0]?.[0]==='bad')F.push(weF.shift());
   const sl=slInfo(),slF=slFindings(sl);if(slF[0]?.[0]==='bad')F.push(slF.shift());
   const ck=cookieIssues(),cd=ck.dropped;
@@ -391,8 +394,8 @@ function analyze(){
     F.push(['warn',early?`${n} request${n>1?'s':''} sent with a token that wasn't valid yet`:`${n} request${n>1?'s':''} sent with a token about to expire`,`${u.x.method} ${shortU(u.x.url)}: ${jwtState(u)}. ${early?'The token\'s nbf (not-before) time was still in the future by the customer\'s clock, which usually means their clock is behind or the issuer\'s is ahead. Check the clock first if these calls get 401.'+(skewInfo().flagged?` The customer's clock is ${skewSay(skewInfo().skew)} the servers (see Environment).`:''):'Apps should refresh a minute or two before exp, so a little clock skew or a slow request doesn\'t turn it into a 401.'} Details under Tokens.`])}
   const sk=skewInfo();if(sk.flagged)F.push(skewFinding(sk,jw));
   const oi=oiInfo();if(oi.items.length)F.push(oiFinding(oi));
-  const jA=auth.filter(x=>jw.byI.get(x.i)?.st==='expired').length;
-  if(auth.length)F.push(['warn',`${auth.length} auth failure${auth.length>1?'s':''} (401/403)`,`The session or token was rejected on ${by(auth)}. Likely an expired session, a missing permission or an SSO misconfiguration. Ask the customer to sign out and back in, then check their role.`+(jA?` ${jA===auth.length?(jA>1?'All of them':'It'):jA+' of them'} carried an expired token (see Tokens), so for ${jA>1?'those':'that one'} it's the app's token refresh, not the session or role.`:'')]);
+  const jA=auth.filter(x=>jw.byI.get(x.i)?.st==='expired').length,xA=auth.filter(x=>xf.byI.has(x.i)).length;
+  if(auth.length)F.push(['warn',`${auth.length} auth failure${auth.length>1?'s':''} (401/403)`,`The session or token was rejected on ${by(auth)}. Likely an expired session, a missing permission or an SSO misconfiguration. Ask the customer to sign out and back in, then check their role.`+(jA?` ${jA===auth.length?(jA>1?'All of them':'It'):jA+' of them'} carried an expired token (see Tokens), so for ${jA>1?'those':'that one'} it's the app's token refresh, not the session or role.`:'')+(xA?` ${xA===auth.length?(xA>1?'All of them':'It'):xA+' of them'} ${xA>1?'were':'was'} refused over a CSRF token (see CSRF failures), which a reload fixes, not a new role.`:'')]);
   const rp=repeatedGroups(),rw=rp.filter(g=>g.warn),rlg=rw.find(g=>g.rl);
   const rlI=rlInfo(),rlB=rl.length?(rlI.byI.get(rl[0].i)||[]).map(v=>v.g).find(g=>g.lvl==='out'):null;
   if(rl.length)F.push(['warn',`${rl.length} rate-limited request${rl.length>1?'s':''} (429)`,`The client is sending too many requests. Look for retry loops or a script hammering the API.`+(hdr(rl[0].e.response.headers,'retry-after')?` Retry-After: ${hdr(rl[0].e.response.headers,'retry-after')}s.`:'')+(rlg?` Here it's ${rlg.method} ${repShort(rlg)}, called ${rlg.n} times in ${repSpan(rlg)} (see Repeated requests).`:'')+(rlB&&rlB.minS.at!==null?` Its rate limit (${rlLbl(rlB)}) resets at ${fmtUTC(Math.round(rlB.minS.at))} (see Rate limits).`:'')]);
@@ -452,7 +455,7 @@ function analyze(){
   if(cx.items.length)F.push(cxlFinding(cx));
   const cm=cmpInfo();if(cm)F.unshift(cmpFinding(cm));
   if(!F.length)F.push(['ok','No obvious network problems','Every request succeeded and nothing crossed the slow threshold. If the bug persists, check the console and the response bodies.']);
-  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf,mr,we,sl,sd};A.tr=traceRows(A);return A;
+  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf,mr,xf,we,sl,sd};A.tr=traceRows(A);return A;
 }
 
 // Repeated requests: grouped by method, URL and request body, ignoring cache-busting query params (_=, cb=, ts=, nonce=,
@@ -2801,6 +2804,146 @@ function slHTML(g,inDet){
   return `<div class="chain ${g.bad?'bad':''} we sl"><b>${esc(g.host)} <span class="pill ${pc}">${esc(SL_K[g.kind])}</span></b><span class="why">${esc(`${w[0].toUpperCase()+w.slice(1)} · ${n} request${n>1?'s':''}${g.page?' · from '+shortU(g.page):''}`)}</span><ul class="probs">${li.join('')}</ul>${hops}</div>`;
 }
 
+// CSRF failures: a write (POST, PUT, PATCH or DELETE) the server rejected because of its CSRF token. Found by the server's
+// own words in a 400, 403, 419 or 422: Django's "CSRF verification failed" and Django REST framework's "CSRF Failed: …",
+// Laravel's 419 Page Expired and "CSRF token mismatch", Rails' InvalidAuthenticityToken, Spring's "Invalid CSRF token",
+// Express csurf's EBADCSRFTOKEN and ASP.NET's antiforgery errors, or by a bare 419. The token the request sent (an
+// X-CSRF-Token, X-XSRF-TOKEN or X-CSRFToken header, or a csrfmiddlewaretoken, _token, authenticity_token or _csrf field)
+// is compared with the CSRF cookie it sent and with every earlier value of that cookie (set by a response or sent by an
+// earlier request), after unmasking Django's and Spring's masked tokens. That tells the cases apart: no token sent, a
+// token in a place the server doesn't read, no CSRF cookie, a token that doesn't match the cookie (two cookies with the
+// same name, one per domain or path, is the usual cause), a stale token from before a login or a session refresh, and a
+// token that matched, so an Origin or session check failed. Token values are always masked.
+const XF_HDR=/^(x-)?(csrf|xsrf)[-_]?(token)?$|^requestverificationtoken$/i;
+const XF_FLD=/^(csrfmiddlewaretoken|_token|authenticity_token|_csrf(_?token)?|csrf_?token|xsrf_?token|__requestverificationtoken)$/i;
+const XF_CK=/csrf|xsrf|antiforgery/i,XF_SESS=/sess|^sid$|auth|^remember|login/i;
+const XF_SIG=[['Django REST framework',/CSRF Failed:/],['Django',/CSRF verification failed|CSRF cookie not set|CSRF token (missing|incorrect)/i],['Laravel',/CSRF token mismatch|TokenMismatchException|Page Expired/i],
+  ['Rails',/InvalidAuthenticityToken|Can.{1,6}t verify CSRF token authenticity/i],['Spring Security',/Invalid CSRF Token|Could not verify the provided CSRF token|Expected CSRF token not found/i],
+  ['Express (csurf)',/EBADCSRFTOKEN|invalid csrf token|misconfigured csrf/i],['ASP.NET Core',/antiforgery|__RequestVerificationToken/i],['',/\b(csrf|xsrf)\b/i]];
+const XF_K={none:'No CSRF token sent',wronghdr:'Token sent where the server doesn\'t look',nocookie:'CSRF cookie not sent',mismatch:'Token doesn\'t match the CSRF cookie',dup:'Two CSRF cookies with the same name',
+  stale:'Stale token from before a login',stale2:'Stale token from before a session refresh',session:'Token from another session',origin:'Origin or Referer check failed',match:'Token matches the cookie'};
+const XF_AL='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+// Django writes {% csrf_token %} as a 32-character mask followed by the secret shifted by it; the cookie holds the secret.
+function xfDjango(t){if(!/^[A-Za-z0-9]{64}$/.test(t))return '';let s='';for(let i=0;i<32;i++)s+=XF_AL[(XF_AL.indexOf(t[32+i])-XF_AL.indexOf(t[i])+62)%62];return s}
+// Spring Security 6 sends base64url(random bytes + token XOR random bytes); the cookie holds the token.
+function xfXor(t){const s=String(t).replace(/=+$/,'');if(s.length<16||!/^[A-Za-z0-9_\-+/]+$/.test(s))return '';let b;try{b=atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'='))}catch{return ''}
+  if(!b.length||b.length%2)return '';const n=b.length/2;let o='';for(let i=0;i<n;i++)o+=String.fromCharCode(b.charCodeAt(i)^b.charCodeAt(n+i));return /^[\x21-\x7e]+$/.test(o)?o:''}
+function xfDec(v){try{return decodeURIComponent(String(v))}catch{return String(v)}}
+function xfSame(t,c){if(!t||!c)return false;const a=xfDec(t),b=xfDec(c);if(a===b)return true;const d=xfDjango(a);if(d&&(d===b||d===xfDjango(b)))return true;const x=xfXor(a);return !!x&&x===b}
+function xfMask(v){return slMask(xfDec(v),'token')}
+function xfCookies(x){const rq=x.e.request||{};let v=(Array.isArray(rq.headers)?rq.headers:[]).filter(h=>String(h?.name||'').toLowerCase()==='cookie').map(h=>String(h.value??'')).join('; ');
+  if(!v&&Array.isArray(rq.cookies))v=rq.cookies.filter(c=>c&&typeof c==='object').map(c=>String(c.name??'')+'='+String(c.value??'')).join('; ');
+  return v.split(';').map(p=>p.trim()).filter(Boolean).map(p=>{const k=p.indexOf('=');return {name:k<0?'':p.slice(0,k).trim(),value:k<0?p:p.slice(k+1).trim()}}).filter(c=>c.value)}
+function xfSent(x){const rq=x.e.request||{},out=[],pd=rq.postData&&typeof rq.postData==='object'?rq.postData:null;
+  (Array.isArray(rq.headers)?rq.headers:[]).forEach(h=>{const n=String(h?.name??'');if(XF_HDR.test(n)&&String(h.value??'').trim())out.push({where:'header',name:n,value:String(h.value).trim()})});
+  if(!pd)return out;
+  const mt=String(pd.mimeType||hdr(rq.headers,'content-type')).toLowerCase(),tx=typeof pd.text==='string'?pd.text.slice(0,200000):'';
+  const add=(n,v,dec)=>{n=String(n??'');v=String(v??'');if(dec)v=xfDec(v.replace(/\+/g,' '));if(XF_FLD.test(xfDec(n))&&v.trim())out.push({where:'body',name:xfDec(n),value:v.trim()})};
+  if(Array.isArray(pd.params)&&pd.params.length)pd.params.forEach(p=>p&&typeof p==='object'&&add(p.name,p.value,!mt.includes('multipart')));
+  else if(mt.includes('json')){try{const j=JSON.parse(tx);if(j&&typeof j==='object'&&!Array.isArray(j))Object.entries(j).forEach(([k,v])=>typeof v==='string'&&add(k,v))}catch{}}
+  else if(mt.includes('multipart')){for(const m of tx.matchAll(/name="([^"]{1,60})"[^\r\n]*\r?\n(?:[^\r\n]+\r?\n)*\r?\n([^\r\n]{0,400})/g))add(m[1],m[2])}
+  else if(tx&&!/^\s*[{[<]/.test(tx)){try{new URLSearchParams(tx).forEach((v,k)=>add(k,v))}catch{}}
+  return out}
+function xfReason(x,body){let m=body.match(/Reason given for failure:\s*(?:<\/p>)?\s*(?:<pre>)?\s*([^<\n]{3,200})/i);if(m)return m[1].trim();
+  m=body.match(/CSRF Failed:\s*([^"\\<\n]{3,160})/);if(m)return 'CSRF Failed: '+m[1].trim();
+  const j=jsonBody(x);if(j!==undefined){const s=errMsg(j);if(/csrf|xsrf|token|expired|antiforgery|authenticity/i.test(s))return clip(s,200)}
+  const t=body.slice(0,40000).replace(/<(script|style)\b[\s\S]*?<\/\1>/gi,' ').replace(/<[^>]+>/g,'\n').replace(/&#39;|&#x27;/g,"'").replace(/&amp;/g,'&').split(/\n+/).map(s=>s.replace(/\s+/g,' ').trim()).filter(Boolean);
+  return clip(t.find(s=>/csrf|xsrf|antiforgery|authenticity ?token|page expired/i.test(s))||'',200)}
+function xfHint(r){return /cookie (not set|missing|not found)|no csrf cookie/i.test(r)?'nocookie':/origin checking failed|referer checking failed|no referer|referer .*(does not match|insecure)|origin .*(does not match|not trusted|untrusted)/i.test(r)?'origin':
+  /session (was not found|has expired|expired)|has your session expired/i.test(r)?'session':/token (is )?missing|token not found|'null' was found|missing csrf|no csrf token/i.test(r)?'missing':''}
+function xfSource(t,x,ord){if(!t||t.length<8)return null;let hit=null;const st=siteOf(bareHost(x.host));
+  for(const y of ord){if(!(y.start<x.start||(y.start===x.start&&y.i<x.i)))break;if(siteOf(bareHost(y.host))!==st)continue;
+    if(!/html|json|javascript/.test(String(y.e.response?.content?.mimeType||'').toLowerCase()))continue;if(bodyOf(y).slice(0,500000).includes(t))hit=y}return hit}
+function xfInfo(){
+  if(xfMemo)return xfMemo;
+  const ord=entries.slice().sort((p,q)=>p.start-q.start||p.i-q.i),bef=(y,x)=>y.start<x.start||(y.start===x.start&&y.i<x.i),ev=[],rot=[],items=[],byI=new Map();
+  ord.forEach(x=>{xfCookies(x).forEach(c=>{if(XF_CK.test(c.name))ev.push({x,name:c.name,value:c.value,kind:'sent'})});
+    const r=x.e.response;if(!r)return;
+    (Array.isArray(r.headers)?r.headers:[]).filter(h=>String(h?.name||'').toLowerCase()==='set-cookie').flatMap(h=>String(h.value??'').split('\n')).map(s=>s.trim()).filter(Boolean).map(parseSetCookie).forEach(c=>{
+      if(!c.name)return;if(XF_CK.test(c.name))ev.push({x,name:c.name,value:c.value,kind:'set',a:c.a});else if(XF_SESS.test(c.name))rot.push({x,name:c.name,value:c.value,kind:'set',a:c.a})})});
+  ord.forEach(x=>{
+    const m=String(x.method).toUpperCase(),s=x.status;if(!/^(POST|PUT|PATCH|DELETE)$/.test(m)||![400,403,419,422].includes(s))return;
+    const body=bodyOf(x).slice(0,60000),sig=XF_SIG.find(([,re])=>re.test(body));if(!sig&&s!==419)return;
+    const fw=sig?sig[0]:'Laravel',reason=xfReason(x,body)||(s===419?'419 Page Expired':''),hint=xfHint(reason),sent=xfSent(x),tok=sent[0]||null;
+    const pair=!(/Rails|ASP\.NET/.test(fw)||(fw==='Laravel'&&!/xsrf/i.test(tok?.name||'')));
+    const S=siteOf(bareHost(x.host)),ss=e=>siteOf(bareHost(e.x.host))===S,evS=ev.filter(ss),rotS=rot.filter(ss);
+    const past=evS.filter(e=>bef(e.x,x)),cks=xfCookies(x).filter(c=>XF_CK.test(c.name)),ckName=cks[0]?.name||(past.length?past[past.length-1].name:'');
+    const same=pair?cks.filter(c=>c.name===ckName):[],ck=same[0]||null,dup=same.length>1,mine=pair?past.filter(e=>e.name===ckName):[];
+    const dbl=pair&&!!(evS.length||/^Django|Express/.test(fw)||hint==='nocookie');
+    const lastSet=[...past].reverse().find(e=>e.kind==='set')||null;
+    const or=hdr(x.e.request?.headers,'origin').trim();let oh='';try{oh=or&&or!=='null'?new URL(or).host:''}catch{}
+    const v={x,m,fw,reason,hint,tok,ck,dup,same,dbl,pair,other:pair?[]:cks,raw:false,kind:'',old:null,rotBy:null,src:null,lastSet,origin:or,cross:!!(oh&&siteOf(bareHost(oh))!==siteOf(bareHost(x.host))),xorig:!!(oh&&oh!==x.host)};
+    if(!tok)v.kind='none';
+    else if(hint==='missing')v.kind='wronghdr';
+    else if(hint==='origin')v.kind='origin';
+    else if(!ck&&dbl&&(hint==='nocookie'||!mine.some(e=>xfSame(tok.value,e.value))))v.kind='nocookie';
+    else if(ck&&xfSame(tok.value,ck.value)){v.kind=hint==='session'||fw==='Laravel'?'session':'match';v.raw=/Spring/.test(fw)&&xfDec(tok.value)===xfDec(ck.value)}
+    else if(dup&&same.some(c=>xfSame(tok.value,c.value)))v.kind='dup';
+    else{
+      v.old=mine.find(e=>xfSame(tok.value,e.value))||null;
+      if(v.old)v.rotBy=[...mine,...rotS].filter(e=>e.kind==='set'&&bef(v.old.x,e.x)&&bef(e.x,x)&&!xfSame(tok.value,e.value)).sort((p,q)=>p.x.start-q.x.start||p.x.i-q.x.i)[0]||null;
+      else{v.src=xfSource(tok.value,x,ord);if(v.src)v.rotBy=[...evS,...rotS].filter(e=>e.kind==='set'&&bef(v.src,e.x)&&bef(e.x,x)).sort((p,q)=>p.x.start-q.x.start||p.x.i-q.x.i)[0]||null}
+      v.kind=v.old||v.rotBy?'stale':ck?'mismatch':'session';
+      if(v.kind==='stale'&&!(v.rotBy&&/log-?in|sign-?in|sign_in|session|auth|callback|sso|oauth|saml|reset/i.test(v.rotBy.x.path)))v.kind='stale2';
+    }
+    if(!v.src&&tok)v.src=xfSource(tok.value,x,ord);
+    items.push(v);byI.set(x.i,v)});
+  return xfMemo={items,byI,xs:items.map(v=>v.x)};
+}
+// The header the server reads the token from, by the CSRF cookie's name and the framework that answered.
+function xfWant(v){const n=String(v.ck?.name||v.lastSet?.name||'').toLowerCase().replace(/^__(host|secure)-/,''),f=v.fw;
+  if(n==='csrftoken'||/^Django/.test(f))return {h:'X-CSRFToken',from:'the csrftoken cookie'};
+  if(/Rails/.test(f))return {h:'X-CSRF-Token',from:'the <meta name="csrf-token"> tag'};
+  if(/ASP\.NET/.test(f))return {h:'RequestVerificationToken',from:'the antiforgery token in the page'};
+  if(n==='xsrf-token')return {h:'X-XSRF-TOKEN',from:'the XSRF-TOKEN cookie'};
+  if(/Laravel/.test(f))return {h:'X-CSRF-TOKEN',from:'the <meta name="csrf-token"> tag (or X-XSRF-TOKEN from the XSRF-TOKEN cookie)'};
+  if(/Spring/.test(f))return {h:'X-XSRF-TOKEN',from:'the XSRF-TOKEN cookie (or X-CSRF-TOKEN from the page)'};
+  return {h:'X-CSRF-Token',from:n?'the '+(v.ck?.name||v.lastSet?.name)+' cookie':'the token the page was served with'}}
+function xfTitle(v){return XF_K[v.kind]}
+function xfWhen(a,b){const d=(b.start-a.start)/1000;return d>=1?fmtDur(d)+' earlier':'just before'}
+function xfWhy(v){const w=xfWant(v),t=v.tok,tn=t?(t.where==='header'?'the '+t.name+' header':'the '+t.name+' field'):'',rb=v.rotBy;
+  switch(v.kind){
+    case 'none':return `The request has no CSRF token at all: no ${w.h} header and no token field in the body, so the server refuses the write.${v.ck?` The ${v.ck.name} cookie did go out, so the app just didn't copy it into a header.`:v.dbl?' No CSRF cookie went out either.':''}${v.lastSet&&'httponly' in (v.lastSet.a||{})?` The ${v.lastSet.name} cookie is set HttpOnly, so the app's JavaScript can't read it to copy it.`:''}`;
+    case 'wronghdr':return `The token went out in ${tn}, but the server says it's missing, so it looks somewhere else: ${v.fw||'this server'} reads ${w.h}.`;
+    case 'nocookie':return `The token was sent, but the CSRF cookie it's checked against wasn't. `+(v.lastSet?(v.cross&&/^(strict|lax)$/i.test(v.lastSet.a?.samesite||'')?`${v.lastSet.name} is set with SameSite=${v.lastSet.a.samesite}, and this request comes from ${v.origin}, another site, so the browser leaves it out.`:`${v.lastSet.name} was set by ${v.lastSet.x.method} ${shortU(v.lastSet.x.url)}${v.lastSet.a?.domain?' for Domain='+v.lastSet.a.domain:''}${v.lastSet.a?.path?' with Path='+v.lastSet.a.path:''}, but the browser didn't send it here: its Domain, Path or SameSite doesn't cover this request, or it was cleared.`):'No response in this HAR sets a CSRF cookie, so the app never fetched one before the write.');
+    case 'mismatch':return `The token in ${tn} (${xfMask(t.value)}) isn't the value of the ${v.ck.name} cookie that went with it (${xfMask(v.ck.value)}), and it isn't any earlier value of that cookie in this HAR. The app read its token from somewhere other than the cookie the server checks.`;
+    case 'dup':return `The request sent ${v.same.length} cookies named ${v.ck.name} (one per domain or path). The token matches one of them, but the server reads the first, ${xfMask(v.ck.value)}, so it doesn't match.`;
+    case 'stale':case 'stale2':{const f=v.src?`comes from ${shortU(v.src.url)}, loaded ${xfWhen(v.src,v.x)}${v.old?`, and ${xfDec(t.value)!==xfDec(v.old.value)?'once unmasked ':''}it's the value the ${v.old.name} cookie had then`:''}`:`is the value the ${v.old.name} cookie had ${xfWhen(v.old.x,v.x)}`;
+      return `The token in ${tn} ${f}. ${rb?`Then ${rb.x.method} ${shortU(rb.x.url)} ${v.kind==='stale'?'signed in and ':''}set a new ${rb.name}${XF_CK.test(rb.name)?'':' (a new session)'}, so that token is no longer valid.`:`The ${v.ck?.name||'CSRF'} cookie has changed since, so that token is no longer valid.`} The page or the app kept using the old one.`}
+    case 'session':return `${v.fw?v.fw+' checks':'The server checks'} the token against the one it keeps in the session, and the token sent doesn't belong to the session this request carried: the session expired, or the session cookie changed after the page${v.src?' ('+shortU(v.src.url)+')':''} got its token.`;
+    case 'origin':return `The token was fine, but the server checks the Origin (or Referer) of every write and didn't trust ${v.origin||'this request\'s origin'}.`;
+    default:if(v.raw)return `The token is the ${v.ck.name} cookie's raw value. Spring Security 6 expects the masked token it renders into pages by default (XorCsrfTokenRequestAttributeHandler), so a raw cookie value copied by a single-page app fails as "Invalid CSRF token".`;
+      return `The token matches the ${v.ck.name} cookie, so the server turned the write down for another reason${v.reason?': "'+clip(v.reason,120)+'"':''}. Look up this request in the server's log.`}}
+function xfFix(v){const w=xfWant(v),rb=v.rotBy;
+  switch(v.kind){
+    case 'none':{let f=`Have the client send the token with every write: ${w.h}, taken from ${w.from}.`;
+      if(v.lastSet&&'httponly' in (v.lastSet.a||{}))f+=` Since the cookie is HttpOnly, read the token from a <meta> tag or the form instead, or drop HttpOnly from the CSRF cookie only.`;
+      if(w.h==='X-CSRFToken')f+=` axios looks for an XSRF-TOKEN cookie by default: set xsrfCookieName: 'csrftoken' and xsrfHeaderName: 'X-CSRFToken'.`;
+      else if(v.xorig)f+=` This call goes to another origin (${v.x.host}), and axios only attaches X-XSRF-TOKEN to same-origin calls unless withXSRFToken is true.`;
+      return f}
+    case 'wronghdr':return `Send the token as ${w.h} instead of ${v.tok.name}, or configure the server to read ${v.tok.name}.`;
+    case 'nocookie':return v.lastSet?(v.cross&&/^(strict|lax)$/i.test(v.lastSet.a?.samesite||'')?`Set the CSRF cookie with SameSite=None; Secure, or serve the page and this endpoint from the same site.`:`Give the CSRF cookie a Domain and Path that cover ${shortU(v.x.url)}, and check it isn't cleared before the write.`):`Fetch a CSRF cookie before the first write (Laravel Sanctum: GET /sanctum/csrf-cookie; Django: ensure_csrf_cookie on the page's view), and send credentials with it.`;
+    case 'mismatch':return `Read the token right before each write, from the same cookie (or the same page) the server issued it with, not once at startup or from another subdomain's cookie.`;
+    case 'dup':return `Delete the stray ${v.ck.name} cookie (usually a leftover one set for the parent domain or another path: clearing the site's cookies fixes it for the customer now) and give the CSRF cookie one fixed Domain and Path.`;
+    case 'stale':case 'stale2':return `Now: reload the page to get a fresh token. For good: after ${v.kind==='stale'?'a login':'a session refresh'} the app has to pick up the new token (re-read the cookie, or the meta tag of a fresh page) instead of the one it cached${v.kind==='stale'?'; Django, Laravel and Spring rotate it on every login on purpose':''}.`;
+    case 'session':return `Reload the page to get a token for the current session. Make sure the session cookie is sent with the write (SameSite, Domain) and outlives a page left open.`;
+    case 'origin':return `Add ${v.origin||'the page\'s origin'} to the trusted origins (Django: CSRF_TRUSTED_ORIGINS). Behind a proxy or load balancer, pass X-Forwarded-Proto and Host through so the app knows the real scheme and host.`;
+    default:return v.raw?`For a single-page app that copies the ${v.ck.name} cookie into ${v.tok.name}, configure CsrfTokenRequestAttributeHandler for that header (Spring's documented SPA setup), or send the masked token from the page.`:`Check the server's CSRF settings (trusted origins, session storage) and its log for this request.`}}
+function xfShort(v){return `CSRF failure: ${xfTitle(v)} (${v.x.status}${v.fw?', '+v.fw:''})`}
+function xfFinding(c){const v=c.items[0],n=c.items.length;
+  return ['bad',`${n} write${n>1?'s':''} rejected for a bad CSRF token`,`First: ${v.m} ${shortU(v.x.url)} got ${v.x.status}${v.fw?' from '+v.fw:''}${v.reason?' ("'+clip(v.reason,100)+'")':''}. ${xfTitle(v)}: ${xfWhy(v)} ${xfFix(v)}${n>1?' All of them are under CSRF failures.':''}`]}
+function xfHTML(v,inDet){
+  const x=v.x,t=v.tok,li=[],mono=s=>`<span class="mono">${esc(s)}</span>`;
+  li.push(`<li class="w"><span class="pill bad">${x.status}</span><span>${v.reason?esc(v.reason):'<small>no reason in the response body</small>'}${v.fw?` <small>${esc(v.fw)}</small>`:''}</span></li>`);
+  li.push(`<li class="w"><span class="pill ${t?'info':'bad'}">token</span><span>${t?mono(t.name+': '+xfMask(t.value))+` <small>${t.where==='header'?'header':'form field'}</small>`:'none sent <small>(no CSRF header or form field)</small>'}</span></li>`);
+  li.push(`<li class="w"><span class="pill ${v.ck?(v.kind==='mismatch'||v.kind==='dup'?'warn':'info'):v.kind==='session'?'info':'warn'}">cookie</span><span>${v.ck?v.same.map(c=>mono(c.name+'='+xfMask(c.value))).join(' ')+(t?` <small>${xfSame(t.value,v.ck.value)?'matches the token':'doesn\'t match the token'}</small>`:''):(v.other.length?v.other.map(c=>mono(c.name+'='+xfMask(c.value))).join(' ')+` <small>not compared: ${esc(v.fw)} checks this token against the session</small>`:`<small>${v.kind==='session'?'none (the token lives in the session)':'no CSRF cookie sent'}</small>`)}</span></li>`);
+  if(v.rotBy)li.push(`<li class="w"><span class="pill warn">rotated</span><span>${mono(v.rotBy.x.method)} ${esc(shortU(v.rotBy.x.url))} set a new ${mono(v.rotBy.name+'='+xfMask(v.rotBy.value))} <small>${esc(xfWhen(v.rotBy.x,x))}</small></span></li>`);
+  li.push(`<li class="w"><span class="pill bad">why</span><span>${esc(xfWhy(v))}</span></li>`,`<li class="w"><span class="pill info">fix</span><span>${esc(xfFix(v))}</span></li>`);
+  const hop=(y,arr,tag)=>`<li class="hop" data-i="${y.i}" tabindex="0" title="${esc(shortU(y.url))}"><span class="arr">${arr}</span><span class="pill ${y.status>=400||y.status===0?'bad':y.status>=300?'info':'ok'}">${y.status||'ERR'}</span><span class="u"><b class="mono" style="font-weight:600">${esc(y.method)}</b> <small>${esc(y.host)}</small> ${esc(y.path.split('?')[0])}</span>${tag?`<span class="pill">${tag}</span>`:''}</li>`;
+  const hs=[];if(v.src&&v.src!==x)hs.push(hop(v.src,'•','token from'));if(v.old&&v.old.x!==v.src&&!v.src)hs.push(hop(v.old.x,'•','old cookie'));if(v.rotBy)hs.push(hop(v.rotBy.x,'↳','rotated'));hs.push(hop(x,hs.length?'↳':'•','rejected'));
+  return `<div class="chain bad xf"><b>${esc(v.m)} ${esc(shortU(x.url))} <span class="pill bad">${x.status}</span></b><span class="why">${esc(xfTitle(v)+(v.fw?' · '+v.fw:''))}</span><ul class="probs">${li.join('')}</ul>${inDet?'':`<ol class="hops">${hs.join('')}</ol>`}</div>`;
+}
+
 // Rate limits: most APIs say how much of the client's quota is left on every response, long before they start answering
 // 429. Read from X-RateLimit-* and X-Rate-Limit-* (limit, remaining, reset, used; per-resource suffixes like OpenAI's
 // -requests and -tokens become separate buckets), the IETF draft's RateLimit-Limit/-Remaining/-Reset, its newer RateLimit
@@ -3364,6 +3507,8 @@ function render(){
     return `<h3 class="sec">Validation errors · ${v.nf} field${v.nf>1?'s':''} on ${v.items.length} request${v.items.length>1?'s':''}${ap?`, ${ap} with the app sending the wrong shape`:''}${cy?`, ${cy} never read`:''}</h3><div class="chains">${v.items.slice(0,8).map(y=>vfHTML(y)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every 400 and 422 whose error body names the fields it rejected (Rails, Laravel and Django "errors" maps, FastAPI "detail", Spring "fieldErrors", express-validator, zod, JSON:API, RFC 7807 "invalid-params", Google "fieldViolations", Stripe's "param"), each lined up with that field in the request body or query string. "Input" is the customer's own value; "not sent", "renamed" and "wrong type" mean the app and the API disagree about the request's shape, which is a bug for engineering, not something the customer can fix. Secret fields are masked.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.mr.items.length?(()=>{const v=a.mr,pl=(c,w)=>c+' '+w+(c>1?'s':'');
     return `<h3 class="sec">Methods · ${[v.lost.length?pl(v.lost.length,'write')+' turned into GET':'',v.n405.length?v.n405.length+' refused with 405':''].filter(Boolean).join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(y=>mrHTML(y)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every POST, PUT, PATCH or DELETE that a redirect turned into a GET, and every 405 read against its Allow header. Browsers follow a 301 or 302 on a POST, and a 303 on any write, as a GET with no body; only 307 and 308 keep the method and the body. A redirect that only fixes the URL (a trailing slash, http to https, www) means the write never reached the handler. A redirect to a different page after a form post is the normal Post/Redirect/Get pattern and isn't flagged. CORS preflights refused with 405 are under CORS.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
+  ${a.xf.items.length?(()=>{const v=a.xf,n=v.items.length;
+    return `<h3 class="sec">CSRF failures · ${n} write${n>1?'s':''} rejected</h3><div class="chains">${v.items.slice(0,8).map(y=>xfHTML(y)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every POST, PUT, PATCH or DELETE refused with a 400, 403, 419 or 422 whose body names a CSRF problem (Django, Django REST framework, Laravel, Rails, Spring Security, Express csurf, ASP.NET antiforgery), and every bare 419. The token the request sent (X-CSRF-Token, X-XSRF-TOKEN or X-CSRFToken header, or csrfmiddlewaretoken, _token, authenticity_token or _csrf field) is checked against the CSRF cookie it sent, every earlier value of that cookie in the HAR and the page it came from, after unmasking Django's and Spring's masked tokens. Token values are masked: the first 4 characters and the length.${n>8?` Showing the first 8 of ${n}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.we.groups.length?(()=>{const v=a.we,nd=v.down.reduce((s,g)=>s+g.xs.length,0),nu=v.up.reduce((s,g)=>s+g.xs.length,0),pl=(n,w)=>n+' '+w+(n>1?'s':'');
     return `<h3 class="sec">Environments · ${[nd?pl(nd,'call')+' from production to '+pl(v.down.length,'non-production host'):'',nu?pl(nu,'call')+' from non-production to production':''].filter(Boolean).join(', ')}</h3><div class="chains">${v.groups.slice(0,8).map(g=>weHTML(g)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every call from a production page to a host whose name marks it as localhost or a private address, a dev tunnel, a development, staging, QA or sandbox server, or a preview deploy (Vercel, Netlify, Firebase, Cloudflare Pages, pr-123), grouped by host with the script that made each call. Also the other way round: a staging, dev or preview page calling its own site's production hosts. The page's environment comes from its own host name, so a production site on a name like staging.example.com would be read as staging. Click a request to see its headers and timing.${v.groups.length>8?` Showing the first 8 of ${v.groups.length}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.sl.groups.length?(()=>{const v=a.sl,pl=(n,w)=>n+' '+w+(n>1?'s':'');
@@ -3447,6 +3592,7 @@ function detail(x){
   ${(g=>g?`<h3 class="sec">${g.dir==='down'?'Call to a '+esc(WE_L[g.env.k])+' host':'Call to production from '+esc(WE_L[g.env.k])}</h3><div class="chains">${weHTML(g,1)}</div>`:'')(view?.a?.we?.byI.get(x.i))}
   ${(gs=>gs?`<h3 class="sec">${gs.length>1?'Secrets':'Secret'} sent to a third party</h3><div class="chains">${gs.map(g=>slHTML(g,1)).join('')}</div>`:'')(view?.a?.sl?.byI.get(x.i))}
   ${(v=>v?`<h3 class="sec">${v.kind==='lost'?'Write turned into a GET':'405 Method Not Allowed'}</h3><div class="chains">${mrHTML(v,1)}</div>`:'')(view?.a?.mr?.byI.get(x.i))}
+  ${(v=>v?`<h3 class="sec">CSRF failure</h3><div class="chains">${xfHTML(v,1)}</div>`:'')(view?.a?.xf?.byI.get(x.i))}
   ${payHTML(x)}
   ${curlHTML(x)}
   ${(()=>{const h=view?.a?.hj?.byI.get(x.i);return h?`<h3 class="sec">HTML instead of JSON</h3><div class="finding ${h.sev}"><div><b>${esc(HJK[h.kind][0])}${h.title?' · '+esc(h.title):''}</b><span>${esc((h.x!==x?`This call was redirected to ${shortU(h.x.url)}, which sent an HTML page. `:'')+`Expected JSON (${h.why}). It looks like ${HJK[h.kind][1]}. `+HJK[h.kind][2])}</span></div></div>`:''})()}
@@ -3614,6 +3760,7 @@ function summary(){
   if(a.ct.items.length){L.push('','**Rejected for the wrong Content-Type or an unreadable body**');a.ct.items.slice(0,6).forEach(v=>L.push(`- \`${v.x.status} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${ctyShort(v)}${v.msg?' (server said: "'+clip(v.msg,140)+'")':''}`));if(a.ct.items.length>6)L.push(`- …and ${a.ct.items.length-6} more`)}
   if(a.vf.items.length){L.push('','**Validation errors, field by field**');a.vf.items.slice(0,6).forEach(v=>{L.push(`- \`${v.x.status} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${VF_K[v.kind]}`);v.fields.slice(0,8).forEach(f=>L.push(`  - ${vfLineT(f,red,true)}`));if(v.fields.length>8)L.push(`  - …and ${v.fields.length-8} more fields`)});if(a.vf.items.length>6)L.push(`- …and ${a.vf.items.length-6} more`)}
   if(a.mr.items.length){const SU=u=>red?shortU(u):u;L.push('','**Writes turned into GET by a redirect, and 405s**');a.mr.items.slice(0,8).forEach(v=>L.push(v.kind==='lost'?`- \`${v.x.status} ${v.m} ${U(v.x)}\` at ${v.x.e.startedDateTime} → \`${v.nm} ${SU(v.to||'')}\`${v.end?' ('+(v.end.status||'ERR')+')':''}: ${mrWhyL(v)}; the ${v.nm} ${mrOutcome(v)}. ${mrFix(v)}`:`- \`405 ${v.a.m} ${U(v.x)}\` at ${v.x.e.startedDateTime}: Allow: ${mrAllowTxt(v.a)}${v.a.sug?', send '+v.a.sug:''}. ${mrWhy405(v.a,v.x)}`));if(a.mr.items.length>8)L.push(`- …and ${a.mr.items.length-8} more`)}
+  if(a.xf.items.length){L.push('','**CSRF failures** (token values masked)');a.xf.items.slice(0,8).forEach(v=>L.push(`- \`${v.x.status} ${v.m} ${U(v.x)}\` at ${v.x.e.startedDateTime}${v.fw?' ('+v.fw+')':''}: ${xfTitle(v)}${v.reason?'. Server: "'+clip(v.reason,120)+'"':''}. ${xfWhy(v)} Fix: ${xfFix(v)}`));if(a.xf.items.length>8)L.push(`- …and ${a.xf.items.length-8} more`)}
   if(a.we.groups.length){L.push('','**Calls to the wrong environment**');a.we.groups.slice(0,8).forEach(g=>{const x=g.failed[0]||g.xs[0],w=[...g.who.keys()];L.push(`- ${weShort(g)}: ${g.xs.length} call${g.xs.length>1?'s':''}${g.failed.length?', '+g.failed.length+' failed':''}; first \`${x.status||'ERR'} ${x.method} ${U(x)}\`${w.length?' from '+w.slice(0,3).map(s=>'`'+s+'`').join(', '):''}`)});if(a.we.groups.length>8)L.push(`- …and ${a.we.groups.length-8} more`)}
   if(a.sl.groups.length){L.push('','**Secrets leaked in URLs** (values masked)');a.sl.groups.slice(0,8).forEach(g=>{const x=g.xs[0];L.push(`- ${slShort(g)}${g.page?' from `'+shortU(g.page)+'`':''}: ${g.params.map(p=>'`'+p.name+'='+[...p.vals][0]+'`').join(', ')}; ${g.xs.length} request${g.xs.length>1?'s':''}, first \`${x.status||'ERR'} ${x.method} ${x.host+x.path.split('?')[0]}\``)});if(a.sl.groups.length>8)L.push(`- …and ${a.sl.groups.length-8} more`)}
   if(a.mx.items.length){const SU=u=>red?shortU(u):u;L.push('','**Mixed content (http on an https page)**');a.mx.items.slice(0,8).forEach(m=>L.push(`- ${mxCap(mxShort(m))}: \`${m.x.status||'ERR'} ${m.x.method} ${U(m.x)}\`${m.kind==='down'?' → `'+SU(m.to)+'`':''}${m.page?' on `'+SU(m.page)+'`':''}`));if(a.mx.items.length>8)L.push(`- …and ${a.mx.items.length-8} more`)}
@@ -3637,7 +3784,7 @@ function summary(){
 // CSV of every failed or slow request, in the order they happened, for attaching to a ticket.
 // Cells that a spreadsheet would read as a formula (=, +, -, @, tab, CR) get a leading ' so a crafted HAR can't run one.
 function csvCell(v){let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap,wmap,emap,smap,xmap){
+function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap,wmap,emap,smap,xmap,fmap){
   const s=x.status,r=[],pf=cmap?.get(x.i);
   if(pf?.pre)r.push((s===0?'No response (status 0); ':'')+'CORS preflight failed: '+pf.pre.probs.map(p=>p.short).join('; '));
   else if(s===0&&isCxl(x))r.push('Cancelled by the page (net::ERR_ABORTED): '+cxlWhy(cxlInfo().byI.get(x.i),true));
@@ -3661,6 +3808,7 @@ function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,b
   const wq=wmap?.get(x.i);if(wq&&(wq.kind!=='lost'||wq.x===x))r.push(mrShort(wq));else if(wq)r.push('Follow-up of '+wq.m+' '+shortU(wq.x.url)+', which a '+wq.x.status+' redirect turned into a '+wq.nm);
   const eq=emap?.get(x.i);if(eq)r.push(weShort(eq));
   const lk=xmap?.get(x.i);if(lk)r.push(lk.map(slShort).join('; '));
+  const fq=fmap?.get(x.i);if(fq)r.push(xfShort(fq));
   const sq=smap?.get(x.i);if(sq&&sq.m&&sq.m.x===x)r.push(sdShort(sq.m));
   const oq=omap?.get(x.i);if(oq&&(oq.x===x||oq.cb===x))r.push(oiShort(oq));
   if(slowSet.has(x))r.push('Slow (≥ '+(+$('#slow').value||1000)+' ms)');
@@ -3673,10 +3821,10 @@ function issuesCSV(){
   const kmap=new Map();a.ck.dropped.forEach(c=>kmap.set(c.x.i,[...(kmap.get(c.x.i)||[]),c]));
   const jmap=new Map(a.jw.bad.map(u=>[u.x.i,u])),lmap=new Map(a.lv.failed.map(c=>[c.x.i,c])),mmap=new Map(a.mx.items.map(m=>[m.x.i,mxShort(m)])),dmap=a.dp.byI,pmap=a.cs.byI,qmap=a.hj.byI,tmap=a.mt.byI,bmap=a.bh.byI,zmap=a.hz.byI,umap=a.pz.byI,rmap=new Map(),omap=a.oi.byI;
   [...a.rl.out,...a.rl.near].forEach(g=>{if(!rmap.has(g.minS.x.i))rmap.set(g.minS.x.i,g)});
-  const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs,...a.mr.xs,...a.we.xs,...a.sl.xs,...a.sd.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
+  const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs,...a.mr.xs,...a.we.xs,...a.sl.xs,...a.xf.xs,...a.sd.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
   const head=['Finding','Status','Method','URL','Time (ms)','Server wait (ms)','Request ID','Trace IDs','Started'];
   const lines=rows.map(x=>{const rh=x.e.response?.headers,w=x.e.timings?.wait,rid=hdr(rh,'x-request-id')||hdr(rh,'cf-ray');
-    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI,a.mr.byI,a.we.byI,a.sd.byI,a.sl.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
+    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI,a.mr.byI,a.we.byI,a.sd.byI,a.sl.byI,a.xf.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
   return {n:rows.length,text:'\ufeff'+[head.join(','),...lines].join('\r\n')+'\r\n'};
 }
 function downloadCSV(){
@@ -4221,11 +4369,28 @@ function makeSample(){
     ini(mk('GET',HBL,200,'application/javascript',48211,{wait:41,recv:6},{rt:'script',st:'OK',gap:180,enc:'br',wire:14211,ip:'185.199.110.12',reqH:{referer:RST},resH:{'cache-control':'public, max-age=3600'}}),parser(RST,0)),
     ini(mk('GET','https://chat.helpbubble.io/v1/config?site=acmecloud&api_key=hb_sk_live_51c0e9a7f3d24b88&locale=en',200,'application/json',HBCFG.length,{wait:57,recv:1},{rt:'fetch',st:'OK',gap:120,ip:'185.199.110.12',reqH:{referer:RST,origin:'https://app.acmecloud.io'},resH:{'access-control-allow-origin':'*'},body:HBCFG}),{type:'script',stack:{callFrames:[fr('loadConfig',HBL,0,2210),fr('boot',HBL,0,7311)]}}),
     ini(mk('GET','https://events.thirdparty-analytics.com/v1/collect?ev=pageview&tid=TPA-48213&dl='+encodeURIComponent(RST)+'&dt=Reset%20your%20password&uid=usr_4182',204,'',0,{wait:33,recv:0},{rt:'image',st:'No Content',gap:60,ip:'151.101.1.140',reqH:{referer:RST}}),{type:'script',stack:{callFrames:[fr('sendPageview',VEND,5120,33)]}}));
+  // The account pages still run on Acme's old Django app. Dana opens her profile, then signs in again with the new password
+  // in another tab. Django rotates the CSRF token on every login (and the login sets a new session), but the profile tab's
+  // form still carries the token from before, masked the way {% csrf_token %} writes it, so saving her display name gets
+  // Django's bare "CSRF verification failed" 403. Then she changes her billing address on the new React settings page: its
+  // API client is axios with the defaults, which look for an XSRF-TOKEN cookie and send X-XSRF-TOKEN, so no token goes out
+  // and Django REST framework answers "CSRF token missing."
+  const dmask=(s,k)=>{const A='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';return k+[...s].map((c,i)=>A[(A.indexOf(c)+A.indexOf(k[i]))%62]).join('')};
+  const CS1='Rk3vQ8mW2xLp9TnB4sYd7HcJ1fGa6ZeU',CS2='pN5tX1bV8qMz3KcR6wHj0LsD9gFy2AeT',TK1=dmask(CS1,'h7Gq2LwZ9cVb4NxK1mRt8YpD3sFj6UaE');
+  const DJ1='csrftoken='+CS1+'; sessionid=0f9kq2mz7x1c8v4b6n3l5p0w',DJ2='csrftoken='+CS2+'; sessionid=7t2hx9q4vk1m8c3z6b0n5r2y',PRO='https://app.acmecloud.io/account/profile';
+  const PROF='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Your profile · Acme Cloud</title></head><body><main><h1>Your profile</h1><form method="post" action="/account/profile"><input type="hidden" name="csrfmiddlewaretoken" value="'+TK1+'"><label>Display name <input name="display_name" value="Dana W."></label><label>Time zone <select name="timezone"><option selected>America/Chicago</option></select></label><button>Save</button></form></main></body></html>';
+  const DJ403='<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta http-equiv="content-type" content="text/html; charset=utf-8">\n  <meta name="robots" content="NONE,NOARCHIVE">\n  <title>403 Forbidden</title>\n</head>\n<body>\n<div id="summary">\n  <h1>Forbidden <span>(403)</span></h1>\n  <p>CSRF verification failed. Request aborted.</p>\n</div>\n<div id="explanation">\n  <p>More information is available with DEBUG=True.</p>\n</div>\n</body>\n</html>\n';
+  const DRF403=JSON.stringify({detail:'CSRF Failed: CSRF token missing.'}),BILL=JSON.stringify({line1:'500 W Madison St',city:'Chicago',postal_code:'60661',country:'US'});
+  E.push(
+    mk('GET',PRO,200,'text/html',PROF.length,{wait:74,recv:2},{rt:'document',st:'OK',gap:3800,reqH:{cookie:DJ1},resH:{'cache-control':'no-cache, no-store, must-revalidate, private',vary:'Cookie'},body:PROF}),
+    mk('POST','https://app.acmecloud.io/accounts/login/',302,'text/html',0,{wait:212,recv:1},{rt:'document',st:'Found',gap:6100,loc:'/dashboard',reqH:{cookie:DJ1,origin:'https://app.acmecloud.io',referer:'https://app.acmecloud.io/accounts/login/'},postMime:'application/x-www-form-urlencoded',post:'csrfmiddlewaretoken='+dmask(CS1,'Wc4rT8nB1xZq6LmK3vJp9HsD2gFa7YeN')+'&username=dana%40northwind.co',sc:['csrftoken='+CS2+'; Max-Age=31449600; Path=/; SameSite=Lax; Secure','sessionid=7t2hx9q4vk1m8c3z6b0n5r2y; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax; Secure']}),
+    ini(mk('POST',PRO,403,'text/html',DJ403.length,{wait:21,recv:1},{rt:'document',st:'Forbidden',gap:9400,reqH:{cookie:DJ2,origin:'https://app.acmecloud.io',referer:PRO},postMime:'application/x-www-form-urlencoded',post:'csrfmiddlewaretoken='+TK1+'&display_name=Dana+Whitfield&timezone=America%2FChicago',body:DJ403}),{type:'other'}),
+    ini(mk('PATCH','https://app.acmecloud.io/api/account/billing-address',403,'application/json',DRF403.length,{wait:18,recv:1},{rt:'fetch',st:'Forbidden',gap:7200,reqH:{cookie:DJ2,origin:'https://app.acmecloud.io','content-type':'application/json',accept:'application/json, text/plain, */*'},post:BILL,resH:{vary:'Accept, Cookie',allow:'GET, PATCH, HEAD, OPTIONS'},body:DRF403}),api('saveBillingAddress',2951,'BillingForm',3312)));
   return JSON.stringify({log:{version:'1.2',creator:{name:'WebInspector',version:'537.36'},pages:[{startedDateTime:new Date(base).toISOString(),id:'page_1',title:'https://app.acmecloud.io/dashboard',pageTimings:{onContentLoad:1240,onLoad:2310}}],entries:E}},null,2);
 }
 
 $('#sample').onclick=()=>{const s=makeSample();$('#raw').value=s;srcName='acmecloud-sample.har';load(s);setBase(makeWorkingSample(),'acmecloud-working.har',true);toast('Loaded a sample HAR from a fake SaaS dashboard, compared with one where it works')};
-$('#clear').onclick=()=>{entries=[];sdMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;slMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
+$('#clear').onclick=()=>{entries=[];xfMemo=null;sdMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;slMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Summary copied as Markdown')}catch{toast('Clipboard blocked by the browser')}};
 $('#csv').onclick=downloadCSV;
 $('#san').onclick=downloadSanitized;
