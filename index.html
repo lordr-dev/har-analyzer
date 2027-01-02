@@ -168,6 +168,8 @@ tr.rp.sel td{background:#10201e}tr.rp.sel td:first-child{box-shadow:inset 2px 0 
 @media (max-width:600px){.vf .probs li.w{flex-wrap:wrap;gap:4px 8px}.vf .probs li.w>span:last-child{flex-basis:100%}}
 .mr>b{overflow-wrap:anywhere}.mr>b .pill{vertical-align:1px;margin-left:4px}.mr .probs .mono{overflow-wrap:anywhere}.mr .probs small{color:var(--dim)}.mr .hop .at{flex:none;color:var(--dim);font:12px var(--mono)}
 @media (max-width:600px){.mr .probs li.w{flex-wrap:wrap;gap:4px 8px}.mr .probs li.w>span:last-child{flex-basis:100%}.mr .hop .u small{display:none}}
+.rr>b{overflow-wrap:anywhere}.rr>b .pill{vertical-align:1px;margin-left:4px}.rr .probs .mono{overflow-wrap:anywhere}.rr .probs small{color:var(--dim)}.rr .hop .at{flex:none;min-width:62px;color:var(--dim);font:12px var(--mono)}
+@media (max-width:600px){.rr .probs li.w{flex-wrap:wrap;gap:4px 8px}.rr .probs li.w>span:last-child{flex-basis:100%}.rr .hop{flex-wrap:wrap;row-gap:2px}.rr .hop .u{flex:1 1 calc(100% - 60px)}.rr .hop .u small{display:none}.rr .hop>.pill:last-child{margin-left:70px}}
 .xf>b{overflow-wrap:anywhere}.xf>b .pill{vertical-align:1px;margin-left:4px}.xf .probs .mono{overflow-wrap:anywhere}.xf .probs small{color:var(--dim)}
 @media (max-width:600px){.xf .probs li.w{flex-wrap:wrap;gap:4px 8px}.xf .probs li.w>span:last-child{flex-basis:100%}.xf .hop .u small{display:none}}
 .we>b{overflow-wrap:anywhere}.we>b .pill{vertical-align:1px;margin-left:4px}.we .probs .mono{overflow-wrap:anywhere}.we .probs small{color:var(--dim)}.we .hop .at{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim);font:12px var(--mono)}
@@ -306,7 +308,7 @@ ol.stk li.as{color:var(--muted);font-size:10.5px;text-transform:uppercase;letter
 
 <script>
 const $=s=>document.querySelector(s);
-let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null,mrMemo=null,weMemo=null,slMemo=null,xfMemo=null,sdMemo=null;
+let entries=[],filter='all',selected=-1,query='',hostF=null,view=null,hidCache=null,repF=null,repCache=null,repOf=new Map(),cacheMemo=null,cookieMemo=null,setupMemo=null,harInfo=null,envMemo=null,jwtMemo=null,liveMemo=null,harDoc=null,sanMemo=null,swMemo=null,srcName='',initMemo=null,mixMemo=null,depMemo=null,skewMemo=null,cspMemo=null,hjMemo=null,cxlMemo=null,mtMemo=null,bhMemo=null,netMemo=null,hzMemo=null,pzMemo=null,rlMemo=null,oiMemo=null,gwMemo=null,ctyMemo=null,vfMemo=null,mrMemo=null,weMemo=null,slMemo=null,xfMemo=null,rrMemo=null,sdMemo=null;
 let base=null,cmpMemo=null,cmpAll=false;
 const TCOL={blocked:'#5f6774',dns:'#a371f7',connect:'#f0883e',ssl:'#db61a2',send:'#58a6ff',wait:'#2dd4bf',receive:'#3fb950'};
 
@@ -338,7 +340,7 @@ function load(text){
   const lg=j.log,obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
   harInfo={creator:obj(lg.creator),browser:obj(lg.browser),version:typeof lg.version==='string'?lg.version:'',pages:Array.isArray(lg.pages)?lg.pages.filter(p=>p&&typeof p==='object'):[]};
   if(base?.sample)base=null;cmpMemo=null;cmpAll=false;
-  harDoc=j;xfMemo=null;cxlMemo=null;mtMemo=null;sdMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;slMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
+  harDoc=j;xfMemo=null;rrMemo=null;cxlMemo=null;mtMemo=null;sdMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;slMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;envMemo=null;jwtMemo=null;liveMemo=null;repF=null;selected=-1;query='';hostF=null;$('#detailPanel').style.display='none';render();$('#copy').disabled=false;$('#csv').disabled=false;$('#san').disabled=false;
 }
 function showErr(m){$('#out').innerHTML='<div class="finding bad"><div><b>Couldn\'t read that</b><span>'+esc(m)+'</span></div></div>';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true}
 
@@ -393,9 +395,10 @@ function analyze(){
   else if(jw.bad.length){const u=jw.bad[0],n=jw.bad.length,early=u.st==='early';
     F.push(['warn',early?`${n} request${n>1?'s':''} sent with a token that wasn't valid yet`:`${n} request${n>1?'s':''} sent with a token about to expire`,`${u.x.method} ${shortU(u.x.url)}: ${jwtState(u)}. ${early?'The token\'s nbf (not-before) time was still in the future by the customer\'s clock, which usually means their clock is behind or the issuer\'s is ahead. Check the clock first if these calls get 401.'+(skewInfo().flagged?` The customer's clock is ${skewSay(skewInfo().skew)} the servers (see Environment).`:''):'Apps should refresh a minute or two before exp, so a little clock skew or a slow request doesn\'t turn it into a 401.'} Details under Tokens.`])}
   const sk=skewInfo();if(sk.flagged)F.push(skewFinding(sk,jw));
+  const rr=rrInfo();if(rr.items.length)F.push(rrFinding(rr));
   const oi=oiInfo();if(oi.items.length)F.push(oiFinding(oi));
-  const jA=auth.filter(x=>jw.byI.get(x.i)?.st==='expired').length,xA=auth.filter(x=>xf.byI.has(x.i)).length;
-  if(auth.length)F.push(['warn',`${auth.length} auth failure${auth.length>1?'s':''} (401/403)`,`The session or token was rejected on ${by(auth)}. Likely an expired session, a missing permission or an SSO misconfiguration. Ask the customer to sign out and back in, then check their role.`+(jA?` ${jA===auth.length?(jA>1?'All of them':'It'):jA+' of them'} carried an expired token (see Tokens), so for ${jA>1?'those':'that one'} it's the app's token refresh, not the session or role.`:'')+(xA?` ${xA===auth.length?(xA>1?'All of them':'It'):xA+' of them'} ${xA>1?'were':'was'} refused over a CSRF token (see CSRF failures), which a reload fixes, not a new role.`:'')]);
+  const jA=auth.filter(x=>jw.byI.get(x.i)?.st==='expired').length,xA=auth.filter(x=>xf.byI.has(x.i)).length,rA=auth.filter(x=>rr.trigI.has(x.i)).length;
+  if(auth.length)F.push(['warn',`${auth.length} auth failure${auth.length>1?'s':''} (401/403)`,`The session or token was rejected on ${by(auth)}. Likely an expired session, a missing permission or an SSO misconfiguration. Ask the customer to sign out and back in, then check their role.`+(jA?` ${jA===auth.length?(jA>1?'All of them':'It'):jA+' of them'} carried an expired token (see Tokens), so for ${jA>1?'those':'that one'} it's the app's token refresh, not the session or role.`:'')+(xA?` ${xA===auth.length?(xA>1?'All of them':'It'):xA+' of them'} ${xA>1?'were':'was'} refused over a CSRF token (see CSRF failures), which a reload fixes, not a new role.`:'')+(rA?` ${rA===auth.length?(rA>1?'All of them':'It'):rA+' of them'} set off a token refresh race (see Token refresh races), so the logout after ${rA>1?'them':'it'} was the app's own refresh, not the customer's session or role.`:'')]);
   const rp=repeatedGroups(),rw=rp.filter(g=>g.warn),rlg=rw.find(g=>g.rl);
   const rlI=rlInfo(),rlB=rl.length?(rlI.byI.get(rl[0].i)||[]).map(v=>v.g).find(g=>g.lvl==='out'):null;
   if(rl.length)F.push(['warn',`${rl.length} rate-limited request${rl.length>1?'s':''} (429)`,`The client is sending too many requests. Look for retry loops or a script hammering the API.`+(hdr(rl[0].e.response.headers,'retry-after')?` Retry-After: ${hdr(rl[0].e.response.headers,'retry-after')}s.`:'')+(rlg?` Here it's ${rlg.method} ${repShort(rlg)}, called ${rlg.n} times in ${repSpan(rlg)} (see Repeated requests).`:'')+(rlB&&rlB.minS.at!==null?` Its rate limit (${rlLbl(rlB)}) resets at ${fmtUTC(Math.round(rlB.minS.at))} (see Rate limits).`:'')]);
@@ -455,7 +458,7 @@ function analyze(){
   if(cx.items.length)F.push(cxlFinding(cx));
   const cm=cmpInfo();if(cm)F.unshift(cmpFinding(cm));
   if(!F.length)F.push(['ok','No obvious network problems','Every request succeeded and nothing crossed the slow threshold. If the bug persists, check the console and the response bodies.']);
-  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf,mr,xf,we,sl,sd};A.tr=traceRows(A);return A;
+  const A={F,fail,cx,slowL,s4,s5,s0,rc,cors,cf,sz,hid,rp,ch,ck,su,jw,lv,sw,cm,ii,mx,dp,sk,cs,hj,mt,bh,ne,hz,pz,rl:rlI,oi,gw,ct,vf,mr,xf,rr,we,sl,sd};A.tr=traceRows(A);return A;
 }
 
 // Repeated requests: grouped by method, URL and request body, ignoring cache-busting query params (_=, cb=, ts=, nonce=,
@@ -2944,6 +2947,73 @@ function xfHTML(v,inDet){
   return `<div class="chain bad xf"><b>${esc(v.m)} ${esc(shortU(x.url))} <span class="pill bad">${x.status}</span></b><span class="why">${esc(xfTitle(v)+(v.fw?' · '+v.fw:''))}</span><ul class="probs">${li.join('')}</ul>${inDet?'':`<ol class="hops">${hs.join('')}</ol>`}</div>`;
 }
 
+// Token refresh races: several calls get a 401 at about the same time and each one refreshes on its own, all with the same
+// refresh token. With refresh-token rotation (Auth0, Okta, Cognito, Keycloak and most in-house auth) the first refresh swaps
+// that token for a new one, so every other refresh still carrying the old one is refused (invalid_grant, or a 400 or 401 from
+// the token endpoint), and the app takes that as a dead session and logs the user out. A refresh is a POST with
+// grant_type=refresh_token or a refresh_token / refreshToken field, or a POST to a /refresh path that carries a refresh cookie
+// or a bearer token. Refreshes are grouped by the refresh token they sent, and a group is a race when one of them won and
+// another was refused. Each race shows the 401s that set it off, the refresh that won (and whether it rotated the token), the
+// ones refused and the logout that followed, on one timeline. Token values are always masked.
+const RR_TOK=/^(refresh_?token|refreshtoken|rt)$/i,RR_CK=/refresh/i,RR_OUT=/(^|\/)(log-?out|sign-?out|signout|logoff|end[-_]?session|session\/end|revoke)(\/|\.|$)/i,RR_IN=/(^|\/)(log-?in|sign-?in|sign_in)(\/|\.|$)/i;
+function rrReq(x){if(String(x.method).toUpperCase()!=='POST')return null;const rq=x.e.request||{},path=x.path.split('?')[0],pd=rq.postData&&typeof rq.postData==='object'?rq.postData:null;
+  const mt=String(pd?.mimeType||hdr(rq.headers,'content-type')).toLowerCase(),tx=typeof pd?.text==='string'?pd.text.trim().slice(0,2e5):'';
+  if(pd&&!mt.includes('json')&&!/^[{[]/.test(tx)){const P=oiPost(x),g=P.get('grant_type'),t=P.get('refresh_token')||P.get('refreshToken');if(t&&(g==='refresh_token'||/token|refresh/i.test(path)))return {tok:t,where:'body',name:P.get('refresh_token')?'refresh_token':'refreshToken'}}
+  if(tx[0]==='{'){try{const j=JSON.parse(tx);if(j&&typeof j==='object'){const k=Object.keys(j).find(k=>RR_TOK.test(k)&&typeof j[k]==='string'&&j[k].length>=8);if(k&&(j.grant_type==='refresh_token'||/token|refresh/i.test(path)))return {tok:j[k],where:'body',name:k}}}catch{}}
+  if(!/refresh/i.test(path))return null;
+  const ck=xfCookies(x).find(c=>RR_CK.test(c.name)&&c.value.length>=8);if(ck)return {tok:ck.value,where:'cookie',name:ck.name};
+  const au=hdr(rq.headers,'authorization').match(/^Bearer\s+(\S{8,})/i);return au?{tok:au[1],where:'header',name:'Authorization'}:null}
+function rrNew(x){const j=jsonBody(x);if(j&&typeof j==='object'&&!Array.isArray(j)){const o=j.data&&typeof j.data==='object'?j.data:j,k=Object.keys(o).find(k=>RR_TOK.test(k)&&typeof o[k]==='string');if(k)return o[k]}
+  const c=(Array.isArray(x.e.response?.headers)?x.e.response.headers:[]).filter(h=>String(h?.name||'').toLowerCase()==='set-cookie').flatMap(h=>String(h.value??'').split('\n')).map(s=>parseSetCookie(s.trim())).find(c=>c.name&&RR_CK.test(c.name)&&c.value);return c?c.value:''}
+function rrErr(x){const j=jsonBody(x);if(j&&typeof j==='object'){const c=typeof j.error==='string'?j.error:'',d=typeof j.error_description==='string'?j.error_description:errMsg(j);return clip(c&&d&&c!==d?c+': '+d:c||d,140)}
+  const t=bodyOf(x).trim();if(/(^|&)error=/.test(t)){const P=oiForm(t);return clip(P.get('error')+(P.get('error_description')?': '+P.get('error_description'):''),140)}return ''}
+function rrInfo(){
+  if(rrMemo)return rrMemo;
+  const ord=entries.slice().sort((p,q)=>p.start-q.start||p.i-q.i),end=x=>x.start+Math.max(0,x.time||0),G=new Map(),refI=new Set();
+  ord.forEach(x=>{const r=rrReq(x);if(!r)return;refI.add(x.i);const k=siteOf(bareHost(x.host))+'|'+r.tok;
+    const ok=x.status>=200&&x.status<300,bad=x.status>=400&&x.status<500,nt=ok?rrNew(x):'';
+    if(!G.has(k))G.set(k,{tok:r.tok,where:r.where,name:r.name,host:x.host,refs:[]});G.get(k).refs.push({x,ok,bad,err:bad?rrErr(x):'',nt,rot:!!nt&&nt!==r.tok})});
+  const items=[],byI=new Map(),trigI=new Set(),used=new Set();
+  [...G.values()].forEach(g=>{const win=g.refs.find(r=>r.ok);if(!win)return;const losers=g.refs.filter(r=>r.bad&&r.x.start-win.x.start<=3e5);if(!losers.length)return;
+    const refs=g.refs.filter(r=>r===win||losers.includes(r)),r0=refs[0].x,rl=refs[refs.length-1].x,S=siteOf(bareHost(r0.host));
+    const trig=ord.filter(y=>y.status===401&&!refI.has(y.i)&&!used.has(y.i)&&y.start>=r0.start-15000&&y.start<=rl.start&&end(y)<=rl.start+50&&!isPreflight(y));
+    const after=Math.max(...losers.map(r=>end(r.x))),out=[];
+    for(const y of ord){if(y.start<after-5||refI.has(y.i))continue;if(y.start>after+30000||out.length>=2)break;const p=y.path.split('?')[0];
+      if(RR_OUT.test(p)&&!out.some(o=>o.kind==='logout'))out.push({x:y,kind:'logout'});
+      else if(RR_IN.test(p)&&String(y.method).toUpperCase()==='GET'&&(y.e._resourceType==='document'||/html/.test(String(y.e.response?.content?.mimeType||'')))&&!out.some(o=>o.kind==='login'))out.push({x:y,kind:'login'})}
+    const wEnd=end(win.x),conc=losers.filter(r=>r.x.start<wEnd),late=losers.filter(r=>r.x.start>=wEnd);
+    const t0=Math.min(r0.start,...trig.map(y=>y.start)),xs=[...new Set([...trig,...refs.map(r=>r.x),...out.map(o=>o.x)])].sort((p,q)=>p.start-q.start||p.i-q.i);
+    const it={...g,refs,win,losers,conc,late,trig,out,t0,xs,S,spread:rl.start-r0.start};trig.forEach(y=>{used.add(y.i);trigI.add(y.i)});items.push(it);xs.forEach(y=>{if(!byI.has(y.i))byI.set(y.i,it)})});
+  items.sort((p,q)=>p.t0-q.t0);
+  return rrMemo={items,byI,trigI,xs:items.flatMap(g=>g.xs)};
+}
+function rrMask(g){return xfMask(g.tok)}
+function rrAt(g,x){const d=Math.max(0,x.start-g.t0);return '+'+(d<1000?Math.round(d)+' ms':(d/1000).toFixed(d<10000?2:1)+' s')}
+function rrMs(ms){return ms<1000?Math.round(ms)+' ms':(ms/1000).toFixed(ms<10000?1:0)+' s'}
+function rrRole(g,x){const r=g.refs.find(r=>r.x===x);if(r)return r===g.win?'won':'refused';const o=g.out.find(o=>o.x===x);return o?o.kind==='logout'?'logout':'login page':'trigger'}
+function rrSent(g){return g.where==='cookie'?'the '+g.name+' cookie':g.where==='header'?'the Authorization header':g.name}
+function rrWhy(g){const n=g.refs.length,nt=g.trig.length,w=g.win,L=g.losers,e=L.find(r=>r.err)?.err;
+  const lead=nt?`${nt} call${nt>1?'s':''} got a 401 ${nt>1?'within '+rrMs(Math.max(...g.trig.map(y=>y.start))-Math.min(...g.trig.map(y=>y.start)))+' ':''}and `:'';
+  return `${lead}${n} refreshes went out with the same refresh token${g.spread<5000?', '+rrMs(g.spread)+' apart':''}. The one at ${rrAt(g,w.x)} won${w.rot?' and got a new refresh token back, so the old one stopped working':''}. `+
+    (g.conc.length?`${g.conc.length===L.length?(L.length>1?'The others were':'The other was'):g.conc.length+(g.conc.length>1?' were':' was')} still in flight with the old token and got refused${e?' ('+e+')':''}. `:'')+
+    (g.late.length?`${g.late.length>1?g.late.length+' more were':'One more was'} sent ${rrMs(g.late[0].x.start-(g.win.x.start+Math.max(0,g.win.x.time||0)))} after the winner came back, still holding the old token (another tab, or a call that read the token before the refresh finished), and got refused${!g.conc.length&&e?' ('+e+')':''}. `:'')+
+    (g.out.length?`The app took the refused refresh as a dead session and ${g.out.some(o=>o.kind==='logout')?'logged the user out':'sent the user back to sign in'} at ${rrAt(g,g.out[0].x)}, ${g.out[0].x.start<g.win.x.start+Math.max(0,g.win.x.time||0)?'while the winning refresh was still on its way back with a valid new token':'even though a valid new token had already arrived'}.`:`Nothing in the HAR shows a logout after it, but most apps sign the user out when a refresh is refused.`)}
+function rrFix(){return `Make the refresh single-flight: keep one shared in-flight refresh promise, and have every call that gets a 401 wait on it and retry with the new token instead of starting its own refresh. Across tabs, take a lock first (navigator.locks, or a BroadcastChannel that shares the new tokens). On the auth server, a reuse grace period lets the old refresh token work for a few seconds after it's rotated (Auth0's reuse interval, Okta's grace period for token rotation). Either way, don't log out on a refused refresh when a newer one has already succeeded.`}
+function rrShort(g){return `Token refresh race on ${g.host}: ${g.refs.length} refreshes with the same refresh token (${rrMask(g)}), 1 won, ${g.losers.length} refused${g.out.length?', then '+(g.out.some(o=>o.kind==='logout')?'logout':'back to sign-in'):''}`}
+function rrFinding(c){const g=c.items[0],n=c.items.length,L=c.items.reduce((s,g)=>s+g.losers.length,0);
+  return ['bad',`${n} token refresh race${n>1?'s':''}: ${L} refresh${L>1?'es':''} refused because another one already used the token`,`First: ${rrWhy(g)} This is the hidden cause behind "users get logged out at random". The fix is in the app's token refresh: one shared in-flight refresh that every 401 waits on, or a reuse grace period on the auth server.${n>1?' All of them are':' Details are'} under Token refresh races.`]}
+function rrHTML(g,inDet){
+  const li=[],mono=s=>`<span class="mono">${esc(s)}</span>`,w=g.win,L=g.losers,pc=s=>s>=400||s===0?'bad':s>=300?'info':'ok';
+  if(g.trig.length)li.push(`<li class="w"><span class="pill warn">401</span><span>${esc(g.trig.map(y=>y.method+' '+y.path.split('?')[0]).slice(0,4).join(', ')+(g.trig.length>4?' and '+(g.trig.length-4)+' more':''))} <small>each one started its own refresh</small></span></li>`);
+  li.push(`<li class="w"><span class="pill ok">won</span><span>${mono(w.x.method+' '+w.x.host+w.x.path.split('?')[0])} ${esc(w.x.status)} <small>at ${esc(rrAt(g,w.x))}${w.rot?', new refresh token '+esc(xfMask(w.nt)):w.nt?', same refresh token back':''}</small></span></li>`);
+  L.forEach(r=>li.push(`<li class="w"><span class="pill bad">refused</span><span>${mono(String(r.x.status))} ${r.err?esc(r.err):'<small>no error in the body</small>'} <small>at ${esc(rrAt(g,r.x))}${r.x.start<w.x.start+Math.max(0,w.x.time||0)?', sent while the winner was in flight':', sent after the winner came back'}</small></span></li>`));
+  g.out.forEach(o=>li.push(`<li class="w"><span class="pill bad">${o.kind==='logout'?'logout':'sign-in'}</span><span>${mono(o.x.method+' '+o.x.path.split('?')[0])} <small>at ${esc(rrAt(g,o.x))}</small></span></li>`));
+  li.push(`<li class="w"><span class="pill bad">why</span><span>${esc(rrWhy(g))}</span></li>`,`<li class="w"><span class="pill info">fix</span><span>${esc(rrFix())}</span></li>`);
+  const tag={won:'ok',refused:'bad',logout:'bad','login page':'bad',trigger:'warn'};
+  const hop=y=>{const r=rrRole(g,y);return `<li class="hop" data-i="${y.i}" tabindex="0" title="${esc(shortU(y.url))}"><span class="at">${esc(rrAt(g,y))}</span><span class="pill ${pc(y.status)}">${y.status||'ERR'}</span><span class="u"><b class="mono" style="font-weight:600">${esc(y.method)}</b> <small>${esc(y.host)}</small> ${esc(y.path.split('?')[0])}</span><span class="pill ${tag[r]}">${esc(r)}</span></li>`};
+  return `<div class="chain bad rr"><b>Refresh token ${mono(rrMask(g))} <span class="pill bad">race</span></b><span class="why">${esc(`${g.host} · ${g.trig.length?g.trig.length+' × 401 → ':''}${g.refs.length} refreshes → 1 won, ${L.length} refused${g.out.length?' → '+(g.out.some(o=>o.kind==='logout')?'logout':'sign-in page'):''} · sent in ${rrSent(g)}`)}</span><ul class="probs">${li.join('')}</ul>${inDet?'':`<ol class="hops">${g.xs.slice(0,14).map(hop).join('')}${g.xs.length>14?`<li class="hop more"><span class="arr">…</span><span class="u">${g.xs.length-14} more</span></li>`:''}</ol>`}</div>`;
+}
+
 // Rate limits: most APIs say how much of the client's quota is left on every response, long before they start answering
 // 429. Read from X-RateLimit-* and X-Rate-Limit-* (limit, remaining, reset, used; per-resource suffixes like OpenAI's
 // -requests and -tokens become separate buckets), the IETF draft's RateLimit-Limit/-Remaining/-Reset, its newer RateLimit
@@ -3176,6 +3246,7 @@ function oiInfo(){
     else it.idp=oiIdp(it.x.url);
     if(it.az){it.cid=it.cid||it.az.cid;it.ruri=it.ruri||it.az.ruri;it.scope=it.az.scope;it.rtype=it.az.rtype;it.prompt=it.az.prompt}
     const ex=oiExplain(it);Object.assign(it,ex);
+    if(it.kind==='token'){const rg=rrInfo().byI.get(it.x.i);if(rg&&rg.losers.some(r=>r.x===it.x))Object.assign(it,{mean:'This refresh lost a race: another refresh sent the same refresh token a moment earlier, and the server had already rotated it.',who:'eng',fix:'Make the app\'s token refresh single-flight, so calls that get a 401 wait for one shared refresh (see Token refresh races).'})}
     it.silent=it.prompt==='none'&&/^(login|consent|interaction|account_selection)_required$/.test(it.code);it.sev=it.silent?'warn':'bad';
     it.xs=[...new Set([it.az?.x,it.src,it.cb,it.x].filter(Boolean))].sort((p,q)=>p.start-q.start||p.i-q.i)});
   items.sort((p,q)=>(p.sev==='bad'?0:1)-(q.sev==='bad'?0:1)||p.x.start-q.x.start||p.x.i-q.x.i);
@@ -3509,6 +3580,8 @@ function render(){
     return `<h3 class="sec">Methods · ${[v.lost.length?pl(v.lost.length,'write')+' turned into GET':'',v.n405.length?v.n405.length+' refused with 405':''].filter(Boolean).join(', ')}</h3><div class="chains">${v.items.slice(0,8).map(y=>mrHTML(y)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every POST, PUT, PATCH or DELETE that a redirect turned into a GET, and every 405 read against its Allow header. Browsers follow a 301 or 302 on a POST, and a 303 on any write, as a GET with no body; only 307 and 308 keep the method and the body. A redirect that only fixes the URL (a trailing slash, http to https, www) means the write never reached the handler. A redirect to a different page after a form post is the normal Post/Redirect/Get pattern and isn't flagged. CORS preflights refused with 405 are under CORS.${v.items.length>8?` Showing the first 8 of ${v.items.length}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.xf.items.length?(()=>{const v=a.xf,n=v.items.length;
     return `<h3 class="sec">CSRF failures · ${n} write${n>1?'s':''} rejected</h3><div class="chains">${v.items.slice(0,8).map(y=>xfHTML(y)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every POST, PUT, PATCH or DELETE refused with a 400, 403, 419 or 422 whose body names a CSRF problem (Django, Django REST framework, Laravel, Rails, Spring Security, Express csurf, ASP.NET antiforgery), and every bare 419. The token the request sent (X-CSRF-Token, X-XSRF-TOKEN or X-CSRFToken header, or csrfmiddlewaretoken, _token, authenticity_token or _csrf field) is checked against the CSRF cookie it sent, every earlier value of that cookie in the HAR and the page it came from, after unmasking Django's and Spring's masked tokens. Token values are masked: the first 4 characters and the length.${n>8?` Showing the first 8 of ${n}; all of them are in the CSV.`:''}</p>`})():''}
+  ${a.rr.items.length?(()=>{const v=a.rr,n=v.items.length,L=v.items.reduce((s,g)=>s+g.losers.length,0);
+    return `<h3 class="sec">Token refresh races · ${n} refresh token${n>1?'s':''}, ${L} refresh${L>1?'es':''} refused</h3><div class="chains">${v.items.slice(0,8).map(g=>rrHTML(g)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every refresh token sent by more than one refresh, where one refresh won and another was refused. A refresh is a POST with grant_type=refresh_token or a refresh_token field, or a POST to a /refresh path with a refresh cookie or bearer token. The 401s are the calls that failed just before the first refresh; the logout is the first logout call or sign-in page after the last refused refresh. Times are from the first 401. Token values are masked: the first 4 characters and the length.${n>8?` Showing the first 8 of ${n}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.we.groups.length?(()=>{const v=a.we,nd=v.down.reduce((s,g)=>s+g.xs.length,0),nu=v.up.reduce((s,g)=>s+g.xs.length,0),pl=(n,w)=>n+' '+w+(n>1?'s':'');
     return `<h3 class="sec">Environments · ${[nd?pl(nd,'call')+' from production to '+pl(v.down.length,'non-production host'):'',nu?pl(nu,'call')+' from non-production to production':''].filter(Boolean).join(', ')}</h3><div class="chains">${v.groups.slice(0,8).map(g=>weHTML(g)).join('')}</div><p class="note" style="margin:-6px 0 14px">Every call from a production page to a host whose name marks it as localhost or a private address, a dev tunnel, a development, staging, QA or sandbox server, or a preview deploy (Vercel, Netlify, Firebase, Cloudflare Pages, pr-123), grouped by host with the script that made each call. Also the other way round: a staging, dev or preview page calling its own site's production hosts. The page's environment comes from its own host name, so a production site on a name like staging.example.com would be read as staging. Click a request to see its headers and timing.${v.groups.length>8?` Showing the first 8 of ${v.groups.length}; all of them are in the CSV.`:''}</p>`})():''}
   ${a.sl.groups.length?(()=>{const v=a.sl,pl=(n,w)=>n+' '+w+(n>1?'s':'');
@@ -3593,6 +3666,7 @@ function detail(x){
   ${(gs=>gs?`<h3 class="sec">${gs.length>1?'Secrets':'Secret'} sent to a third party</h3><div class="chains">${gs.map(g=>slHTML(g,1)).join('')}</div>`:'')(view?.a?.sl?.byI.get(x.i))}
   ${(v=>v?`<h3 class="sec">${v.kind==='lost'?'Write turned into a GET':'405 Method Not Allowed'}</h3><div class="chains">${mrHTML(v,1)}</div>`:'')(view?.a?.mr?.byI.get(x.i))}
   ${(v=>v?`<h3 class="sec">CSRF failure</h3><div class="chains">${xfHTML(v,1)}</div>`:'')(view?.a?.xf?.byI.get(x.i))}
+  ${(g=>g?`<h3 class="sec">Token refresh race · this call ${esc({won:'won the refresh',refused:'was a refused refresh',logout:'logged the user out','login page':'is the sign-in page after it',trigger:'got one of the 401s that started it'}[rrRole(g,x)])}</h3><div class="chains">${rrHTML(g,1)}</div>`:'')(view?.a?.rr?.byI.get(x.i))}
   ${payHTML(x)}
   ${curlHTML(x)}
   ${(()=>{const h=view?.a?.hj?.byI.get(x.i);return h?`<h3 class="sec">HTML instead of JSON</h3><div class="finding ${h.sev}"><div><b>${esc(HJK[h.kind][0])}${h.title?' · '+esc(h.title):''}</b><span>${esc((h.x!==x?`This call was redirected to ${shortU(h.x.url)}, which sent an HTML page. `:'')+`Expected JSON (${h.why}). It looks like ${HJK[h.kind][1]}. `+HJK[h.kind][2])}</span></div></div>`:''})()}
@@ -3761,6 +3835,7 @@ function summary(){
   if(a.vf.items.length){L.push('','**Validation errors, field by field**');a.vf.items.slice(0,6).forEach(v=>{L.push(`- \`${v.x.status} ${v.x.method} ${U(v.x)}\` at ${v.x.e.startedDateTime}: ${VF_K[v.kind]}`);v.fields.slice(0,8).forEach(f=>L.push(`  - ${vfLineT(f,red,true)}`));if(v.fields.length>8)L.push(`  - …and ${v.fields.length-8} more fields`)});if(a.vf.items.length>6)L.push(`- …and ${a.vf.items.length-6} more`)}
   if(a.mr.items.length){const SU=u=>red?shortU(u):u;L.push('','**Writes turned into GET by a redirect, and 405s**');a.mr.items.slice(0,8).forEach(v=>L.push(v.kind==='lost'?`- \`${v.x.status} ${v.m} ${U(v.x)}\` at ${v.x.e.startedDateTime} → \`${v.nm} ${SU(v.to||'')}\`${v.end?' ('+(v.end.status||'ERR')+')':''}: ${mrWhyL(v)}; the ${v.nm} ${mrOutcome(v)}. ${mrFix(v)}`:`- \`405 ${v.a.m} ${U(v.x)}\` at ${v.x.e.startedDateTime}: Allow: ${mrAllowTxt(v.a)}${v.a.sug?', send '+v.a.sug:''}. ${mrWhy405(v.a,v.x)}`));if(a.mr.items.length>8)L.push(`- …and ${a.mr.items.length-8} more`)}
   if(a.xf.items.length){L.push('','**CSRF failures** (token values masked)');a.xf.items.slice(0,8).forEach(v=>L.push(`- \`${v.x.status} ${v.m} ${U(v.x)}\` at ${v.x.e.startedDateTime}${v.fw?' ('+v.fw+')':''}: ${xfTitle(v)}${v.reason?'. Server: "'+clip(v.reason,120)+'"':''}. ${xfWhy(v)} Fix: ${xfFix(v)}`));if(a.xf.items.length>8)L.push(`- …and ${a.xf.items.length-8} more`)}
+  if(a.rr.items.length){L.push('','**Token refresh races** (token values masked)');a.rr.items.slice(0,6).forEach(g=>{L.push(`- ${rrShort(g)}. ${rrWhy(g)}`);g.xs.slice(0,10).forEach(y=>L.push(`  - \`${rrAt(g,y)}\` \`${y.status||'ERR'} ${y.method} ${U(y)}\`: ${rrRole(g,y)}${g.losers.find(r=>r.x===y)?.err?' ('+g.losers.find(r=>r.x===y).err+')':''}`))});L.push(`- Fix: ${rrFix()}`);if(a.rr.items.length>6)L.push(`- …and ${a.rr.items.length-6} more`)}
   if(a.we.groups.length){L.push('','**Calls to the wrong environment**');a.we.groups.slice(0,8).forEach(g=>{const x=g.failed[0]||g.xs[0],w=[...g.who.keys()];L.push(`- ${weShort(g)}: ${g.xs.length} call${g.xs.length>1?'s':''}${g.failed.length?', '+g.failed.length+' failed':''}; first \`${x.status||'ERR'} ${x.method} ${U(x)}\`${w.length?' from '+w.slice(0,3).map(s=>'`'+s+'`').join(', '):''}`)});if(a.we.groups.length>8)L.push(`- …and ${a.we.groups.length-8} more`)}
   if(a.sl.groups.length){L.push('','**Secrets leaked in URLs** (values masked)');a.sl.groups.slice(0,8).forEach(g=>{const x=g.xs[0];L.push(`- ${slShort(g)}${g.page?' from `'+shortU(g.page)+'`':''}: ${g.params.map(p=>'`'+p.name+'='+[...p.vals][0]+'`').join(', ')}; ${g.xs.length} request${g.xs.length>1?'s':''}, first \`${x.status||'ERR'} ${x.method} ${x.host+x.path.split('?')[0]}\``)});if(a.sl.groups.length>8)L.push(`- …and ${a.sl.groups.length-8} more`)}
   if(a.mx.items.length){const SU=u=>red?shortU(u):u;L.push('','**Mixed content (http on an https page)**');a.mx.items.slice(0,8).forEach(m=>L.push(`- ${mxCap(mxShort(m))}: \`${m.x.status||'ERR'} ${m.x.method} ${U(m.x)}\`${m.kind==='down'?' → `'+SU(m.to)+'`':''}${m.page?' on `'+SU(m.page)+'`':''}`));if(a.mx.items.length>8)L.push(`- …and ${a.mx.items.length-8} more`)}
@@ -3784,7 +3859,7 @@ function summary(){
 // CSV of every failed or slow request, in the order they happened, for attaching to a ticket.
 // Cells that a spreadsheet would read as a formula (=, +, -, @, tab, CR) get a leading ' so a crafted HAR can't run one.
 function csvCell(v){let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
-function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap,wmap,emap,smap,xmap,fmap){
+function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,gmap,ymap,vmap,wmap,emap,smap,xmap,fmap,ramap){
   const s=x.status,r=[],pf=cmap?.get(x.i);
   if(pf?.pre)r.push((s===0?'No response (status 0); ':'')+'CORS preflight failed: '+pf.pre.probs.map(p=>p.short).join('; '));
   else if(s===0&&isCxl(x))r.push('Cancelled by the page (net::ERR_ABORTED): '+cxlWhy(cxlInfo().byI.get(x.i),true));
@@ -3809,6 +3884,7 @@ function findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,b
   const eq=emap?.get(x.i);if(eq)r.push(weShort(eq));
   const lk=xmap?.get(x.i);if(lk)r.push(lk.map(slShort).join('; '));
   const fq=fmap?.get(x.i);if(fq)r.push(xfShort(fq));
+  const rrq=ramap?.get(x.i);if(rrq)r.push('Token refresh race ('+rrRole(rrq,x)+'): '+rrShort(rrq));
   const sq=smap?.get(x.i);if(sq&&sq.m&&sq.m.x===x)r.push(sdShort(sq.m));
   const oq=omap?.get(x.i);if(oq&&(oq.x===x||oq.cb===x))r.push(oiShort(oq));
   if(slowSet.has(x))r.push('Slow (≥ '+(+$('#slow').value||1000)+' ms)');
@@ -3821,10 +3897,10 @@ function issuesCSV(){
   const kmap=new Map();a.ck.dropped.forEach(c=>kmap.set(c.x.i,[...(kmap.get(c.x.i)||[]),c]));
   const jmap=new Map(a.jw.bad.map(u=>[u.x.i,u])),lmap=new Map(a.lv.failed.map(c=>[c.x.i,c])),mmap=new Map(a.mx.items.map(m=>[m.x.i,mxShort(m)])),dmap=a.dp.byI,pmap=a.cs.byI,qmap=a.hj.byI,tmap=a.mt.byI,bmap=a.bh.byI,zmap=a.hz.byI,umap=a.pz.byI,rmap=new Map(),omap=a.oi.byI;
   [...a.rl.out,...a.rl.near].forEach(g=>{if(!rmap.has(g.minS.x.i))rmap.set(g.minS.x.i,g)});
-  const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs,...a.mr.xs,...a.we.xs,...a.sl.xs,...a.xf.xs,...a.sd.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
+  const rows=[...new Set([...a.fail,...a.slowL,...a.cx.to.map(c=>c.x),...a.cf.map(c=>c.x),...a.hid.map(h=>h.x),...a.ck.dropped.map(c=>c.x),...a.jw.bad.map(u=>u.x),...a.lv.failed.map(c=>c.x),...a.mx.items.map(m=>m.x),...a.dp.groups.flatMap(g=>g.xs),...a.cs.enfX,...a.cs.repX,...a.hj.xs,...a.mt.xs,...a.bh.xs,...a.hz.xs,...a.pz.xs,...[...rmap.values()].map(g=>g.minS.x),...a.oi.xs,...a.ct.xs,...a.mr.xs,...a.we.xs,...a.sl.xs,...a.xf.xs,...a.rr.xs,...a.sd.xs])].sort((p,q)=>p.start-q.start||p.i-q.i);
   const head=['Finding','Status','Method','URL','Time (ms)','Server wait (ms)','Request ID','Trace IDs','Started'];
   const lines=rows.map(x=>{const rh=x.e.response?.headers,w=x.e.timings?.wait,rid=hdr(rh,'x-request-id')||hdr(rh,'cf-ray');
-    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI,a.mr.byI,a.we.byI,a.sd.byI,a.sl.byI,a.xf.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
+    return [findingOf(x,slowSet,cmap,hmap,kmap,jmap,lmap,mmap,dmap,pmap,qmap,tmap,bmap,zmap,umap,rmap,omap,a.gw.byI,a.ct.byI,a.vf.byI,a.mr.byI,a.we.byI,a.sd.byI,a.sl.byI,a.xf.byI,a.rr.byI),x.status||'ERR',x.method,red?x.host+x.path.split('?')[0]:x.url,x.status===0&&!(x.time>0)?'':Math.round(Math.max(0,x.time||0)),w>=0?Math.round(w):'',rid,idsOf(x).filter(d=>d.v!==rid).map(d=>d.name+'='+d.v).join('; '),x.e.startedDateTime||''].map(csvCell).join(',')});
   return {n:rows.length,text:'\ufeff'+[head.join(','),...lines].join('\r\n')+'\r\n'};
 }
 function downloadCSV(){
@@ -4386,11 +4462,30 @@ function makeSample(){
     mk('POST','https://app.acmecloud.io/accounts/login/',302,'text/html',0,{wait:212,recv:1},{rt:'document',st:'Found',gap:6100,loc:'/dashboard',reqH:{cookie:DJ1,origin:'https://app.acmecloud.io',referer:'https://app.acmecloud.io/accounts/login/'},postMime:'application/x-www-form-urlencoded',post:'csrfmiddlewaretoken='+dmask(CS1,'Wc4rT8nB1xZq6LmK3vJp9HsD2gFa7YeN')+'&username=dana%40northwind.co',sc:['csrftoken='+CS2+'; Max-Age=31449600; Path=/; SameSite=Lax; Secure','sessionid=7t2hx9q4vk1m8c3z6b0n5r2y; HttpOnly; Max-Age=1209600; Path=/; SameSite=Lax; Secure']}),
     ini(mk('POST',PRO,403,'text/html',DJ403.length,{wait:21,recv:1},{rt:'document',st:'Forbidden',gap:9400,reqH:{cookie:DJ2,origin:'https://app.acmecloud.io',referer:PRO},postMime:'application/x-www-form-urlencoded',post:'csrfmiddlewaretoken='+TK1+'&display_name=Dana+Whitfield&timezone=America%2FChicago',body:DJ403}),{type:'other'}),
     ini(mk('PATCH','https://app.acmecloud.io/api/account/billing-address',403,'application/json',DRF403.length,{wait:18,recv:1},{rt:'fetch',st:'Forbidden',gap:7200,reqH:{cookie:DJ2,origin:'https://app.acmecloud.io','content-type':'application/json',accept:'application/json, text/plain, */*'},post:BILL,resH:{vary:'Accept, Cookie',allow:'GET, PATCH, HEAD, OPTIONS'},body:DRF403}),api('saveBillingAddress',2951,'BillingForm',3312)));
+  // Then Dana opens Acme's account portal, a separate single-page app on its own site. Its API uses 5-minute access tokens and
+  // rotating refresh tokens from the portal's own auth endpoint. She leaves it open; when she comes back, three panels refetch
+  // at once with the expired token and all get a 401, and the API client's response interceptor starts a refresh for each of
+  // them with the same refresh token. The first gets a new pair; the other two still carry the old refresh token, which the
+  // server has just rotated, and are refused with invalid_grant. They come back before the winner does, so the interceptor
+  // decides the session is dead and logs her out.
+  const AT0='at_5fK2pQ9xW3mL7vB1nR8tZ4cY6hJ0sDg',RT1='rt_9Kq2vX7mLp4nB8sW1zR6tY3cJ5hF0dGaQw',RT2='rt_3Hn8bV5xQ1mK7pL2wZ9rT4yC6jF0sDeUk',AT1='at_8Wd1rT6yU3iO9pA2sD5fG7hJ4kL0zXc';
+  const EXP=JSON.stringify({error:'invalid_token',message:'Access token expired'}),RG=JSON.stringify({error:'invalid_grant',error_description:'Refresh token has already been used'});
+  const RFR=JSON.stringify({refreshToken:RT1}),WIN=JSON.stringify({accessToken:AT1,refreshToken:RT2,tokenType:'Bearer',expiresIn:300});
+  const PT='https://account.acmecloud.app',SET=PT+'/settings',h401={'www-authenticate':'Bearer error="invalid_token", error_description="The access token expired"'};
+  const J={accept:'application/json, text/plain, */*',referer:SET};
+  const g401=(path,gap,wait)=>mk('GET',PT+'/api/account/'+path,401,'application/json',EXP.length,{wait,recv:1},{rt:'fetch',st:'Unauthorized',gap,ip:'76.76.21.21',auth:AT0,reqH:J,resH:h401,body:EXP});
+  const ref=(gap,wait,status,body)=>mk('POST',PT+'/api/auth/refresh',status,'application/json',body.length,{wait,recv:1},{rt:'fetch',st:status===200?'OK':'Unauthorized',gap,ip:'76.76.21.21',auth:'',reqH:{...J,origin:PT,'content-type':'application/json'},post:RFR,resH:{'cache-control':'no-store'},body});
+  const OUT='<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign in · Acme account</title></head><body><main><h1>Your session has expired</h1><p>Sign in again to continue.</p></main></body></html>';
+  E.push(
+    g401('profile',48000,38),g401('notifications',1,41),g401('billing-address',2,44),
+    ref(41,160,200,WIN),ref(4,70,401,RG),ref(5,66,401,RG),
+    mk('POST',PT+'/api/auth/logout',204,'',0,{wait:22,recv:0},{rt:'fetch',st:'No Content',gap:74,ip:'76.76.21.21',auth:'',reqH:{...J,origin:PT}}),
+    mk('GET',PT+'/login?reason=session_expired',200,'text/html',OUT.length,{wait:48,recv:2},{rt:'document',st:'OK',gap:40,ip:'76.76.21.21',auth:'',reqH:{referer:SET},resH:{'cache-control':'no-store'},body:OUT}));
   return JSON.stringify({log:{version:'1.2',creator:{name:'WebInspector',version:'537.36'},pages:[{startedDateTime:new Date(base).toISOString(),id:'page_1',title:'https://app.acmecloud.io/dashboard',pageTimings:{onContentLoad:1240,onLoad:2310}}],entries:E}},null,2);
 }
 
 $('#sample').onclick=()=>{const s=makeSample();$('#raw').value=s;srcName='acmecloud-sample.har';load(s);setBase(makeWorkingSample(),'acmecloud-working.har',true);toast('Loaded a sample HAR from a fake SaaS dashboard, compared with one where it works')};
-$('#clear').onclick=()=>{entries=[];xfMemo=null;sdMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;slMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
+$('#clear').onclick=()=>{entries=[];xfMemo=null;rrMemo=null;sdMemo=null;gwMemo=null;ctyMemo=null;vfMemo=null;mrMemo=null;weMemo=null;slMemo=null;cxlMemo=null;mtMemo=null;bhMemo=null;netMemo=null;hzMemo=null;pzMemo=null;rlMemo=null;oiMemo=null;skewMemo=null;cspMemo=null;hjMemo=null;base=null;cmpMemo=null;cmpAll=false;hidCache=null;repCache=null;cacheMemo=null;cookieMemo=null;setupMemo=null;harInfo=null;envMemo=null;jwtMemo=null;liveMemo=null;harDoc=null;sanMemo=null;swMemo=null;initMemo=null;mixMemo=null;depMemo=null;srcName='';repF=null;repOf=new Map();query='';hostF=null;$('#raw').value='';$('#meta').textContent='';$('#copy').disabled=true;$('#csv').disabled=true;$('#san').disabled=true;$('#detailPanel').style.display='none';$('#out').innerHTML='<div class="empty"><b>Nothing loaded yet</b>Drop a HAR file, paste one, or load the sample to see it in action.</div>'};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(summary());toast('Summary copied as Markdown')}catch{toast('Clipboard blocked by the browser')}};
 $('#csv').onclick=downloadCSV;
 $('#san').onclick=downloadSanitized;
